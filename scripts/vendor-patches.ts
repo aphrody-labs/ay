@@ -30,10 +30,11 @@ export const KITESURF_CRATES: ReadonlyArray<{ name: string; version: string }> =
   { name: "usvg", version: "0.50.0" },
 ];
 
+const NULL_DEVICE = process.platform === "win32" ? "NUL" : "/dev/null";
 const GIT_ENV: Record<string, string> = {
   ...process.env,
-  GIT_CONFIG_GLOBAL: "/dev/null",
-  GIT_CONFIG_SYSTEM: "/dev/null",
+  GIT_CONFIG_GLOBAL: NULL_DEVICE,
+  GIT_CONFIG_SYSTEM: NULL_DEVICE,
   GIT_AUTHOR_NAME: "kitesurf-vendor",
   GIT_AUTHOR_EMAIL: "vendor@kitesurf.invalid",
   GIT_AUTHOR_DATE: "2000-01-01T00:00:00 +0000",
@@ -130,7 +131,9 @@ function materializeOne(name: string, version: string): { name: string; version:
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(dirname(outDir), { recursive: true });
   cpSync(regSrc, outDir, { recursive: true });
-  Bun.spawnSync(["chmod", "-R", "u+w", outDir]);
+  if (process.platform !== "win32") {
+    Bun.spawnSync(["chmod", "-R", "u+w", outDir]);
+  }
 
   const manifestPath = join(outDir, "Cargo.toml");
   let manifest = readFileSync(manifestPath, "utf8");

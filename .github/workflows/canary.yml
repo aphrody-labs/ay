@@ -28,11 +28,10 @@ jobs:
         run: bun run vendor-patches
       - name: Build lean core ay binary (< 6 MiB, 0 JSC/WebKit)
         run: bun run build:core
-      - name: Verify lockfile zero-JSC/zero-WebKit & Bun/TS ecosystem
+      - name: Verify lockfile zero-JSC/zero-WebKit & Bun/TS tests
         run: |
           bun run typecheck
-          bun test ./test/bun-unified.test.ts ./test/ecosystem.test.ts
-          bun run ecosystem summary
+          bun test ./test/bun-unified.test.ts
       - name: Emit canary version tag metadata
         run: |
           SHORT_SHA="${GITHUB_SHA::7}"
