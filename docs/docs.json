@@ -62,6 +62,7 @@
             "icon": "layers",
             "pages": [
               "/upstream/blitz/AGENTS",
+              "/upstream/blitz/HOWTO_WASM",
               "/upstream/blitz/README",
               "/upstream/blitz/docs/parley"
             ]
