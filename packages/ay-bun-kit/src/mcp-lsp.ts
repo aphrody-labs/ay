@@ -11,7 +11,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { getEcosystemSummary, recommendDesignTokens, searchEcosystem } from "../../aui/src/ecosystem.ts";
 export { queryLspFileSymbols, type LspServerKind } from "./lsp-client.ts";
 
 const ROOT = resolve(dirname(Bun.fileURLToPath(import.meta.url)), "../../..");
@@ -160,7 +159,6 @@ export function getUnifiedBunInfo(): Record<string, unknown> {
     bunNamespaceExportsCount: extractBunNamespaceExports().length,
     hasCliCompletions: existsSync(BUN_CLI_JSON),
     hasPluginHooks: existsSync(join(ROOT, "packages/ay-bun-kit/hooks/hooks.json")),
-    ecosystem: getEcosystemSummary(ROOT).counts,
   };
 }
 
@@ -189,29 +187,6 @@ const MCP_TOOLS = [
         symbol: { type: "string", description: "Symbol name such as 'serve', 'Bun.ffi', 'sql', 's3', 'spawn'" },
       },
       required: ["symbol"],
-    },
-  },
-  {
-    name: "bun_ecosystem_search",
-    description: "Search the fused 6-repo Design/Web/SEO/Icons + 253 Upstream Showcases + 71 skills catalog.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string" },
-        limit: { type: "number" },
-      },
-      required: ["query"],
-    },
-  },
-  {
-    name: "bun_design_recommend",
-    description: "Synthesize WCAG CSS custom properties, typography, Phosphor icons, and UX/SEO rules for a product.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        product: { type: "string" },
-      },
-      required: ["product"],
     },
   },
   {
@@ -263,10 +238,6 @@ function handleMcpRequest(req: JsonRpcReq): Record<string, unknown> | null {
       data = searchBunDocs(String(args.query ?? ""), Number(args.limit ?? 8));
     } else if (name === "bun_api_lookup") {
       data = lookupBunApiSymbol(String(args.symbol ?? ""));
-    } else if (name === "bun_ecosystem_search") {
-      data = searchEcosystem(String(args.query ?? ""), { limit: Number(args.limit ?? 10), rootDir: ROOT });
-    } else if (name === "bun_design_recommend") {
-      data = recommendDesignTokens(String(args.product ?? "saas"), ROOT);
     } else if (name === "bun_check_file") {
       const cfg = String(args.tsconfig ?? "./tsconfig.json");
       const r = Bun.spawnSync([process.execPath, "check", "--no-script", "-p", cfg], {

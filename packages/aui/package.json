@@ -11,7 +11,6 @@
     "./ffi": "./src/ffi.ts",
     "./components": "./src/components.tsx",
     "./design-systems": "./src/design-systems.ts",
-    "./ecosystem": "./src/ecosystem.ts",
     "./genui": "./src/genui.ts",
     "./ssr": "./src/ssr.tsx"
   },

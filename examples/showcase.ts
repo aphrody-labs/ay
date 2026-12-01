@@ -1,9 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Live end-to-end showcase proving Dual-Binary (`bun` canary + lean `< 6 MiB` `ay` + 6 flat cdylib plugins
- * built from ONE single unified workspace with ZERO JSC / ZERO WebKit + Kitesurf patches + 6-repo ecosystem).
+ * Live end-to-end showcase proving Dual-Binary (`bun` canary + lean `< 2 MiB` `ay` + 6 flat cdylib plugins
+ * built from ONE single unified workspace with ZERO JSC / ZERO WebKit + Kitesurf patches).
  */
-import { getEcosystemSummary, recommendDesignTokens } from "../packages/aui/src/ecosystem.ts";
 import { openAyPlugin, type AyPluginId } from "../packages/ay-plugin-sdk/src/index.ts";
 
 const pluginDir = Bun.argv[2] ?? Bun.env.AY_PLUGIN_DIR;
@@ -20,9 +19,6 @@ function runPlugin<T>(id: AyPluginId, fn: (client: ReturnType<typeof openAyPlugi
     return { skipped: String(err) };
   }
 }
-
-const ecoSummary = getEcosystemSummary();
-const ecoRec = recommendDesignTokens("fintech analytics dashboard");
 
 const report = {
   runtime: `bun ${Bun.version} (stock canary)`,
@@ -41,16 +37,6 @@ const report = {
   gpuiHybrid: runPlugin("gpui", (c) => c.invokeJson("hybrid")),
   egui: runPlugin("egui", (c) => c.invokeJson("frame", "Aphrody Craft")),
   aui: runPlugin("aui", (c) => c.invokeJson("info")),
-  ecosystem: {
-    sources: ecoSummary.sources.length,
-    counts: ecoSummary.counts,
-    sampleRecommendation: {
-      palette: ecoRec.palette?.productType,
-      style: ecoRec.style?.name,
-      typography: ecoRec.typography?.name,
-      icons: ecoRec.icons.slice(0, 3).map((i) => i.iconName),
-    },
-  },
 };
 
 console.log(JSON.stringify(report, null, 2));

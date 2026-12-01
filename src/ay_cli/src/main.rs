@@ -8,6 +8,7 @@
 #![forbid(unsafe_code)]
 
 mod completions;
+mod graph;
 mod style;
 
 use std::fs;
@@ -114,6 +115,15 @@ enum Commands {
         input: String,
         #[arg(long)]
         text: bool,
+    },
+    /// Analyze Cargo workspace DAG (Kahn cycle check, orphans, isolated crates) + optional `fallow` TS graph.
+    Graph {
+        /// Workspace root path (defaults to current directory).
+        #[arg(default_value = ".")]
+        path: PathBuf,
+        /// Include TypeScript dead-code & cycle summary via `fallow`.
+        #[arg(long)]
+        ts: bool,
     },
     /// List canonical Rust-lang depot repositories and docs-provider sources.
     Depot {
@@ -510,6 +520,25 @@ fn main() -> ExitCode {
                 println!("{}", hvsock_service_guid(port));
                 ExitCode::SUCCESS
             }
+        },
+        Commands::Graph { path, ts } => match graph::analyze_workspace(&path, ts) {
+            Ok(report) => {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&report).unwrap_or_default()
+                );
+                if report.acyclic {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::FAILURE
+                }
+            }
+            Err(e) => emit_error(
+                "GRAPH_FAILED",
+                e,
+                "Pass a valid Cargo workspace directory",
+                json_mode,
+            ),
         },
         Commands::Check => {
             for args in [

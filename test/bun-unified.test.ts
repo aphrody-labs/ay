@@ -82,7 +82,7 @@ describe("Unified Bun skills, docs, refs, plugin, MCP, and LSP", () => {
     const msgs = stdout.trim().split("\n").map((l) => JSON.parse(l) as { id: number; result?: Record<string, unknown> });
     expect(msgs.length).toBe(3);
     expect((msgs[0]?.result?.serverInfo as { name?: string })?.name).toBe("ay-bun-mcp");
-    expect(((msgs[1]?.result?.tools as unknown[]) ?? []).length).toBeGreaterThanOrEqual(5);
+    expect(((msgs[1]?.result?.tools as unknown[]) ?? []).length).toBeGreaterThanOrEqual(3);
     const callText = ((msgs[2]?.result?.content as Array<{ text: string }>)?.[0]?.text) ?? "";
     expect(callText).toContain('"inNamespace": true');
     expect(exitCode).toBe(0);
