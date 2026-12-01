@@ -22,6 +22,7 @@ pub mod error;
 pub mod glob;
 pub mod histogram;
 pub mod log;
+pub mod module_header;
 pub mod path;
 pub mod pod;
 pub mod semver;
@@ -36,6 +37,10 @@ pub use error::{CoreError, CoreResult};
 pub use glob::GlobPattern;
 pub use histogram::HdrHistogram;
 pub use log::ScopedLogger;
+pub use module_header::{
+    FLAG_LEAN_PROVEN, FLAG_MX_VERIFIED, FLAG_REQUIRED_MASK, FLAG_ZERO_JSC,
+    ZERO_COPY_MODULE_ABI_VERSION, ZERO_COPY_MODULE_MAGIC, ZeroCopyModuleHeader,
+};
 pub use path::{AphrodyPath, ScopedPathGuard, from_portable, from_portable_rooted, to_portable};
 pub use pod::{
     bytes_of, read_prefix, slice_as_bytes, try_cast_slice, unaligned_slice, vec_from_bytes,
