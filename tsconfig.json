@@ -15,7 +15,8 @@
       "@aphrody/aui": ["./packages/aui/src/index.ts"],
       "@aphrody/aui/*": ["./packages/aui/src/*.ts"],
       "@aphrody/aui-plugin": ["./packages/aui-plugin/src/index.ts"],
-      "@aphrody/ay-plugin-sdk": ["./packages/ay-plugin-sdk/src/index.ts"]
+      "@aphrody/ay-plugin-sdk": ["./packages/ay-plugin-sdk/src/index.ts"],
+      "@aphrody/bun-upstream/*": ["./packages/bun-upstream/src/*.ts"]
     }
   },
   "include": [
@@ -23,6 +24,8 @@
     "packages/aui/src/**/*.tsx",
     "packages/aui-plugin/src/**/*.ts",
     "packages/ay-plugin-sdk/src/**/*.ts",
+    "packages/bun-upstream/src/**/*.ts",
+    "packages/bun-upstream/test/**/*.ts",
     "test/**/*.ts",
     "test/**/*.tsx",
     "bench/**/*.ts",
