@@ -16,7 +16,7 @@
     - `blitz_*` (`0.3.0-beta.6` + Kitesurf-patched `taffy`, `parley`, `stylo`, `selectors`, `anyrender`, `anyrender_vello_cpu`, `vello_common`, `vello_cpu`, `usvg`) + flat plugin `src/ay_blitz`
     - `dioxus*`, `subsecond*`, `manganis*`, `generational_box`, `const_serialize*` (`0.8.0-alpha.4`) + flat plugin `src/ay_dioxus`
 - **`crates/*`** — Exact transitive closure (0 Zed IDE bloat):
-  - First-party AUI: `aui_core`, `aui_design`, `aui_ui`, `aui_craft`, `aui_wgsl`, `aui_macros`, `aui_compiler`, `aui_unified`, `aui_abi`, `aui_cli`, `aui_rune_gpui`, `rune_motion`, `gpuix_native`
+  - First-party AUI: `aui_core`, `aui_design`, `aui_ui`, `aui_wgsl`, `aui_macros`, `aui_compiler`, `aui_unified`, `aui_abi`, `aui_cli`, `aui_rune_gpui`, `rune_motion`, `gpuix_native`
   - In-tree GPU/Shader/Windowing: `wgpu 30.0.2` (`wgpu*`), `naga 30.0.2` (5 backends: WGSL/SPIR-V/MSL/HLSL/GLSL), `winit 0.30.13`
   - Unified GPUI (`gpui*` + `gpui_windows` hybrid GPU↔CPU failover) & `egui*` (`0.37.0`) + flat plugins `crates/ay_gpui`, `crates/ay_egui`
   - Minimal transitive support only (`collections`, `rope`, `sum_tree`, `scheduler`, `http_client*`, `reqwest_client`, `refineable*`, `zlog`, `ztracing*`, `bench_metrics`)

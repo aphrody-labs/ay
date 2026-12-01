@@ -6,7 +6,6 @@
 
 pub use accesskit;
 pub use aui_core;
-pub use aui_craft;
 pub use aui_design;
 pub use aui_ui;
 pub use aui_wgsl;

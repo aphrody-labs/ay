@@ -85,7 +85,6 @@ aui_abi = { path = "crates/aui_abi" }
 aui_cli = { path = "crates/aui_cli" }
 aui_compiler = { path = "crates/aui_compiler" }
 aui_core = { path = "crates/aui_core" }
-aui_craft = { path = "crates/aui_craft" }
 aui_design = { path = "crates/aui_design" }
 aui_macros = { path = "crates/aui_macros" }
 aui_rune_gpui = { path = "crates/aui_rune_gpui" }

@@ -1,4 +1,4 @@
-//! Flat dynamic `cdylib` plugin (`libay_egui`) over in-tree disassembled `crates/egui` + `aui_craft`.
+//! Flat dynamic `cdylib` plugin (`libay_egui`) over in-tree disassembled `crates/egui` + `aui_wgsl`.
 
 #![allow(unsafe_code)]
 

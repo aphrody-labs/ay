@@ -21,7 +21,6 @@ winit = ["dep:winit"]
 [dependencies]
 accesskit = "0.25.2"
 aui_core.workspace = true
-aui_craft.workspace = true
 aui_design.workspace = true
 aui_ui.workspace = true
 aui_wgsl.workspace = true

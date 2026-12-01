@@ -39,7 +39,7 @@ pub const KNOWN_PLUGINS: &[PluginSpec] = &[
         crate_name: "ay_egui",
         lib_stem: "ay_egui",
         manifest_rel: "Cargo.toml",
-        description: "In-tree disassembled emilk/egui + aui_craft + Naga 30 WGSL plugin",
+        description: "In-tree disassembled emilk/egui + Naga 30 WGSL plugin",
     },
     PluginSpec {
         id: "aui",
