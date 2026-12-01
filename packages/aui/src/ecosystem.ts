@@ -837,11 +837,24 @@ export function recommendDesignTokens(productQuery: string, rootDir?: string): R
   };
 }
 
+function countFilesRecursive(dir: string): number {
+  if (!existsSync(dir)) return 0;
+  let total = 0;
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    const st = statSync(full);
+    if (st.isDirectory()) total += countFilesRecursive(full);
+    else total++;
+  }
+  return total;
+}
+
 export function getEcosystemSummary(rootDir?: string): {
   sources: EcosystemManifestSource[];
   counts: Record<string, number>;
   skillCategories: Record<string, number>;
 } {
+  const root = resolve(rootDir ?? resolve(import.meta.dir, "..", "..", ".."));
   const c = loadEcosystemCatalog(rootDir);
   const skillCategories: Record<string, number> = {};
   for (const s of c.skills) {
@@ -863,88 +876,16 @@ export function getEcosystemSummary(rootDir?: string): {
       upstreamExamples: c.upstreamExamples.length,
       upstreamDocs: c.upstreamDocs.length,
       upstreamScripts: c.upstreamScripts.length,
+      assembledThemes: countFilesRecursive(join(root, "crates", "aui_design", "data", "gpui-themes")),
+      assembledUiIcons: countFilesRecursive(join(root, "crates", "aui_ui", "icons")),
+      docsIcons: countFilesRecursive(join(root, "docs", "icons")),
+      docsImages: countFilesRecursive(join(root, "docs", "images")),
+      docsLogos: countFilesRecursive(join(root, "docs", "logo")),
+      docsSnippets: countFilesRecursive(join(root, "docs", "snippets")),
+      lintRuleDocs: countFilesRecursive(join(root, "docs", "lint", "rules")),
+      assembledLocales: countFilesRecursive(join(root, "crates", "aui_design", "data", "locales")),
+      shellCompletions: countFilesRecursive(join(root, "completions")),
     },
     skillCategories,
   };
-}
-
-export interface GeneratedDocsJsonSummary {
-  ok: true;
-  outputPath: string;
-  tabs: number;
-  totalPages: number;
-}
-
-/**
- * Generates Mintlify/Bun-schema `docs/docs.json` covering every `.md`/`.mdx` page
- * under `docs/upstream` and `docs/design-specs` (migrated from loose script into canonical owner).
- */
-export function generateDocsJson(rootDir?: string): GeneratedDocsJsonSummary {
-  const root = resolve(rootDir ?? resolve(import.meta.dir, "..", "..", ".."));
-  const docsDir = join(root, "docs");
-
-  const collectPages = (dir: string, out: string[] = []): string[] => {
-    if (!existsSync(dir)) return out;
-    for (const entry of readdirSync(dir).sort()) {
-      if (entry.startsWith(".") || entry === "node_modules") continue;
-      const full = join(dir, entry);
-      const st = statSync(full);
-      if (st.isDirectory()) collectPages(full, out);
-      else if (entry.endsWith(".md") || entry.endsWith(".mdx")) {
-        out.push("/" + relative(docsDir, full).replace(/\\/g, "/").replace(/\.(mdx|md)$/, ""));
-      }
-    }
-    return out;
-  };
-
-  const groupsForSubdirs = (baseRel: string, icon: string) => {
-    const baseDir = join(docsDir, baseRel);
-    if (!existsSync(baseDir)) return [];
-    const groups: Array<{ group: string; icon: string; pages: string[] }> = [];
-    for (const entry of readdirSync(baseDir).sort()) {
-      const full = join(baseDir, entry);
-      if (!statSync(full).isDirectory()) continue;
-      const pages = collectPages(full);
-      if (pages.length > 0) groups.push({ group: entry, icon, pages });
-    }
-    return groups;
-  };
-
-  const docsJson = {
-    $schema: "https://mintlify.com/docs.json",
-    theme: "aspen",
-    name: "ay",
-    colors: { light: "#6ca8ff", primary: "#6ca8ff", dark: "#6ca8ff" },
-    icons: { library: "lucide" },
-    appearance: { default: "system" },
-    contextual: { options: ["copy", "view", "claude", "mcp", "vscode"] },
-    styling: { codeblocks: { theme: { light: "github-light", dark: "dracula" } } },
-    navigation: {
-      tabs: [
-        {
-          tab: "Runtime & Core",
-          icon: "terminal",
-          groups: [{ group: "Overview", icon: "book-open", pages: ["/index"] }],
-        },
-        {
-          tab: "Upstream Engines (wgpu, gpui, boa, blitz, dioxus, bun)",
-          icon: "cpu",
-          groups: groupsForSubdirs("upstream", "layers"),
-        },
-        {
-          tab: "Design, Web & SEO Specs",
-          icon: "palette",
-          groups: groupsForSubdirs("design-specs", "sparkles"),
-        },
-      ],
-    },
-  };
-
-  const totalPages = docsJson.navigation.tabs.reduce(
-    (acc, t) => acc + t.groups.reduce((gAcc, g) => gAcc + g.pages.length, 0),
-    0,
-  );
-  const outputPath = join(docsDir, "docs.json");
-  Bun.write(outputPath, JSON.stringify(docsJson, null, 2) + "\n");
-  return { ok: true, outputPath, tabs: docsJson.navigation.tabs.length, totalPages };
 }

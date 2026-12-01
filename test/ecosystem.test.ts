@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { resolve } from "node:path";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import {
   getEcosystemSummary,
   loadEcosystemCatalog,
@@ -36,6 +38,15 @@ describe("@aphrody/aui/ecosystem (6 merged repos + Bun conventions)", () => {
     expect(summary.counts.upstreamExamples).toBeGreaterThanOrEqual(250);
     expect(summary.counts.upstreamDocs).toBeGreaterThanOrEqual(40);
     expect(summary.counts.upstreamScripts).toBeGreaterThanOrEqual(10);
+    expect(summary.counts.assembledThemes).toBeGreaterThanOrEqual(20);
+    expect(summary.counts.assembledUiIcons).toBeGreaterThanOrEqual(1800);
+    expect(summary.counts.docsIcons).toBeGreaterThanOrEqual(16);
+    expect(summary.counts.docsImages).toBeGreaterThanOrEqual(25);
+    expect(summary.counts.docsLogos).toBeGreaterThanOrEqual(4);
+    expect(summary.counts.docsSnippets).toBeGreaterThanOrEqual(16);
+    expect(summary.counts.lintRuleDocs).toBeGreaterThanOrEqual(1000);
+    expect(summary.counts.assembledLocales).toBeGreaterThanOrEqual(2);
+    expect(summary.counts.shellCompletions).toBeGreaterThanOrEqual(4);
     expect(summary.skillCategories.seo).toBeGreaterThanOrEqual(25);
     expect(summary.skillCategories.bun).toBeGreaterThanOrEqual(6);
     expect(summary.skillCategories.graphics).toBeGreaterThanOrEqual(7);
@@ -103,23 +114,53 @@ describe("@aphrody/aui/ecosystem (6 merged repos + Bun conventions)", () => {
     expect(exitCode).toBe(0);
   });
 
-  test("CLI scripts/ecosystem.ts docs-json generates full Mintlify docs.json (800+ pages)", async () => {
-    const proc = Bun.spawn({
-      cmd: [process.execPath, "scripts/ecosystem.ts", "docs-json"],
-      cwd: REPO_ROOT,
-      stdout: "pipe",
-      stderr: "pipe",
-    });
-    const [stdout, stderr, exitCode] = await Promise.all([
-      new Response(proc.stdout).text(),
-      new Response(proc.stderr).text(),
-      proc.exited,
-    ]);
-    expect(stderr).toBe("");
-    const parsed = JSON.parse(stdout) as { ok: boolean; tabs: number; totalPages: number };
-    expect(parsed.ok).toBe(true);
-    expect(parsed.tabs).toBe(3);
-    expect(parsed.totalPages).toBeGreaterThanOrEqual(800);
-    expect(exitCode).toBe(0);
+  test("real upstream Bun docs + packages/bun-types/scripts/build.ts + src/codegen/generate-lint-docs.ts build end-to-end", async () => {
+    const docsJson = JSON.parse(readFileSync(join(REPO_ROOT, "docs/docs.json"), "utf8")) as {
+      theme: string;
+      navigation: { tabs: unknown[] };
+    };
+    expect(docsJson.theme).toBe("aspen");
+    expect(docsJson.navigation.tabs.length).toBeGreaterThanOrEqual(10);
+
+    const outDir = mkdtempSync(join(tmpdir(), "ay-bun-types-"));
+    const lintOut = join(outDir, "lint-docs.txt");
+    try {
+      const btProc = Bun.spawn({
+        cmd: [process.execPath, "packages/bun-types/scripts/build.ts", outDir],
+        cwd: REPO_ROOT,
+        stdout: "pipe",
+        stderr: "pipe",
+      });
+      const [, btStderr, btCode] = await Promise.all([
+        new Response(btProc.stdout).text(),
+        new Response(btProc.stderr).text(),
+        btProc.exited,
+      ]);
+      expect(btStderr).toBe("");
+      expect(btCode).toBe(0);
+      expect(existsSync(join(outDir, "CLAUDE.md"))).toBe(true);
+      expect(existsSync(join(outDir, "docs/index.mdx"))).toBe(true);
+      expect(existsSync(join(outDir, "docs/runtime/check.mdx"))).toBe(true);
+
+      const lintProc = Bun.spawn({
+        cmd: [process.execPath, "src/codegen/generate-lint-docs.ts", "docs/lint/rules", lintOut],
+        cwd: REPO_ROOT,
+        stdout: "pipe",
+        stderr: "pipe",
+      });
+      const [, lintStderr, lintCode] = await Promise.all([
+        new Response(lintProc.stdout).text(),
+        new Response(lintProc.stderr).text(),
+        lintProc.exited,
+      ]);
+      expect(lintStderr).toBe("");
+      expect(lintCode).toBe(0);
+      const packed = readFileSync(lintOut);
+      let ruleCount = 0;
+      for (const byte of packed) if (byte === 0) ruleCount++;
+      expect(ruleCount).toBeGreaterThanOrEqual(1000);
+    } finally {
+      rmSync(outDir, { recursive: true, force: true });
+    }
   });
 });

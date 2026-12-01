@@ -22,6 +22,8 @@ exclude = [
     "packages",
     "examples",
     ".cache",
+    "src/cli",
+    "src/codegen",
 ]
 
 [workspace.package]

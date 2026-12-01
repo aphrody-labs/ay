@@ -8,7 +8,6 @@
  *   bun scripts/ecosystem.ts recommend <product-query>
  */
 import {
-  generateDocsJson,
   getEcosystemSummary,
   recommendDesignTokens,
   searchEcosystem,
@@ -19,8 +18,6 @@ const [cmd = "summary", ...rest] = process.argv.slice(2);
 
 if (cmd === "summary") {
   console.log(JSON.stringify(getEcosystemSummary(), null, 2));
-} else if (cmd === "docs-json") {
-  console.log(JSON.stringify(generateDocsJson(), null, 2));
 } else if (cmd === "search") {
   let limit = 10;
   let kinds: EcosystemSearchHit["kind"][] | undefined;
