@@ -1,0 +1,13 @@
+/* @reference, not @import — Holocron already imports Tailwind. */
+@reference "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'ArizonaFlare';
+  /* Latin-1 subset of arizona-flare-regular.otf (166KB → 31KB). Preloaded by hero-section.tsx. */
+  src: url('/fonts/arizona-flare-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  /* Hero text stays invisible until this font loads, without waiting for hydration. */
+  font-display: block;
+}

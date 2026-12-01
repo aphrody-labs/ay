@@ -4,43 +4,51 @@
     "gpui-kit-design-guides",
     "zed-create-skill",
     "awesome-gpui-projects",
+    "nsh",
+    "nsh-design-guides",
     "open-studio-native",
     "aaa-engine",
     "wgpu-naga-winit",
     "upstream-showcases"
   ],
   "fused_docs": {
-    "wgpu": 5,
-    "winit": 3,
+    "anyrender": 2,
+    "blitz": 5,
     "boa": 9,
-    "blitz": 4,
+    "bun": 10,
     "dioxus": 2,
     "egui": 2,
-    "gpui-component": 6,
-    "gpuix": 7,
-    "zed-gpui": 2,
+    "gpui-component": 234,
+    "gpuikit": 16,
+    "gpuix": 18,
     "kitesurf": 1,
+    "nsh": 195,
     "rune": 2,
-    "anyrender": 2
+    "wgpu": 94,
+    "winit": 3,
+    "zed-gpui": 10
   },
+  "total_docs": 603,
   "fused_scripts": {
     "bun": 3,
     "egui": 2,
-    "rune": 3,
-    "gpuix": 2
+    "gpuix": 2,
+    "rune": 3
   },
   "fused_examples": {
-    "wgpu": 35,
-    "winit": 14,
-    "gpui": 30,
-    "dioxus": 25,
-    "blitz": 25,
+    "anyrender": 4,
+    "blitz": 91,
     "boa": 25,
+    "dioxus": 25,
     "egui": 25,
+    "gpui": 57,
+    "gpui-component": 50,
+    "gpuikit": 13,
+    "gpuix": 45,
+    "nsh": 405,
     "rune": 25,
-    "gpui-component": 25,
-    "gpuix": 20,
-    "anyrender": 4
+    "wgpu": 173,
+    "winit": 14
   },
-  "total_examples": 253
+  "total_examples": 952
 }
