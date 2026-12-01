@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/target/**",
+    "**/.cache/**",
+    "**/dist/**",
+    "codegen/**",
+    "crates/**",
+    "src/**",
+    "docs/**",
+    "examples/**",
+    "packages/bun-types/**",
+    "packages/bun-vscode/**",
+    "packages/bun-build-mdx-rs/**",
+    "packages/claude-seo/**",
+    "packages/hallmark/**",
+    "packages/impeccable/**",
+    "packages/modern-web-guidance/**",
+    "packages/phosphor-homepage/**",
+    "packages/ui-ux-pro-max/**"
+  ]
+}

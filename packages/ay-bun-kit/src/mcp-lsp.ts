@@ -18,7 +18,9 @@ const ROOT = resolve(dirname(Bun.fileURLToPath(import.meta.url)), "../../..");
 const SKILLS_DIR = join(ROOT, ".agents/skills");
 const BUN_API_REFS_DIR = join(SKILLS_DIR, "bun-api/references");
 const BRAIN_MD = join(ROOT, "packages/ay-bun-kit/brain.md");
-const BUN_CLI_JSON = join(ROOT, "docs/upstream/bun/completions/bun-cli.json");
+const BUN_CLI_JSON = existsSync(join(ROOT, "completions/bun-cli.json"))
+  ? join(ROOT, "completions/bun-cli.json")
+  : join(ROOT, "docs/upstream/bun/completions/bun-cli.json");
 
 export interface BunRefHit {
   skill: string;

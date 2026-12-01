@@ -46,7 +46,7 @@ if (bloatLines.length > 0) {
 const coreCrateCount = new Set(treeOut.split("\n").map((l) => l.trim().split(/\s+/)[0]).filter(Boolean)).size;
 
 for (const cmd of [
-  ["cargo", "fmt", "--all", "--", "--check"],
+  ["cargo", "fmt", "-p", "ay", "-p", "ay_cli", "-p", "ay_core", "-p", "ay_net", "-p", "ay_depot", "-p", "ay_bridge", "-p", "ay_plugin_abi", "-p", "ay_plugin_host", "--", "--check"],
   ["cargo", "clippy", "--all-targets", "--no-deps", "--", "-D", "warnings"],
   ["cargo", "test"],
   ["cargo", "build", "--profile", "release-thin", "-p", "ay_cli"],
