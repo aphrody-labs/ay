@@ -1,0 +1,22 @@
+{
+  "name": "@aphrody/ay-edge",
+  "version": "2026.12.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers edge runtime for ay — Workers Static Assets, R2 ay-releases streaming, Workers AI, Browser Rendering, Agents SDK DO, and COOP/COEP cross-origin isolation for WASM32/WebGPU/SharedArrayBuffer.",
+  "scripts": {
+    "types": "wrangler types",
+    "typecheck": "bun check --no-script -p ./tsconfig.json",
+    "test": "bun test ./test",
+    "dev": "wrangler dev",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "agents": "latest"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "wrangler": "latest"
+  }
+}
