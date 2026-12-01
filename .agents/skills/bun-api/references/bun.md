@@ -1,0 +1,437 @@
+# bun.d.ts
+
+- `"bun".int32` type_alias — A whole number from -2147483648 to 2147483647.
+- `"bun".PathLike` type_alias
+- `"bun".ArrayBufferView` type_alias
+- `"bun".BufferSource` type_alias
+- `"bun".StringOrBuffer` type_alias
+- `"bun".XMLHttpRequestBodyInit` type_alias
+- `"bun".ReadableStreamController` type_alias
+- `"bun".ReadableStreamDefaultReadResult` type_alias
+- `"bun".ReadableStreamReader` type_alias
+- `"bun".Transferable` type_alias
+- `"bun".MessageEventSource` type_alias
+- `"bun".Encoding` type_alias — An encoding label from the WHATWG Encoding Standard, as accepted by the
+- `"bun".UncaughtExceptionOrigin` type_alias
+- `"bun".MultipleResolveType` type_alias
+- `"bun".BeforeExitListener` type_alias
+- `"bun".DisconnectListener` type_alias
+- `"bun".ExitListener` type_alias
+- `"bun".RejectionHandledListener` type_alias
+- `"bun".FormDataEntryValue` type_alias
+- `"bun".WarningListener` type_alias
+- `"bun".MessageListener` type_alias
+- `"bun".SignalsListener` type_alias
+- `"bun".BlobPart` type_alias
+- `"bun".TimerHandler` type_alias
+- `"bun".DOMHighResTimeStamp` type_alias
+- `"bun".EventListenerOrEventListenerObject` type_alias
+- `"bun".BlobOrStringOrBuffer` type_alias
+- `"bun".MaybePromise` type_alias
+- `__internal.LibDomIsLoaded` type_alias
+- `__internal.UseLibDomIfAvailable` type_alias — Uses the lib.dom.d.ts definition of a global if it exists, otherwise falls back to `Otherwise`.
+- `__internal.DistributedOmit` type_alias — Like Omit, but correctly distributes over unions. Most useful for removing
+- `__internal.KeysInBoth` type_alias
+- `__internal.MergeInner` type_alias
+- `__internal.Merge` type_alias
+- `__internal.DistributedMerge` type_alias
+- `__internal.Without` type_alias
+- `__internal.XOR` type_alias
+- `"bun".ErrorEventInit` interface
+- `"bun".CloseEventInit` interface
+- `"bun".MessageEventInit` interface
+- `"bun".EventInit` interface
+- `"bun".EventListenerOptions` interface
+- `"bun".CustomEventInit` interface
+- `"bun".BunMessageEvent` interface — A message received by a target object.
+- `"bun".MessageEvent` type_alias
+- `"bun".ReadableStreamDefaultReadManyResult` interface
+- `"bun".EventSourceEventMap` interface
+- `"bun".AddEventListenerOptions` interface
+- `"bun".EventListener` interface
+- `"bun".EventListenerObject` interface
+- `"bun".FetchEvent` interface
+- `"bun".EventMap` interface
+- `"bun".StructuredSerializeOptions` interface
+- `"bun".EventSource` interface
+- `"bun".TransformerFlushCallback` interface
+- `"bun".TransformerStartCallback` interface
+- `"bun".TransformerTransformCallback` interface
+- `"bun".UnderlyingSinkAbortCallback` interface
+- `"bun".UnderlyingSinkCloseCallback` interface
+- `"bun".UnderlyingSinkStartCallback` interface
+- `"bun".UnderlyingSinkWriteCallback` interface
+- `"bun".UnderlyingSourceCancelCallback` interface
+- `"bun".UnderlyingSink` interface
+- `"bun".UnderlyingSource` interface
+- `"bun".DirectUnderlyingSource` interface
+- `"bun".UnderlyingSourcePullCallback` interface
+- `"bun".UnderlyingSourceStartCallback` interface
+- `"bun".GenericTransformStream` interface
+- `"bun".AbstractWorkerEventMap` interface
+- `"bun".WorkerEventMap` interface
+- `"bun".WorkerType` type_alias
+- `"bun".AbstractWorker` interface
+- `"bun".WorkerOptions` interface — Bun's Web Worker constructor supports some extra options on top of the API browsers have.
+- `"bun".Worker` interface
+- `"bun".Env` interface
+- `"bun".env` lexical — The environment variables of the process
+- `"bun".argv` lexical — The raw arguments passed to the process, including flags passed to Bun.
+- `"bun".WhichOptions` interface
+- `"bun".which` function — Find the path to an executable, like the `which` command in your terminal.
+- `"bun".StringWidthOptions` interface
+- `"bun".stringWidth` function — Get the column count of a string as it would be displayed in a terminal.
+- `"bun".stripANSI` function — Remove ANSI escape codes from a string.
+- `"bun".SliceAnsiOptions` interface
+- `"bun".sliceAnsi` function — Slice a string by visible column width, preserving ANSI escape codes.
+- `"bun".WrapAnsiOptions` interface
+- `"bun".wrapAnsi` function — Wrap a string to fit within the specified column width, preserving ANSI escape codes.
+- `TOML.parse` function — Parse a TOML (v1.1.0) document into a JavaScript object.
+- `TOML.stringify` function — Serialize a JavaScript object to a TOML document.
+- `XML.Value` type_alias — An element in the compact shape {@link parse} returns by default: its
+- `XML.Element` interface — An element that has attributes or child elements, in the compact shape.
+- `XML.Document` interface — A parsed document in the compact shape: exactly one key, the root
+- `XML.Node` interface — An element in the tree {@link parse} returns with `{ compact: false }`.
+- `XML.Comment` interface — `<!--comment-->` among a {@link Node}'s children.
+- `XML.ProcessingInstruction` interface — `<?target data?>` among a {@link Node}'s children.
+- `XML.ParseOptions` interface
+- `XML.parse` function — Parse an XML 1.0 document.
+- `XML.parse` function
+- `XML.parse` function
+- `XML.Scalar` type_alias — A value {@link stringify} writes as text: `String(v)`, or the ISO string of a `Date`.
+- `XML.NodeInput` interface — A {@link Node} as {@link stringify} accepts it: `attributes` and
+- `XML.stringify` function — Serialize one element to XML: a {@link NodeInput} tree (any object with a
+- `XML.stringify` function
+- `JSONC.parse` function — Parse a JSONC (JSON with Comments) string into a JavaScript value.
+- `JSONL.ParseChunkResult` interface — The result of `Bun.JSONL.parseChunk`.
+- `JSONL.parse` function — Parse a JSONL (JSON Lines) string into an array of JavaScript values.
+- `JSONL.parseChunk` function — Parse a JSONL chunk, designed for streaming use.
+- `YAML.parse` function — Parse a YAML string into a JavaScript value. Every alias (`*name`) of an anchored collection yields the
+- `YAML.stringify` function — Convert a JavaScript value into a YAML string. Strings are double quoted if they contain keywords, non-printable or
+- `markdown.Options` interface — Options for configuring the markdown parser.
+- `markdown.Component` type_alias — A component that accepts props `P`: a function, class, or HTML tag name.
+- `markdown.ChildrenProps` interface
+- `"bun".HeadingProps` interface
+- `"bun".OrderedListProps` interface
+- `"bun".ListItemProps` interface
+- `"bun".CodeBlockProps` interface
+- `"bun".CellProps` interface
+- `"bun".LinkProps` interface
+- `"bun".ImageProps` interface
+- `"bun".ComponentOverrides` interface — Component overrides for `react()`.
+- `"bun".HeadingMeta` interface — Meta passed to the `heading` callback.
+- `"bun".CodeBlockMeta` interface — Meta passed to the `code` callback.
+- `"bun".ListMeta` interface — Meta passed to the `list` callback.
+- `"bun".ListItemMeta` interface — Meta passed to the `listItem` callback.
+- `"bun".CellMeta` interface — Meta passed to `th` and `td` callbacks.
+- `"bun".LinkMeta` interface — Meta passed to the `link` callback.
+- `"bun".ImageMeta` interface — Meta passed to the `image` callback.
+- `"bun".RenderCallbacks` interface — Callbacks for `render()`. Each callback receives the accumulated children
+- `"bun".ReactOptions` interface — Options for `react()` — parser options and element symbol configuration.
+- `"bun".html` function — Render markdown to an HTML string.
+- `"bun".AnsiTheme` interface — Theme for ANSI terminal rendering.
+- `"bun".ansi` function — Render markdown to an ANSI-colored terminal string.
+- `"bun".render` function — Render markdown with custom JavaScript callbacks for each element.
+- `"bun".react` function — Render markdown to React JSX elements.
+- `JSON5.parse` function — Parse a JSON5 string into a JavaScript value.
+- `JSON5.stringify` function — Convert a JavaScript value into a JSON5 string. Object keys that are
+- `resolveSync` function — Synchronously resolve a `moduleId` as though it were imported from `parent`
+- `resolve` function — Resolve a `moduleId` as though it were imported from `parent`
+- `write` function — Use the fastest syscalls available to copy from `input` into `destination`.
+- `write` function — Persist a {@link Response} or {@link Request} body to disk. The body is
+- `write` function — Persist a {@link Response} or {@link Request} body to disk. The body is
+- `write` function — Use the fastest syscalls available to copy from `input` into `destination`.
+- `write` function — Use the fastest syscalls available to copy from `input` into `destination`.
+- `SystemError` interface — An `Error` from a failed system call, with optional `errno`, `code`,
+- `concatArrayBuffers` function — Concatenate an array of typed arrays into a single `ArrayBuffer`.
+- `concatArrayBuffers` function
+- `concatArrayBuffers` function
+- `readableStreamToArrayBuffer` function — Consume all data from a {@link ReadableStream} until it closes or errors,
+- `readableStreamToFormData` function — Consume all data from a {@link ReadableStream} until it closes or errors.
+- `readableStreamToArray` function — Consume all data from a {@link ReadableStream} until it closes or errors.
+- `escapeHTML` function — Escape the following characters in a string:
+- `pathToFileURL` function — Convert a filesystem path to a file:// URL.
+- `peek` function — Extract the value from the Promise in the same tick of the event loop
+- `peek.status` function — Read a promise's state without awaiting it: `"pending"`, `"fulfilled"`, or `"rejected"`.
+- `fileURLToPath` function — Convert a {@link URL} to a filesystem path.
+- `ArrayBufferSink` class — Fast incremental writer that becomes an {@link ArrayBuffer} on end().
+- `dns.lookup` function — Look up the IP address for a hostname
+- `dns.prefetch` function — **Experimental API**
+- `dns.getCacheStats` function — **Experimental API**
+- `dns.ADDRCONFIG` lexical
+- `dns.ALL` lexical
+- `dns.V4MAPPED` lexical
+- `DNSLookup` interface
+- `FileBlob` interface
+- `BunFile` interface — [`Blob`](https://developer.mozilla.org/en-US/docs/Web/API/Blob) powered by the fastest system calls available for operating on files.
+- `CSRFAlgorithm` type_alias
+- `CSRFGenerateOptions` interface
+- `CSRFVerifyOptions` interface
+- `CSRF.generate` function — Generate a CSRF token.
+- `CSRF.verify` function — Verify a CSRF token.
+- `MacroMap` type_alias —   Use macros as regular imports.
+- `hash` lexical — Hash a string or array buffer using Wyhash
+- `Hash` interface
+- `JavaScriptLoader` type_alias
+- `deepEquals` function — Fast deep-equality check two objects.
+- `deepMatch` function — Returns true if all properties in the subset exist in the
+- `TSConfig` interface — tsconfig.json options supported by Bun
+- `TranspilerOptions` interface
+- `Transpiler` class — Quickly transpile TypeScript, JSX, or JS to modern JavaScript.
+- `ImportKind` type_alias
+- `Import` interface
+- `Build.Architecture` type_alias
+- `Build.Libc` type_alias
+- `Build.SIMD` type_alias
+- `Build.CompileTarget` type_alias
+- `Build.TrimFeature` type_alias — The name of a feature of Bun that `compile.trim.allow` keeps in an executable and
+- `BuildConfig` interface
+- `AotReport` type_alias
+- `TrimOptions` interface
+- `CompileBuildOptions` interface
+- `Password.Argon2Algorithm` interface
+- `Password.BCryptAlgorithm` interface
+- `Password.AlgorithmLabel` type_alias
+- `password` lexical — Hash and verify passwords using argon2 or bcrypt. The default is argon2.
+- `secrets` lexical — Securely store and retrieve sensitive credentials using the operating system's native credential storage.
+- `BuildArtifact` interface — A file generated by the bundler.
+- `BuildOutput` interface — The output of a build
+- `BuildMetafile` interface — Build metadata: every input and output file, its size, and the imports
+- `build` function — Bundles JavaScript, TypeScript, CSS, HTML and other supported files into optimized outputs.
+- `ErrorLike` interface
+- `TLSOptions` interface — Options for TLS connections
+- `SocketAddress` interface
+- `file` function — [`Blob`](https://developer.mozilla.org/en-US/docs/Web/API/Blob) powered by the fastest system calls available for operating on files.
+- `embeddedFiles` lexical — A list of files embedded into the standalone executable, lexicographically sorted by name.
+- `isStandaloneExecutable` lexical — `true` when the current process is a standalone executable produced by
+- `file` function — `Blob` that uses the fastest system calls available to operate on files.
+- `file` function — [`Blob`](https://developer.mozilla.org/en-US/docs/Web/API/Blob) powered by the fastest system calls available for operating on files.
+- `allocUnsafe` function — Allocate a new [`Uint8Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) without zeroing the bytes.
+- `BunInspectOptions` interface — Options for `Bun.inspect`
+- `WebSocketOptionsProtocolsOrProtocol` type_alias
+- `WebSocketOptionsTLS` type_alias
+- `WebSocketOptionsHeaders` type_alias
+- `WebSocketOptionsProxy` type_alias
+- `WebSocketOptionsCompression` type_alias
+- `WebSocketOptions` type_alias — Constructor options for the `Bun.WebSocket` client
+- `WebSocketEventMap` interface
+- `WebSocket` interface — A WebSocket client implementation
+- `inspect` function — Pretty-prints an object to a `string`, the same as {@link console.log}
+- `inspect.custom` lexical — Symbol for declaring a custom inspect function on an object. Same as `util.inspect.custom` in Node.js.
+- `inspect.table` function — Pretty-print an object or array as a table
+- `inspect.table` function
+- `MMapOptions` interface
+- `mmap` function — Open a file as a live-updating `Uint8Array` without copying memory
+- `stdout` lexical — Write to stdout
+- `stderr` lexical — Write to stderr
+- `stdin` lexical — Read from stdin
+- `StringLike` type_alias
+- `ColorInput` type_alias — Valid inputs for {@link color}
+- `color` function — Converts a color to a different format
+- `color` function — Convert any color input to rgb
+- `color` function — Convert any color input to rgba
+- `color` function — Convert any color input to rgb
+- `color` function — Convert any color input to rgba
+- `color` function — Convert any color input to a number
+- `ModuleGraphOptions` interface
+- `ModuleGraph` class — A further instantiation of ES module graphs in **this** global object.
+- `semver.satisfies` function — Tests whether `version` satisfies `range`. Both arguments are stringified first.
+- `semver.order` function — Returns 0 if the versions are equal, 1 if `v1` is greater, or -1 if `v2` is greater.
+- `diff.Change` interface — A run of tokens that were kept, removed or added.
+- `diff.Options` interface
+- `diff.TextOptions` interface
+- `diff.LinesOptions` interface
+- `diff.HunksOptions` interface
+- `diff.PatchOptions` interface
+- `diff.Hunk` interface — One `@@` section of a unified diff.
+- `diff.FilePatch` interface — What a patch changes in one file. A property is absent when the patch does not say.
+- `diff.lines` function — Compare two strings line by line. A line includes its `\n` or `\r\n`.
+- `diff.lines` function
+- `diff.words` function — Compare two strings word by word. A token is a word of letters, digits and `_`, a run of spaces,
+- `diff.words` function
+- `diff.chars` function — Compare two strings by Unicode code point.
+- `diff.chars` function
+- `diff.arrays` function — Compare two arrays element by element, with `===`.
+- `diff.arrays` function
+- `diff.hunks` function — Compare two strings line by line and group the changes into the hunks of a unified diff.
+- `diff.hunks` function
+- `diff.createPatch` function — Compare two strings line by line and format the result as a unified diff, like `diff -u`.
+- `diff.createPatch` function
+- `diff.parsePatch` function — Parse a unified diff, as written by `diff -u`, `git diff`, `git format-patch`, `svn diff` or `hg diff`.
+- `diff.applyPatch` function — Apply a patch for one file to `source`.
+- `unsafe.arrayBufferToString` function — Cast bytes to a `String` without copying. This is the fastest way to get a `String` from a `Uint8Array` or `ArrayBuffer`.
+- `unsafe.arrayBufferToString` function — Cast bytes to a `String` without copying. This is the fastest way to get a `String` from a `Uint16Array`
+- `unsafe.gcAggressionLevel` function — Force the garbage collector to run extremely often,
+- `unsafe.mimallocDump` function — Dump the mimalloc heap to the console
+- `unsafe.setJITPolicy` function — Scale JavaScriptCore's JIT tier-up thresholds for the current thread's VM.
+- `unsafe.memoryFootprint` function — Per-process memory footprint in bytes: the memory that only this
+- `DigestEncoding` type_alias
+- `enableANSIColors` lexical — Whether ANSI colors are enabled for stdin and stdout
+- `main` lexical — Absolute path of the script that launched Bun
+- `gc` function — Manually trigger the garbage collector
+- `HeapSnapshot` interface — JavaScriptCore engine's internal heap snapshot format
+- `nanoseconds` function — Returns the number of nanoseconds since the process was started, measured with a
+- `generateHeapSnapshot` function — Generates a heap snapshot in JavaScriptCore's format. View it with `bun --inspect` or
+- `generateHeapSnapshot` function — Generates a V8 heap snapshot for use with Chrome DevTools or Visual Studio Code
+- `generateHeapSnapshot` function — Generates a V8 heap snapshot as an `ArrayBuffer` containing the UTF-8 encoded JSON.
+- `shrink` function — The next time JavaScriptCore is idle, clear unused memory and attempt to reduce the heap size.
+- `openInEditor` function — Open a file in your local editor. The editor is detected from `$VISUAL` or `$EDITOR`
+- `fetch` variable
+- `EditorOptions` interface
+- `CryptoHashInterface` abstract_class — This class only exists in types
+- `SupportedCryptoAlgorithms` type_alias
+- `CryptoHasher` class — Hardware-accelerated cryptographic hash functions
+- `sleep` function — Returns a `Promise` that resolves after the given number of milliseconds,
+- `sleepSync` function — Block the thread for a given number of milliseconds.
+- `sha` function — Hash `input` using [SHA-2 512/256](https://en.wikipedia.org/wiki/SHA-2#Comparison_of_SHA_functions)
+- `sha` function — Hash `input` using [SHA-2 512/256](https://en.wikipedia.org/wiki/SHA-2#Comparison_of_SHA_functions)
+- `SHA1` class — This is not the default because it's not cryptographically secure and it's slower than {@link SHA512}
+- `MD5` class
+- `MD4` class
+- `SHA224` class
+- `SHA512` class
+- `SHA384` class
+- `SHA256` class
+- `SHA512_256` class — See also {@link sha}
+- `CompressionFormat` type_alias — Extends the standard web formats with `brotli` and `zstd` support.
+- `ZlibCompressionOptions` interface — Compression options for `Bun.deflateSync` and `Bun.gzipSync`
+- `LibdeflateCompressionOptions` interface
+- `deflateSync` function — Compresses a chunk of data with the `zlib` DEFLATE algorithm.
+- `gzipSync` function — Compresses a chunk of data with the `zlib` GZIP algorithm.
+- `inflateSync` function — Decompresses a chunk of data with the `zlib` INFLATE algorithm.
+- `gunzipSync` function — Decompresses a chunk of data with the `zlib` GUNZIP algorithm.
+- `zstdCompressSync` function — Compresses a chunk of data with the Zstandard (zstd) compression algorithm.
+- `zstdCompress` function — Compresses a chunk of data with the Zstandard (zstd) compression algorithm.
+- `zstdDecompressSync` function — Decompresses a chunk of data with the Zstandard (zstd) decompression algorithm.
+- `zstdDecompress` function — Decompresses a chunk of data with the Zstandard (zstd) decompression algorithm.
+- `Target` type_alias
+- `Loader` type_alias — https://bun.com/docs/bundler/loaders
+- `PluginConstraints` interface
+- `OnLoadResultSourceCode` interface
+- `OnLoadResultObject` interface
+- `OnLoadArgs` interface
+- `OnLoadResult` type_alias — Return `undefined` or `null` to skip the module. The next matching `onLoad`
+- `OnLoadCallback` type_alias
+- `OnStartCallback` type_alias
+- `OnEndCallback` type_alias
+- `OnBeforeParseCallback` type_alias
+- `OnResolveArgs` interface
+- `OnResolveResult` interface
+- `OnResolveCallback` type_alias
+- `FFIFunctionCallable` type_alias
+- `PluginBuilder` interface — The builder object passed to `Bun.plugin`
+- `BunPlugin` interface — A Bun plugin. Used for extending Bun's behavior at runtime, or with {@link Bun.build}
+- `BunRegisterPlugin` interface — Extend Bun's module resolution and loading behavior
+- `plugin` lexical
+- `isMainThread` lexical — Whether the current global scope is the main thread
+- `HTMLBundle` interface — The result of importing an HTML file, at runtime or at build time.
+- `Socket` interface — A TCP or TLS socket connection.
+- `TLSUpgradeOptions` interface
+- `SocketListener` interface
+- `TCPSocketListener` interface
+- `UnixSocketListener` interface
+- `TCPSocket` interface
+- `TLSSocket` interface
+- `BinaryTypeList` interface
+- `BinaryType` type_alias
+- `SocketHandler` interface
+- `SocketOptions` interface
+- `TCPSocketListenOptions` interface
+- `TCPSocketConnectOptions` interface
+- `UnixSocketOptions` interface
+- `FdSocketOptions` interface
+- `connect` function — Create a TCP client that connects to a server
+- `connect` function — Create a client that connects to a server over a Unix socket
+- `listen` function — Create a TCP server that listens on a port
+- `listen` function — Create a server that listens on a Unix socket
+- `udp.Data` type_alias
+- `udp.ReceiveFlags` interface — Extra metadata passed to the `data` callback for each received datagram.
+- `udp.SocketHandler` interface
+- `udp.ConnectedSocketHandler` interface
+- `udp.SocketOptions` interface
+- `udp.ConnectSocketOptions` interface
+- `udp.BaseUDPSocket` interface
+- `udp.ConnectedSocket` interface
+- `udp.Socket` interface
+- `udpSocket` function — Create a UDP socket
+- `udpSocket` function
+- `Spawn.Readable` type_alias — Option for stdout/stderr
+- `Spawn.Writable` type_alias — Option for stdin
+- `Spawn.OptionsObject` type_alias
+- `Spawn.BaseOptions` interface
+- `Spawn.SpawnSyncOptions` interface
+- `Spawn.SpawnOptions` interface
+- `Spawn.ReadableToIO` type_alias
+- `Spawn.ReadableToSyncIO` type_alias
+- `Spawn.WritableIO` type_alias
+- `Spawn.WritableToIO` type_alias
+- `ResourceUsage` interface
+- `Subprocess` interface — A process created by {@link Bun.spawn}.
+- `SyncSubprocess` interface — A process created by {@link Bun.spawnSync}.
+- `spawn` function — Spawn a new process
+- `spawn` function — Spawn a new process
+- `spawnSync` function — Synchronously spawn a new process
+- `spawnSync` function — Synchronously spawn a new process
+- `CronController` interface — Controller object passed to the `scheduled()` handler when a cron job fires.
+- `CronWithAutocomplete` type_alias — A cron schedule: a 5-field expression (`minute hour day month weekday`) or a nickname.
+- `CronJob` interface — A handle to an in-process cron job returned by {@link Bun.cron} when called with a callback.
+- `CronOptions` interface — Options for the in-process {@link Bun.cron} callback overload and {@link Bun.cron.parse}.
+- `cron` lexical — Schedule cron jobs.
+- `ReadableSubprocess` type_alias — Utility type for any process from {@link Bun.spawn()} with both stdout and stderr set to `"pipe"`
+- `WritableSubprocess` type_alias — Utility type for any process from {@link Bun.spawn()} with stdin set to `"pipe"`
+- `PipedSubprocess` type_alias — Utility type for any process from {@link Bun.spawn()} with stdin, stdout, stderr all set to `"pipe"`. A combination of {@link ReadableSubprocess} and {@link WritableSubprocess}
+- `NullSubprocess` type_alias — Utility type for any process from {@link Bun.spawn()} with stdin, stdout, stderr all set to `null` or similar.
+- `ReadableSyncSubprocess` type_alias — Utility type for any process from {@link Bun.spawnSync()} with both stdout and stderr set to `"pipe"`
+- `NullSyncSubprocess` type_alias — Utility type for any process from {@link Bun.spawnSync()} with both stdout and stderr set to `null` or similar
+- `TerminalOptions` interface — Options for creating a pseudo-terminal (PTY).
+- `Terminal` class — A pseudo-terminal (PTY) for spawning interactive terminal programs.
+- `FetchProxyOption` type_alias — The proxy a `fetch()` uses.
+- `FetchSessionInit` interface
+- `FetchSession` class — Connection settings shared by the `fetch()` calls that name it, and the
+- `FileSystemRouterOptions` interface — Options for the {@link FileSystemRouter} constructor.
+- `FileSystemRouter` class — Resolve routes against a directory of files using Next.js-style (`pages`
+- `MatchedRoute` interface
+- `version` lexical — The current version of Bun
+- `version_with_sha` lexical — The current version of Bun with the shortened commit sha of the build
+- `revision` lexical — The git sha at the time the currently-running version of Bun was compiled
+- `indexOfLine` function — Find the index of a newline character in potentially ill-formed UTF-8 text.
+- `GlobScanOptions` interface
+- `Glob` class — Match files using [glob patterns](https://en.wikipedia.org/wiki/Glob_(programming)).
+- `Image.ErrorCode` type_alias — Stable `error.code` values set on rejections from `Bun.Image` terminals.
+- `Image.Format` type_alias — `bmp`/`tiff`/`gif` are decode-only — `metadata().format` may report them
+- `Image.Filter` type_alias
+- `Image.ConstructorOptions` interface
+- `Image.ResizeOptions` interface
+- `Image.ModulateOptions` interface
+- `Image.Metadata` interface
+- `Image` class — Decode, transform and re-encode images. Ships its own JPEG, PNG and
+- `WebView.Modifier` type_alias
+- `WebView.VirtualKey` type_alias
+- `WebView.ClickOptions` interface
+- `WebView.ClickSelectorOptions` interface
+- `WebView.ScrollToOptions` interface
+- `WebView.PressOptions` interface
+- `WebView.Backend` type_alias — Browser backend selection.
+- `WebView.ConsoleCapture` type_alias — Console capture. Called for each `console.*` invocation in the page.
+- `WebView.ConstructorOptions` interface
+- `WebView` class — A headless browser view for automation. WKWebView on macOS (zero
+- `ArchiveInput` type_alias — Input data for creating an archive. Can be:
+- `ArchiveCompression` type_alias — Compression format for archive output.
+- `ArchiveOptions` interface — Options for creating an Archive instance.
+- `ArchiveExtractOptions` interface — Options for extracting archive contents.
+- `Archive` class — Create and extract tar archives, with optional gzip compression.
+- `randomUUIDv7` function — Generate a UUIDv7, a sequential ID based on the current timestamp with a random component.
+- `randomUUIDv7` function — Generate a UUIDv7 as a `Buffer`.
+- `randomUUIDv5` function — Generate a UUIDv5, a name-based UUID derived from the SHA-1 hash of a namespace UUID and a name.
+- `randomUUIDv5` function — Generate a UUIDv5 as a `Buffer`.
+- `BunLockFile` type_alias — The structure of Bun's lockfile, `bun.lock`
+- `BunLockFileBasePackageInfo` type_alias
+- `BunLockFileWorkspacePackage` type_alias
+- `BunLockFilePackageInfo` type_alias
+- `BunLockFilePackageArray` type_alias
+- `CookieInit` interface
+- `CookieStoreDeleteOptions` interface
+- `CookieStoreGetOptions` interface
+- `CookieSameSite` type_alias
+- `Cookie` class — A single HTTP cookie: its name, value, and attributes.
+- `CookieMap` class — A Map-like collection of cookies.

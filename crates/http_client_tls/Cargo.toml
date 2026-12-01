@@ -15,3 +15,5 @@ log = { workspace = true, features = ["serde"] }
 rustls.workspace = true
 rustls-platform-verifier.workspace = true
 webpki-roots.workspace = true
+
+[lints]

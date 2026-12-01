@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "yoyo-infinite": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Aphrody yoyo Infinite LLM Router (327 providers / 10,078 models + RTX 4070 Heretic)",
+      "options": {
+        "baseURL": "http://127.0.0.1:4389/v1"
+      },
+      "models": {
+        "auto": { "name": "Auto (System 1/2 Adaptive)" },
+        "infinite": { "name": "Infinite No-Limits Failover" },
+        "system1": { "name": "System 1 Lowest-Latency Reflex" },
+        "system2": { "name": "System 2 Deep Reasoning" },
+        "local": { "name": "RTX 4070 Local Heretic Uncensored" },
+        "multimodal": { "name": "Multimodal (Vision + Audio + Video)" }
+      }
+    }
+  },
+  "mcp": {
+    "aphrody-one": {
+      "type": "remote",
+      "url": "http://127.0.0.1:4388/mcp",
+      "enabled": true
+    }
+  }
+}

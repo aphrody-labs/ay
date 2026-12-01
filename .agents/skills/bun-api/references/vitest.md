@@ -1,0 +1,103 @@
+# vitest.d.ts
+
+- `"vitest".assert` lexical
+- `"vitest".should` lexical
+- `"vitest".Awaitable` type_alias
+- `"vitest".Procedure` type_alias
+- `"vitest".Constructable` interface
+- `"vitest".MockResultReturn` interface
+- `"vitest".MockResultIncomplete` interface
+- `"vitest".MockResultThrow` interface
+- `"vitest".MockResult` type_alias
+- `"vitest".MockSettledResultIncomplete` interface
+- `"vitest".MockSettledResultFulfilled` interface
+- `"vitest".MockSettledResultRejected` interface
+- `"vitest".MockSettledResult` type_alias
+- `"vitest".MockParameters` type_alias
+- `"vitest".MockReturnType` type_alias
+- `"vitest".MockThis` type_alias
+- `"vitest".MockImplementation` type_alias
+- `"vitest".MockContext` interface — The calls that a mock has recorded.
+- `"vitest".MockInstance` interface — A mock's methods. `vi.fn()` and `vi.spyOn()` return a {@link Mock}, which is also callable.
+- `"vitest".Mock` type_alias — A mock function or class, as returned by `vi.fn()` and `vi.spyOn()`.
+- `"vitest".Methods` type_alias
+- `"vitest".Properties` type_alias
+- `"vitest".Classes` type_alias
+- `"vitest".PartialMaybePromise` type_alias
+- `"vitest".DeepPartial` type_alias
+- `"vitest".DeepPartialMaybePromise` type_alias
+- `"vitest".ImplementationOf` type_alias
+- `"vitest".PartialMock` type_alias
+- `"vitest".DeepPartialMock` type_alias
+- `"vitest".MaybeMockedConstructor` type_alias
+- `"vitest".MockedFunction` type_alias — A function typed as a {@link Mock}, with its own methods typed as mocks too.
+- `"vitest".PartiallyMockedFunction` type_alias
+- `"vitest".MockedFunctionDeep` type_alias
+- `"vitest".PartiallyMockedFunctionDeep` type_alias
+- `"vitest".MockedObject` type_alias — An object with its methods typed as mocks. Nested objects keep their types.
+- `"vitest".MockedObjectDeep` type_alias
+- `"vitest".MaybeMocked` type_alias
+- `"vitest".MaybeMockedDeep` type_alias
+- `"vitest".MaybePartiallyMocked` type_alias
+- `"vitest".MaybePartiallyMockedDeep` type_alias
+- `"vitest".MockedClass` type_alias — A class typed as a mock. Its prototype's methods are typed as mocks too.
+- `"vitest".Mocked` type_alias — `T` with its methods and classes typed as mocks. It's still assignable to `T`.
+- `"vitest".SpyOnValue` type_alias
+- `"vitest".SharedUtils` type_alias
+- `"vitest".ReturnsVitestUtils` type_alias
+- `"vitest".VitestSharedUtils` type_alias
+- `"vitest".VitestUtils` interface — The type of {@link vi}.
+- `"vitest".vi` lexical — Mocks, fake timers and the other test utilities.
+- `"vitest".Matchers` interface — Declare your custom matchers here. They're then typed on `expect()`, `.not`, `.resolves` and `.rejects`, and as
+- `"vitest".JestAssertion` interface — The built-in matchers. As in Vitest, expected values aren't checked against the type passed to `expect()`.
+- `"vitest".Assertion` interface — The return type of `expect()`.
+- `"vitest".AsymmetricMatchersContaining` interface — The asymmetric matchers, such as `expect.stringContaining()`.
+- `"vitest".ExpectStatic` interface — The type of {@link expect}.
+- `"vitest".MatcherState` type_alias — The `this` value inside a matcher passed to `expect.extend()`.
+- `"vitest".SyncMatcherResult` type_alias
+- `"vitest".AsyncMatcherResult` type_alias
+- `"vitest".MatcherResult` type_alias
+- `"vitest".Matcher` interface — A matcher passed to `expect.extend()`.
+- `"vitest".MatchersObject` type_alias — The object passed to `expect.extend()`.
+- `"vitest".expect` lexical — Wraps a value so you can check it with a matcher.
+- `"vitest".expectTypeOf` lexical
+- `"vitest".ExpectTypeOf` type_alias
+- `"vitest".AssertType` interface
+- `"vitest".assertType` lexical — Fails to compile unless `value` is assignable to `T`. It does nothing at run time.
+- `"vitest".TaskMeta` interface — Declare the properties your tests store in `task.meta` here.
+- `"vitest".RunMode` type_alias
+- `"vitest".TaskState` type_alias
+- `"vitest".RunnerTestSuite` interface — A `describe()` block.
+- `"vitest".RunnerTestFile` interface — A test file.
+- `"vitest".RunnerTestCase` interface — A test.
+- `"vitest".RunnerTask` type_alias
+- `"vitest".OnTestFailedHandler` type_alias
+- `"vitest".OnTestFinishedHandler` type_alias
+- `"vitest".TestContext` interface — The object passed to a test and to its `beforeEach()` and `afterEach()` hooks. Declare the properties your hooks
+- `"vitest".TestOptions` interface
+- `"vitest".SuiteOptions` interface
+- `"vitest".TestFunction` type_alias
+- `"vitest".TaskName` type_alias — Passing a function or class uses its `name`.
+- `"vitest".Register` interface
+- `"vitest".Writable` type_alias
+- `"vitest".Each` interface
+- `"vitest".FixtureFunction` type_alias
+- `"vitest".Fixture` type_alias
+- `"vitest".Fixtures` type_alias
+- `"vitest".Extended` type_alias
+- `"vitest".FixtureValue` type_alias
+- `"vitest".beforeAll` function — Runs once before all tests in the enclosing `describe()` block, or in the file. If the callback returns a function,
+- `"vitest".afterAll` function — Runs once after all tests in the enclosing `describe()` block, or in the file.
+- `"vitest".beforeEach` function — Runs before each test. If the callback returns a function, that function runs after the `afterEach` hooks.
+- `"vitest".afterEach` function — Runs after each test.
+- `"vitest".aroundEach` function — Wraps each test and its `beforeEach` and `afterEach` hooks. The callback must call `runTest()`.
+- `"vitest".aroundAll` function — Wraps the enclosing `describe()` block, or the file. The callback must call `runSuite()`.
+- `"vitest".TestAPI` interface — The type of {@link test} and of the `test` that `test.extend()` returns.
+- `"vitest".SuiteAPI` interface — The type of {@link describe}.
+- `"vitest".test` lexical — Runs a test. The callback receives the {@link TestContext}. Without a callback, the test is marked as todo.
+- `"vitest".describe` lexical — Groups tests into a block.
+- `"vitest".onTestFinished` function — Runs `fn` after the current test, its `afterEach` hooks and its fixture teardown.
+- `"vitest".onTestFailed` function — Like `onTestFinished()`, but only runs if the test failed.
+- `"vitest".TestRunner` lexical
+- `"vitest".ProvidedContext` interface — The values that {@link inject} can return.
+- `"vitest".inject` function — Always returns `undefined`, because `bun test` has no `provide` option or global setup file.

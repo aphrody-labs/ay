@@ -1,0 +1,17 @@
+[package]
+name = "dioxus-devtools-types"
+edition = "2024"
+version = "0.8.0-alpha.4"
+authors = ["Jonathan Kelley", "Evan Almloff"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/DioxusLabs/dioxus/"
+homepage = "https://dioxuslabs.com"
+description = "CLI Configuration for dioxus-cli"
+keywords = ["dom", "ui", "gui", "react", ]
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+dioxus-vdom = { workspace = true, features = ["serialize"] }
+subsecond-types = { workspace = true }
+
+[lints]

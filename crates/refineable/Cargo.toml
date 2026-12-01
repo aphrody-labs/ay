@@ -13,3 +13,5 @@ test = false
 
 [dependencies]
 derive_refineable.workspace = true
+
+[lints]

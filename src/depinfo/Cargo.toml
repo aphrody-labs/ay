@@ -1,0 +1,20 @@
+[package]
+name = "depinfo"
+version = "0.8.0-alpha.4"
+edition = "2024"
+authors = ["Jonathan Kelley"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/DioxusLabs/dioxus/"
+homepage = "https://dioxuslabs.com"
+description = "Depinfo parser for Rust"
+keywords = ["rustc", "cargo", "dep-info" ]
+
+[dependencies]
+thiserror = { workspace = true }
+dunce = { workspace = true, optional = true }
+
+[features]
+default = ["canonicalize"]
+canonicalize = ["dep:dunce"]
+
+[lints]

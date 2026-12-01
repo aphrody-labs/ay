@@ -1,6 +1,11 @@
 {
   "$schema": "https://modelcontextprotocol.io/schemas/mcp-config.json",
   "mcpServers": {
+    "ay-bun-mcp": {
+      "command": "bun",
+      "args": ["packages/ay-bun-kit/src/mcp-lsp.ts", "mcp"],
+      "description": "Unified Bun canary MCP server: 22 Bun skills, 664 API/doc/changelog refs, TypeScript 7 bun check, and fused 6-repo Design/Web/SEO/Icons + 253 Upstream Showcases catalog."
+    },
     "aphrody-kb": {
       "type": "http",
       "url": "https://kb.aphrody.com/mcp",

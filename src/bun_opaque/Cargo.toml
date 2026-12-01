@@ -1,0 +1,11 @@
+[package]
+name = "bun_opaque"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+
+[lints]

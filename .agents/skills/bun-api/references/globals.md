@@ -1,0 +1,213 @@
+# globals.d.ts
+
+- `__internal.NodeCryptoWebcryptoCryptoKey` type_alias
+- `__internal.NodeCryptoWebcryptoCryptoKeyPair` type_alias
+- `__internal.LibEmptyOrNodeCryptoWebcryptoSubtleCrypto` type_alias
+- `__internal.LibWorkerOrBunWorker` type_alias
+- `__internal.LibEmptyOrBunWebSocket` type_alias
+- `__internal.LibEmptyOrNodeStreamWebCompressionStream` type_alias
+- `__internal.LibEmptyOrNodeStreamWebDecompressionStream` type_alias
+- `__internal.LibPerformanceOrNodePerfHooksPerformance` type_alias
+- `__internal.LibEmptyOrPerformanceEntry` type_alias
+- `__internal.LibEmptyOrPerformanceMark` type_alias
+- `__internal.LibEmptyOrPerformanceMeasure` type_alias
+- `__internal.LibEmptyOrPerformanceObserver` type_alias
+- `__internal.LibEmptyOrPerformanceObserverEntryList` type_alias
+- `__internal.LibEmptyOrPerformanceResourceTiming` type_alias
+- `__internal.LibEmptyOrNodeUtilTextEncoder` type_alias
+- `__internal.LibEmptyOrNodeStreamWebTextEncoderStream` type_alias
+- `__internal.LibEmptyOrNodeUtilTextDecoder` type_alias
+- `__internal.LibEmptyOrNodeStreamWebTextDecoderStream` type_alias
+- `__internal.LibEmptyOrNodeReadableStream` type_alias
+- `__internal.LibEmptyOrNodeWritableStream` type_alias
+- `__internal.LibEmptyOrNodeMessagePort` type_alias
+- `__internal.LibEmptyOrBroadcastChannel` type_alias
+- `__internal.LibEmptyOrEventSource` type_alias
+- `__internal.LibEmptyOrReadableByteStreamController` type_alias
+- `__internal.LibEmptyOrReadableStreamBYOBReader` type_alias
+- `__internal.LibEmptyOrReadableStreamBYOBRequest` type_alias
+- `__internal.BunEvent` interface — The Node.js-flavored members of the global `Event`. The global interface
+- `__internal.LibEmptyOrBunEvent` type_alias
+- `__internal.BunEventTarget` interface — The Node.js-flavored members of the global `EventTarget`, used only when
+- `__internal.LibEmptyOrBunEventTarget` type_alias
+- `ReadableStream` interface
+- `ReadableStream` variable
+- `WritableStream` interface
+- `WritableStream` variable
+- `CompressionStream` interface
+- `CompressionStream` variable
+- `DecompressionStream` interface
+- `DecompressionStream` variable
+- `Worker` interface
+- `Worker` variable
+- `WebSocket` interface — A WebSocket client implementation.
+- `WebSocket` variable — A WebSocket client implementation.
+- `Crypto` interface
+- `Crypto` variable
+- `crypto` variable
+- `TextEncoder` interface — An implementation of the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/) `TextEncoder` API. All
+- `TextEncoder` variable
+- `TextDecoder` interface — An implementation of the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/) `TextDecoder` API.
+- `TextDecoder` variable
+- `Event` interface
+- `Event` variable
+- `EventTarget` interface
+- `EventTarget` variable
+- `File` interface
+- `File` variable
+- `ShadowRealm` interface — A [ShadowRealm](https://github.com/tc39/proposal-shadowrealm/blob/main/explainer.md#introduction)
+- `ShadowRealm` variable
+- `queueMicrotask` function
+- `reportError` function — Log an error using the default exception handler
+- `Timer` interface
+- `clearInterval` function — Cancel a repeating timer.
+- `clearTimeout` function — Cancel a delayed function call.
+- `clearImmediate` function — Cancel an immediate function call.
+- `setImmediate` function — Run a function immediately after the main event loop is vacant
+- `setInterval` function — Run a function every `interval` milliseconds
+- `setTimeout` function — Run a function after `timeout` milliseconds
+- `addEventListener` function
+- `addEventListener` function
+- `removeEventListener` function
+- `removeEventListener` function
+- `ErrorEvent` interface — An event that provides information about an error in a script or in a file.
+- `ErrorEvent` variable
+- `CloseEvent` interface — A CloseEvent is sent to clients using WebSockets when the connection is closed. This is delivered to the listener indicated by the WebSocket object's onclose attribute.
+- `CloseEvent` variable
+- `MessageEvent` interface
+- `MessageEvent` variable
+- `CustomEvent` interface
+- `CustomEvent` variable
+- `EventListener` interface
+- `EventListenerObject` interface
+- `FetchEvent` interface
+- `EventMap` interface
+- `AddEventListenerOptions` interface
+- `Loader` variable — Low-level JavaScriptCore API for accessing the native ES module loader (not a Bun API)
+- `QueuingStrategy` interface
+- `QueuingStrategyInit` interface
+- `ByteLengthQueuingStrategy` interface — A built-in byte-length queuing strategy for use when constructing streams.
+- `ByteLengthQueuingStrategy` variable
+- `ReadableStreamDefaultController` interface
+- `ReadableStreamDirectController` interface
+- `ReadableStreamDefaultController` variable
+- `ReadableStreamDefaultReader` interface
+- `ReadableStreamDefaultReader` variable
+- `ReadableStreamGenericReader` interface
+- `ReadableStreamDefaultReadDoneResult` interface
+- `ReadableStreamDefaultReadValueResult` interface
+- `ReadableWritablePair` interface — A `{ readable, writable }` pair, such as a transform stream.
+- `WritableStreamDefaultController` interface
+- `WritableStreamDefaultController` variable
+- `WritableStreamDefaultWriter` interface — The object returned by `WritableStream.getWriter()`. Once created, it locks the writer to the `WritableStream`, ensuring that no other streams can write to the underlying sink.
+- `WritableStreamDefaultWriter` variable
+- `TransformStream` interface
+- `TransformStream` variable
+- `TransformStreamDefaultController` interface
+- `TransformStreamDefaultController` variable
+- `StreamPipeOptions` interface — Options that control how piping behaves under errors and closure.
+- `CountQueuingStrategy` interface — A built-in chunk-counting queuing strategy for use when constructing streams.
+- `CountQueuingStrategy` variable
+- `QueuingStrategySize` interface
+- `Transformer` interface
+- `Dict` interface
+- `ReadOnlyDict` interface
+- `ErrnoException` interface
+- `DOMException` interface — An abnormal event (called an exception) that occurs when calling a method or
+- `DOMException` variable
+- `alert` function
+- `confirm` function
+- `prompt` function
+- `SubtleCrypto` interface
+- `SubtleCrypto` variable
+- `CryptoKey` interface
+- `CryptoKey` variable
+- `CryptoKeyPair` interface
+- `Position` interface
+- `ResolveMessage` class
+- `BuildMessage` class
+- `ErrorOptions` interface
+- `Error` interface
+- `ErrorConstructor` interface
+- `ArrayBufferConstructor` interface
+- `ArrayBuffer` interface
+- `SharedArrayBuffer` interface
+- `ArrayConstructor` interface
+- `ConsoleOptions` interface
+- `Console` interface
+- `console` variable
+- `ImportMetaEnv` interface
+- `"bun".ImportMetaGlobOptions` interface — Options for {@link ImportMeta.glob}
+- `__internal.ImportMetaGlob` interface
+- `ImportMeta` interface
+- `require` variable — NodeJS-style `require` function
+- `exports` variable — Same as module.exports
+- `NodeModule` interface
+- `module` variable
+- `structuredClone` function — Creates a deep clone of an object.
+- `postMessage` function — Post a message to the parent thread.
+- `EventSourceInit` interface
+- `PromiseConstructor` interface
+- `Navigator` interface
+- `navigator` variable
+- `BlobPropertyBag` interface
+- `WorkerOptions` interface
+- `Blob` interface
+- `Blob` variable
+- `Uint8Array` interface
+- `Uint8ArrayConstructor` interface
+- `BroadcastChannel` interface
+- `BroadcastChannel` variable
+- `URL` variable
+- `AbortController` interface — An **`AbortController`** cancels one or more Web requests: pass its `signal`
+- `AbortController` variable
+- `AbortSignal` interface
+- `AbortSignal` variable
+- `FormData` interface
+- `FormData` variable
+- `EventSource` interface
+- `EventSource` variable
+- `Performance` interface
+- `performance` variable
+- `Performance` variable
+- `PerformanceEntry` interface
+- `PerformanceEntry` variable
+- `PerformanceMark` interface
+- `PerformanceMark` variable
+- `PerformanceMeasure` interface
+- `PerformanceMeasure` variable
+- `PerformanceObserver` interface
+- `PerformanceObserver` variable
+- `PerformanceObserverEntryList` interface
+- `PerformanceObserverEntryList` variable
+- `PerformanceResourceTiming` interface
+- `PerformanceResourceTiming` variable
+- `ReadableByteStreamController` interface
+- `ReadableByteStreamController` variable
+- `ReadableStreamBYOBReader` interface
+- `ReadableStreamBYOBReader` variable
+- `ReadableStreamBYOBRequest` interface
+- `ReadableStreamBYOBRequest` variable
+- `TextDecoderStream` interface
+- `TextDecoderStream` variable
+- `TextEncoderStream` interface
+- `TextEncoderStream` variable
+- `URLSearchParams` interface
+- `URLSearchParams` variable
+- `MessageChannel` interface
+- `MessageChannel` variable
+- `MessagePort` interface
+- `MessagePort` variable
+- `RequestInit` interface
+- `ResponseInit` interface
+- `Headers` interface
+- `Headers` variable
+- `Request` interface
+- `Request` variable
+- `Response` interface
+- `Response` variable
+- `BunFetchRequestInitTLS` interface — Extends Bun.TLSOptions with extra properties that are only supported in `fetch(url, {tls: ...})`
+- `BunFetchRequestInit` interface — Extra options Bun supports in `fetch()`.
+- `fetch` function — Send an HTTP(S) request.
+- `fetch.preconnect` function — Resolve a URL's DNS and establish a TCP connection before a request is
+- `RegExpConstructor` interface

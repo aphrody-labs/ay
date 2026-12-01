@@ -17,3 +17,5 @@ test-support = []
 indexmap.workspace = true
 rustc-hash.workspace = true
 gpui_util.workspace = true
+
+[lints]

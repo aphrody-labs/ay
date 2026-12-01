@@ -21,3 +21,5 @@ libc.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 perf-event.workspace = true
+
+[lints]

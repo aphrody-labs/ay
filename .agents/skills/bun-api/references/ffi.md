@@ -1,0 +1,40 @@
+# ffi.d.ts
+
+- `"bun:ffi".FFIType` enum
+- `"bun:ffi".Pointer` type_alias
+- `"bun:ffi".FFITypeToArgsType` interface
+- `"bun:ffi".FFITypeToReturnsType` interface
+- `"bun:ffi".FFITypeStringToType` interface
+- `"bun:ffi".FFITypeOrString` type_alias
+- `"bun:ffi".FFIFunction` interface
+- `"bun:ffi".Symbols` type_alias
+- `"bun:ffi".Library` interface
+- `"bun:ffi".ToFFIType` type_alias
+- `"bun:ffi".FFIFunctionCallableSymbol` lexical
+- `"bun:ffi".ConvertFns` type_alias
+- `"bun:ffi".dlopen` function — Open a native library and load symbols from it
+- `"bun:ffi".cc` function — **Experimental:** Compile ISO C11 source code using TinyCC, and make {@link symbols} available as functions to JavaScript.
+- `"bun:ffi".CFunction` function — Turn a native library's function pointer into a JavaScript function
+- `"bun:ffi".linkSymbols` function — Link a map of symbols to JavaScript functions
+- `"bun:ffi".toBuffer` function — Read a pointer as a {@link Buffer}
+- `"bun:ffi".toArrayBuffer` function — Read a pointer as an {@link ArrayBuffer}
+- `read.u8` function — Read an unsigned 8-bit integer at `ptr + byteOffset`
+- `read.i8` function — Read a signed 8-bit integer at `ptr + byteOffset`
+- `read.u16` function — Read an unsigned 16-bit integer at `ptr + byteOffset`
+- `read.i16` function — Read a signed 16-bit integer at `ptr + byteOffset`
+- `read.u32` function — Read an unsigned 32-bit integer at `ptr + byteOffset`
+- `read.i32` function — Read a signed 32-bit integer at `ptr + byteOffset`
+- `read.f32` function — Read a 32-bit float at `ptr + byteOffset`
+- `read.u64` function — Read an unsigned 64-bit integer at `ptr + byteOffset`, as a `bigint`
+- `read.i64` function — Read a signed 64-bit integer at `ptr + byteOffset`, as a `bigint`
+- `read.f64` function — Read a 64-bit double at `ptr + byteOffset`
+- `read.ptr` function — Read a pointer at `ptr + byteOffset`
+- `read.intptr` function — Read a pointer-sized signed integer (`intptr_t`) at `ptr + byteOffset`
+- `"bun:ffi".ptr` function — Get the pointer backing a {@link TypedArray} or {@link ArrayBuffer}
+- `"bun:ffi".CString` type_alias — A JavaScript string decoded from a UTF-8 encoded C string.
+- `"bun:ffi".CStringConstructor` interface
+- `"bun:ffi".CString` lexical — Get a string from a UTF-8 encoded C string.
+- `"bun:ffi".JSCallback` class — Pass a JavaScript function to FFI (Foreign Function Interface)
+- `"bun:ffi".viewSource` function — View the generated C code for FFI bindings
+- `"bun:ffi".viewSource` function
+- `"bun:ffi".suffix` lexical — Platform-specific file extension for dynamic libraries, without the

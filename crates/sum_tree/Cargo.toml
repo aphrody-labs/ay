@@ -22,3 +22,5 @@ ignored = ["tracing"]
 
 [features]
 test-support = ["proptest"]
+
+[lints]

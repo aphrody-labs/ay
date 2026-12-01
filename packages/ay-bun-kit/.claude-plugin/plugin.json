@@ -1,0 +1,26 @@
+{
+  "name": "bun",
+  "version": "1.4.6+0966e99d8f3",
+  "description": "Bun canary knowledge generated from oven-sh/bun@0966e99d8f3: docs, bun-types, changelog, news",
+  "author": {
+    "name": "aphrody-dev",
+    "email": "contact@aphrody.com",
+    "url": "https://github.com/aphrody-dev"
+  },
+  "homepage": "https://bun.com/docs",
+  "repository": "https://github.com/aphrody-dev/agentkit",
+  "license": "MIT",
+  "keywords": [
+    "bun",
+    "runtime",
+    "pm",
+    "bundler",
+    "compiler",
+    "test",
+    "lint",
+    "format",
+    "guides",
+    "api",
+    "changelog"
+  ]
+}

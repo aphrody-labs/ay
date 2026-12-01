@@ -1,0 +1,15 @@
+# Guides / Processes & System
+
+- [Spawn a child process](guides/process/spawn.mdx)
+- [Read stdout from a child process](guides/process/spawn-stdout.mdx)
+- [Read stderr from a child process](guides/process/spawn-stderr.mdx)
+- [Parse command-line arguments](guides/process/argv.mdx)
+- [Read from stdin](guides/process/stdin.mdx)
+- [Spawn a child process and communicate using IPC](guides/process/ipc.mdx)
+- [Listen for CTRL+C](guides/process/ctrl-c.mdx)
+- [Listen to OS signals](guides/process/os-signals.mdx)
+- [Get the process uptime in nanoseconds](guides/process/nanoseconds.mdx)
+- [Run a Shell Command](guides/runtime/shell.mdx)
+- [Set a time zone in Bun](guides/runtime/timezone.mdx)
+- [Set environment variables](guides/runtime/set-env.mdx)
+- [Read environment variables](guides/runtime/read-env.mdx)

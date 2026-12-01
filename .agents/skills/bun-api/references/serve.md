@@ -1,0 +1,24 @@
+# serve.d.ts
+
+- `"bun".ServerWebSocketSendStatus` type_alias — A status that represents the outcome of a sent message.
+- `"bun".WebSocketReadyState` type_alias — The connection state of a WebSocket.
+- `"bun".ServerWebSocket` interface — A fast WebSocket designed for servers.
+- `"bun".WebSocketCompressor` type_alias — Compression options for WebSocket messages.
+- `"bun".WebSocketHandler` interface — Server-side {@link ServerWebSocket} event handlers for {@link Bun.serve}
+- `Serve.ExtractRouteParams` type_alias
+- `Serve.Development` type_alias — Development configuration for {@link Bun.serve}
+- `Serve.HTTPMethod` type_alias
+- `Serve.Handler` type_alias
+- `Serve.DirectoryRouteOptions` interface — Serve a directory tree at a URL prefix.
+- `Serve.BaseRouteValue` type_alias
+- `Serve.Routes` type_alias
+- `Serve.RoutesWithUpgrade` type_alias
+- `Serve.FetchOrRoutes` type_alias
+- `Serve.FetchOrRoutesWithWebSocket` type_alias
+- `Serve.BaseServeOptions` interface
+- `Serve.HostnamePortServeOptions` interface
+- `Serve.UnixServeOptions` interface
+- `Serve.Options` type_alias — Options for {@link serve}, with support for `routes` and a safer
+- `"bun".BunRequest` interface
+- `"bun".Server` interface — HTTP & HTTPS Server
+- `"bun".serve` function — Bun.serve starts a high-performance HTTP server with built-in routing.

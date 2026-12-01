@@ -1,0 +1,15 @@
+[package]
+name = "bun_perf"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+bun_core.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+bun_sys.workspace = true
+
+[lints]

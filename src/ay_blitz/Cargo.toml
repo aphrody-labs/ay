@@ -1,0 +1,27 @@
+[package]
+name = "ay_blitz"
+version = "0.3.0-beta.6"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Flat cdylib plugin for `ay` wiring real in-tree Blitz (blitz-dom + blitz-html + blitz-paint) + Kitesurf-patched Stylo/Taffy/Parley/Anyrender/VelloCpu RGBA rasterization."
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+anyrender = { workspace = true }
+anyrender_vello_cpu = { workspace = true, default-features = false }
+ay_plugin_abi = { workspace = true }
+blitz-dom = { workspace = true, features = ["system-fonts", "svg"] }
+blitz-html = { workspace = true }
+blitz-paint = { workspace = true, features = ["svg"] }
+blitz-traits = { workspace = true }
+bun_wyhash = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints.rust]
+unsafe_code = "allow"
+unsafe_op_in_unsafe_fn = "deny"

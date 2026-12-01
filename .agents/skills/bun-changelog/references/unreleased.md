@@ -1,0 +1,66 @@
+# Merged since Bun v1.4.5
+
+- #49577 redis: deprecate getBuffer()
+- #49568 dns, core: do not panic when the OS has no random bytes to give
+- #49499 redis: commands take { buffer: true } for binary replies
+- #49573 Bun.diff: whole words in more scripts, and throw for unsupported options
+- #49527 redis: call tls.checkServerIdentity
+- #49565 util.diff: use a binding of its own instead of Bun.diff
+- #49548 redis: a reconnect returns to the database that the client selected
+- #49529 sql, redis: a refused connection names the address, and an empty REDIS_URL counts as not set
+- #49525 parser: one enum for how an expression is used, one for how a callee was written
+- #49361 Fix wrong answers of --aot builds, node:http and left-out code
+- #49518 Fourteen fixes: splitting, async stack frames, macOS sockets and fs.watch, install, stdin, cjs, vm, s3, http, Windows listeners, dns
+- #49528 Bun.diff: apply what is clear, otherwise throw and say why
+- #49283 zlib, fetch: follow-ups to the DEFLATE codec
+- #49429 dns: replace c-ares with the parts that Bun uses, in Rust
+- #49533 redis: a reconnect survives a server that is silent or busy
+- #49526 redis: throw for URL credentials that do not decode to UTF-8, fix the pipelining flag and the scheme error
+- #49210 redis: a database that the server refuses rejects connect(), and nothing is written to database 0
+- #49524 ipc: on macOS a handle waits for room in a full channel
+- #49530 test: fix the unsent request body cases of fetch-gzip on Windows
+- #49523 fetch: accept an unfinished compressed stream when the message ends normally
+- #49358 install, cli, sys: temporary files and staging directories have owners
+- #49521 Bun.diff: add ignoreCase, ignoreWhitespace and stripTrailingCr, and harden util.diff and bun pm diff
+- #49442 serve, ws: port the WebSocket server from C++ to Rust
+- #49419 serve, node:http: port the request parser from C++ to Rust
+- #49517 Bun.diff.parsePatch: fix a throw for commit messages with a line of = or *
+- #49316 blob: five fixes to Bun.file() reads, Bun.write() and file copies
+- #49482 blob: a job that waits is a typed handle, and the IO thread keeps it by key
+- #49480 Faster diffs: Bun.diff, bun pm diff, bun lint, expect, util.diff and node:assert
+- #49324 ipc: fifteen fixes to re-entry, handles and the lifetime of the channel
+- #49486 Bump WebKit: keep the cell state of an array that map() widens under --aot
+- #49473 Bun.diff: fix hangs, aborts and wrong patches, and use less memory
+- #49197 redis: --redis-preconnect makes one quiet attempt
+- #49207 redis: fix lost and corrupted arguments, add increx()
+- #49474 bench: bump dependencies
+- #49469 icu: add five ubidi functions
+- #49291 Add Bun.diff
+- #49451 paths: fix Windows regressions from the path type
+- #49415 node:diagnostics_channel: match Node.js 26.12.1
+- #49315 blob: CopyFile has one copy loop
+- #49409 build: LTO on every platform, drop -mtune=ampere1
+- #49366 Bump WebKit: AOT fixes for RegExp and String handling
+- #49407 Callbacks are entered through a RefPtr: delete ThisPtr
+- #49411 resolver, yaml, test, install, jsc: state that is set for a scope has an owner
+- #49369 icu: replace the C++ libraries with the parts that Bun uses, in Rust
+- #49146 paths: one path type for every backend, unit and platform
+- #49365 threading: fix lost wake-ups in the futex Condition
+- #49147 jsc, spawn, ipc, udp, websocket: back-references are cleared by an owner
+- #49372 URLPattern: port from C++ to Rust
+- #49367 deepEquals: pair keys by name, not by lookup and position
+- #49357 serve: HTTP/2 and HTTP/3 callbacks keep their ref guard in release
+- #49337 blob: three fixes to how a job waits for a descriptor
+- #49132 io, shell, webcore: readers and writers own their descriptor by type
+- #49336 Refuse --aot with --bytecode, and compiler fixes
+- #49203 fetch, Archive: pace decoding, honor Blob slices, check gzip headers
+- #49352 blob: reads and writes share one job
+- #49145 AOT: mocks of preloads beside resets and failures, diagnostics at once, and tests of the engine's fixes
+- #49322 redis: the retry count lives in the states that can lead to a retry
+- #49205 zstd: replace the C library with a codec in Rust
+- #49281 s3: the next part is collected in blocks until it is half full
+- #49195 Four small follow-ups from review: node:dns, try_for_each, a dead error code, a flaky fixture
+- #49199 cron: the path can be a file: URL
+- #49198 cron: launchd logs go to the user's temporary directory, and a line break in the executable's path is refused
+- #49292 postgres: a request is named by a turn that only the pipeline makes
+- #49295 Bump to 1.4.6

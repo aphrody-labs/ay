@@ -1,0 +1,46 @@
+{
+  "fused_skills": [
+    "gpui-kit",
+    "gpui-kit-design-guides",
+    "zed-create-skill",
+    "awesome-gpui-projects",
+    "open-studio-native",
+    "aaa-engine",
+    "wgpu-naga-winit",
+    "upstream-showcases"
+  ],
+  "fused_docs": {
+    "wgpu": 5,
+    "winit": 3,
+    "boa": 9,
+    "blitz": 4,
+    "dioxus": 2,
+    "egui": 2,
+    "gpui-component": 6,
+    "gpuix": 7,
+    "zed-gpui": 2,
+    "kitesurf": 1,
+    "rune": 2,
+    "anyrender": 2
+  },
+  "fused_scripts": {
+    "bun": 3,
+    "egui": 2,
+    "rune": 3,
+    "gpuix": 2
+  },
+  "fused_examples": {
+    "wgpu": 35,
+    "winit": 14,
+    "gpui": 30,
+    "dioxus": 25,
+    "blitz": 25,
+    "boa": 25,
+    "egui": 25,
+    "rune": 25,
+    "gpui-component": 25,
+    "gpuix": 20,
+    "anyrender": 4
+  },
+  "total_examples": 253
+}

@@ -17,3 +17,5 @@ test = false
 proc-macro2.workspace = true
 quote.workspace = true
 syn = { workspace = true, default-features = true }
+
+[lints]

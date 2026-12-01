@@ -1,0 +1,32 @@
+[package]
+name = "ay_gpui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Flat cdylib plugin for `ay` wiring real in-tree Zed GPUI (Application::headless + gpui_platform) + RuneGpuiEngine + Naga 30.0.2 + gpui-pre-windows hybrid GPU<->CPU failover."
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+aui_core = { workspace = true }
+aui_rune_gpui = { workspace = true }
+aui_wgsl = { workspace = true }
+ay_plugin_abi = { workspace = true }
+gpui = { workspace = true }
+gpui_platform = { workspace = true }
+gpui_shared_string = { workspace = true }
+pollster = { workspace = true }
+rune-motion = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+wgpu = { workspace = true, features = ["vulkan", "gles", "dx12", "metal", "wgsl"] }
+winit = { workspace = true }
+
+[lints.rust]
+unsafe_code = "allow"
+unsafe_op_in_unsafe_fn = "deny"

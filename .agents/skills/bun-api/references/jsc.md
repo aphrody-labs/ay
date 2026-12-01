@@ -1,0 +1,38 @@
+# jsc.d.ts
+
+- `"bun:jsc".jscDescribe` function — Returns JavaScriptCore's debug description of a value: how the value is
+- `"bun:jsc".jscDescribeArray` function — Describes the storage behind an object's indexed elements: the address of
+- `"bun:jsc".gcAndSweep` function — Runs a full garbage collection and then sweeps the heap, all synchronously,
+- `"bun:jsc".fullGC` function — Runs a full garbage collection synchronously: every object in the heap is
+- `"bun:jsc".edenGC` function — Runs an eden (young generation) garbage collection synchronously.
+- `"bun:jsc".heapSize` function — Returns the size of the JavaScript heap in bytes: the objects that
+- `"bun:jsc".heapStats` function — Returns statistics about the JavaScript heap, including a count of the
+- `"bun:jsc".memoryUsage` function — Returns memory statistics for the whole Bun process: resident set size,
+- `"bun:jsc".bytecodeOrderStats` function — For an executable built with `bun build --compile --bytecode
+- `"bun:jsc".getRandomSeed` function — Returns the seed of the pseudo-random number generator behind
+- `"bun:jsc".setRandomSeed` function — Reseeds the pseudo-random number generator behind `Math.random()`, making
+- `"bun:jsc".isRope` function — Returns whether a string is currently stored as a "rope".
+- `"bun:jsc".callerSourceOrigin` function — Returns the URL of the source file containing the code that called this
+- `"bun:jsc".noFTL` function — Prevents a function from ever being compiled by the FTL JIT,
+- `"bun:jsc".noOSRExitFuzzing` function — Excludes a function from OSR exit fuzzing.
+- `"bun:jsc".optimizeNextInvocation` function — Makes JavaScriptCore start optimizing a function (compiling it with the
+- `"bun:jsc".numberOfDFGCompiles` function — Returns how many times a function has been optimized: `1` if the function
+- `"bun:jsc".releaseWeakRefs` function — Releases the targets of `WeakRef`s so that a garbage collection can
+- `"bun:jsc".totalCompileTime` function — Returns the total time in milliseconds this process has spent
+- `"bun:jsc".reoptimizationRetryCount` function — Returns how many times JavaScriptCore has thrown away a function's
+- `"bun:jsc".drainMicrotasks` function — Runs every pending microtask right now: promise reactions,
+- `"bun:jsc".serialize` function — Serializes a JavaScript value into a binary representation that can be sent to another Bun instance.
+- `"bun:jsc".serialize` function — Serializes a JavaScript value into a binary representation that can be sent to another Bun instance.
+- `"bun:jsc".deserialize` function — Converts an ArrayBuffer or Buffer to a JavaScript value compatible with the HTML Structured Clone Algorithm.
+- `"bun:jsc".setTimeZone` function — Sets the time zone used by `Intl`, `Date`, and other date and time APIs.
+- `"bun:jsc".HeapStats` interface — Statistics about the JavaScript heap, returned by {@link heapStats}.
+- `"bun:jsc".BytecodeOrderStats` interface — Returned by {@link bytecodeOrderStats}. Counts are per thread: a `Worker`
+- `"bun:jsc".MemoryUsage` interface — Memory statistics for the whole process, returned by {@link memoryUsage}.
+- `"bun:jsc".SamplingProfileStackFrame` interface — One sampled stack frame in a {@link SamplingProfileStackTraces} trace.
+- `"bun:jsc".SamplingProfileStackTraces` interface — The raw samples collected by the sampling profiler, as
+- `"bun:jsc".SamplingProfile` interface — The result of {@link profile}: two human-readable reports plus the raw
+- `"bun:jsc".profile` function — Runs JavaScriptCore's sampling profiler on a function and returns the profile.
+- `"bun:jsc".getProtectedObjects` function — Returns objects that native code has explicitly protected from being
+- `"bun:jsc".startRemoteDebugger` function — Starts a remote debugging socket server on the given port.
+- `"bun:jsc".startSamplingProfiler` function — Starts JavaScriptCore's sampling profiler and leaves it running for the
+- `"bun:jsc".estimateShallowMemoryUsageOf` function — Non-recursively estimates the memory usage of an object, excluding the memory usage of

@@ -1,0 +1,12 @@
+[package]
+name = "bun_safety"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+bun_core.workspace = true
+
+[lints]

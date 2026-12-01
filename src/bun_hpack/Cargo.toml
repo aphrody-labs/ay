@@ -1,0 +1,13 @@
+[package]
+name = "bun_hpack"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+bun_wyhash.workspace = true
+thiserror.workspace = true
+
+[lints]

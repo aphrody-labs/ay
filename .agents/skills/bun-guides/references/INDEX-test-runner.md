@@ -1,0 +1,21 @@
+# Guides / Test Runner
+
+- [Run your tests with the Bun test runner](guides/test/run-tests.mdx)
+- [Run tests in watch mode with Bun](guides/test/watch-mode.mdx)
+- [Migrate from Jest to Bun's test runner](guides/test/migrate-from-jest.mdx)
+- [Mock functions in `bun test`](guides/test/mock-functions.mdx)
+- [Spy on methods in `bun test`](guides/test/spy-on.mdx)
+- [Set the system time in Bun's test runner](guides/test/mock-clock.mdx)
+- [Use snapshot testing in `bun test`](guides/test/snapshot.mdx)
+- [Update snapshots in `bun test`](guides/test/update-snapshots.mdx)
+- [Generate code coverage reports with the Bun test runner](guides/test/coverage.mdx)
+- [Set a code coverage threshold with the Bun test runner](guides/test/coverage-threshold.mdx)
+- [Selectively run tests concurrently with glob patterns](guides/test/concurrent-test-glob.mdx) — Set a glob pattern to decide which tests from which files run in parallel
+- [Skip tests with the Bun test runner](guides/test/skip-tests.mdx)
+- [Mark a test as a "todo" with the Bun test runner](guides/test/todo-tests.mdx)
+- [Set a per-test timeout with the Bun test runner](guides/test/timeout.mdx)
+- [Bail early with the Bun test runner](guides/test/bail.mdx)
+- [Re-run tests multiple times with the Bun test runner](guides/test/rerun-each.mdx)
+- [Using Testing Library with Bun](guides/test/testing-library.mdx)
+- [Write browser DOM tests with Bun and happy-dom](guides/test/happy-dom.mdx)
+- [import, require, and test Svelte components with bun test](guides/test/svelte-test.mdx)

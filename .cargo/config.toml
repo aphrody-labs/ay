@@ -9,3 +9,7 @@ rustflags = [
 rustflags = [
   "-C", "target-feature=+crt-static",
 ]
+
+[env]
+# Bun configure-time generated Rust sources (yoyo/scripts/assemble-codegen.ts)
+BUN_CODEGEN_DIR = { value = "codegen", relative = true }

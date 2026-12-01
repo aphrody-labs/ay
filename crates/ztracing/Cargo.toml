@@ -37,3 +37,5 @@ async-channel = { workspace = true, features = ["std"], optional = true }
 js-sys = { workspace = true, optional = true }
 wasm-bindgen = { workspace = true, optional = true }
 web-sys = { workspace = true, features = ["console", "Performance"], optional = true }
+
+[lints]

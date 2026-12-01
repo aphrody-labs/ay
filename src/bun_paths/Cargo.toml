@@ -1,0 +1,17 @@
+[package]
+name = "bun_paths"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+bstr.workspace = true
+const_format.workspace = true
+bun_alloc.workspace = true
+bun_core.workspace = true
+bun_errno.workspace = true
+bun_highway.workspace = true
+
+[lints]

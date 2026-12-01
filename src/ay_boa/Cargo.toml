@@ -1,0 +1,23 @@
+[package]
+name = "ay_boa"
+version = "0.22.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Flat dynamic cdylib plugin for `ay` backed by in-tree disassembled `src/boa/*` (boa_engine + boa_runtime + boa_parser, zero JSC)."
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+ay_plugin_abi = { workspace = true }
+boa_engine = { workspace = true }
+boa_parser = { workspace = true }
+boa_runtime = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints.rust]
+unsafe_code = "allow"
+unsafe_op_in_unsafe_fn = "deny"

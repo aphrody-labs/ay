@@ -1,0 +1,24 @@
+[package]
+name = "ay_cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "ay"
+path = "src/main.rs"
+
+[dependencies]
+ay_bridge = { workspace = true }
+ay_depot = { workspace = true }
+ay_plugin_host = { workspace = true }
+bun_wyhash = { workspace = true }
+clap = { workspace = true }
+clap_complete = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+which = { workspace = true }
+
+[lints]
+workspace = true

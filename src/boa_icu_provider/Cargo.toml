@@ -1,0 +1,38 @@
+[package]
+name = "boa_icu_provider"
+description = "ICU4X data provider for the Boa JavaScript engine."
+keywords = ["javascript", "cldr", "unicode"]
+categories = ["internationalization", "no-std"]
+version = "0.22.0"
+edition = "2024"
+authors = ["boa-dev"]
+license = "Unlicense OR MIT"
+repository = "https://github.com/boa-dev/boa"
+rust-version = "1.100.0"
+[dependencies]
+icu_provider = { workspace = true, features = ["sync"] }
+icu_provider_blob.workspace = true
+icu_provider_adapters = { workspace = true, features = ["serde"] }
+icu_casemap = { workspace = true, features = ["serde", "datagen"] }
+icu_collator = { workspace = true, features = ["serde", "datagen"] }
+icu_datetime = { workspace = true, features = ["serde", "datagen", "unstable"] }
+icu_time = { workspace = true, features = ["serde", "datagen"] }
+icu_decimal = { workspace = true, features = ["serde", "datagen"] }
+icu_list = { workspace = true, features = ["serde", "datagen"] }
+icu_locale = { workspace = true, features = ["serde", "datagen"] }
+icu_normalizer = { workspace = true, features = ["serde", "datagen"] }
+icu_plurals = { workspace = true, features = ["serde", "datagen", "unstable"] }
+icu_segmenter = { workspace = true, features = ["serde", "datagen"] }
+icu_locale_fallback = { workspace = true, features = ["serde", "datagen"] }
+icu_calendar = { workspace = true, features = ["serde", "datagen"] }
+once_cell = { workspace = true, default-features = false, features = ["critical-section"] }
+pastey.workspace = true
+
+[features]
+default = ["std"]
+std = ["once_cell/std"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]

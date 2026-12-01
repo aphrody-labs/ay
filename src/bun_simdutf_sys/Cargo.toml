@@ -1,0 +1,15 @@
+[package]
+name = "bun_simdutf_sys"
+version.workspace = true
+edition.workspace = true
+build = "build.rs"
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+
+[build-dependencies]
+cc = "1"
+
+[lints]

@@ -1,0 +1,54 @@
+# wasm.d.ts
+
+- `WebAssembly.ImportExportKind` type_alias
+- `WebAssembly.TableKind` type_alias
+- `WebAssembly.ExportValue` type_alias
+- `WebAssembly.Exports` type_alias
+- `WebAssembly.ImportValue` type_alias
+- `WebAssembly.Imports` type_alias
+- `WebAssembly.ModuleImports` type_alias
+- `WebAssembly.ValueTypeMap` interface
+- `WebAssembly.ValueType` type_alias
+- `WebAssembly.GlobalDescriptor` interface
+- `WebAssembly.Global` interface
+- `WebAssembly.CompileError` interface
+- `WebAssembly.LinkError` interface
+- `WebAssembly.RuntimeError` interface
+- `WebAssembly.Instance` interface — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Instance)
+- `WebAssembly.Memory` interface — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Memory)
+- `WebAssembly.Module` interface — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Module)
+- `WebAssembly.Table` interface — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Table)
+- `WebAssembly.MemoryDescriptor` interface
+- `WebAssembly.ModuleExportDescriptor` interface
+- `WebAssembly.ModuleImportDescriptor` interface
+- `WebAssembly.TableDescriptor` interface
+- `WebAssembly.WebAssemblyInstantiatedSource` interface
+- `WebAssembly.ValueTypeMap` interface
+- `WebAssembly.GlobalDescriptor` interface
+- `WebAssembly.MemoryDescriptor` interface
+- `WebAssembly.ModuleExportDescriptor` interface
+- `WebAssembly.ModuleImportDescriptor` interface
+- `WebAssembly.TableDescriptor` interface
+- `WebAssembly.WebAssemblyInstantiatedSource` interface
+- `WebAssembly.LinkError` interface
+- `WebAssembly.LinkError` variable
+- `WebAssembly.CompileError` interface
+- `WebAssembly.CompileError` variable
+- `WebAssembly.RuntimeError` interface
+- `WebAssembly.RuntimeError` variable
+- `WebAssembly.Global` interface
+- `WebAssembly.Global` variable
+- `WebAssembly.Instance` interface
+- `WebAssembly.Instance` variable
+- `WebAssembly.Memory` interface
+- `WebAssembly.Memory` variable
+- `WebAssembly.Module` interface
+- `WebAssembly.Module` variable
+- `WebAssembly.Table` interface
+- `WebAssembly.Table` variable
+- `WebAssembly.compile` function — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/compile)
+- `WebAssembly.compileStreaming` function — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/compileStreaming)
+- `WebAssembly.instantiate` function — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/instantiate)
+- `WebAssembly.instantiate` function
+- `WebAssembly.instantiateStreaming` function — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/instantiateStreaming)
+- `WebAssembly.validate` function — [MDN Reference](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/validate)

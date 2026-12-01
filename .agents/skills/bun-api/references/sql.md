@@ -1,0 +1,43 @@
+# sql.d.ts
+
+- `"bun".ReservedSQL` interface — A connection reserved from the pool with {@link SQL.reserve}. Call
+- `"bun".ArrayType` type_alias
+- `"bun".SQLArrayParameter` interface — An array parameter created by {@link SQL.array}
+- `"bun".SQLJSONParameter` interface — A JSON parameter created by {@link SQL.json} on PostgreSQL
+- `"bun".TransactionSQL` interface — The client passed to transaction callbacks ({@link SQL.begin},
+- `SQL.SQLError` class
+- `SQL.PostgresError` class
+- `SQL.MySQLError` class
+- `SQL.SQLiteError` class
+- `SQL.AwaitPromisesArray` type_alias
+- `SQL.ContextCallbackResult` type_alias
+- `SQL.ContextCallback` type_alias
+- `SQL.TLSOptions` interface — TLS options of a PostgreSQL or MySQL connection
+- `SQL.ColumnTransform` interface — The two directions of {@link Transform.column}
+- `SQL.Transform` interface — The `transform` option
+- `SQL.NameTransform` interface — One of `SQL.toCamel`, `SQL.fromCamel` and the like. Call it to convert a
+- `SQL.camel` lexical — `transform` preset: `user_id` in the database, `userId` in JavaScript
+- `SQL.pascal` lexical — `transform` preset: `user_id` in the database, `UserId` in JavaScript
+- `SQL.kebab` lexical — `transform` preset: `user_id` in the database, `user-id` in JavaScript
+- `SQL.toCamel` lexical — `"user_id"` to `"userId"`. As `transform`, renames the columns of results only.
+- `SQL.toPascal` lexical — `"user_id"` to `"UserId"`. As `transform`, renames the columns of results only.
+- `SQL.toKebab` lexical — `"user_id"` to `"user-id"`. As `transform`, renames the columns of results only.
+- `SQL.fromCamel` lexical — `"userId"` to `"user_id"`. As `transform`, renames the names in `sql()` helpers only.
+- `SQL.fromPascal` lexical — `"UserId"` to `"user_id"`. As `transform`, renames the names in `sql()` helpers only.
+- `SQL.fromKebab` lexical — `"user-id"` to `"user_id"`. As `transform`, renames the names in `sql()` helpers only.
+- `SQL.SQLiteOptions` interface
+- `SQL.PostgresOrMySQLOptions` interface
+- `SQL.Options` type_alias — Configuration options for SQL client connection and behavior
+- `SQL.ListenSubscription` interface — One registration made by {@link SQL.listen}.
+- `SQL.ResultColumn` interface — A column of a PostgreSQL or MySQL result, as the server described it
+- `SQL.ResultStatement` interface — The statement that produced a PostgreSQL or MySQL result.
+- `SQL.ResultMetadata` interface — Properties of the array that a query resolves to, next to the rows.
+- `SQL.Query` interface — A pending SQL query. Extends `Promise`, so it can be awaited, and adds
+- `SQL.TransactionContextCallback` type_alias — Callback function type for transaction contexts
+- `SQL.SavepointContextCallback` type_alias — Callback function type for savepoint contexts
+- `SQL.Helper` interface — A parameter or serializable value interpolated into a query.
+- `"bun".SQL` interface
+- `"bun".SQL` class — SQL client. Manages a connection pool, queries, and transactions.
+- `"bun".sql` lexical — The default SQL client, configured from environment variables such as
+- `"bun".postgres` lexical — SQL client for PostgreSQL
+- `"bun".SavepointSQL` interface — The client passed to {@link TransactionSQL.savepoint} callbacks; queries

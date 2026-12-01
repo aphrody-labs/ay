@@ -1,0 +1,25 @@
+[package]
+name = "ay_plugin_host"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Lean libloading 0.9 dynamic plugin host for `ay` (lazy dlopen of boa, dioxus, dx, blitz, gpui, egui, and aui_abi)."
+
+[lib]
+path = "src/ay_plugin_host.rs"
+doctest = false
+
+[dependencies]
+ay_plugin_abi = { workspace = true }
+libloading = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[lints.rust]
+unsafe_code = "allow"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
