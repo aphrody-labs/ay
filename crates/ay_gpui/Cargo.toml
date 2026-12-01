@@ -17,6 +17,7 @@ aui_core = { workspace = true }
 aui_rune_gpui = { workspace = true }
 aui_wgsl = { workspace = true }
 ay_plugin_abi = { workspace = true }
+bun_wyhash = { workspace = true }
 gpui = { workspace = true }
 gpui_platform = { workspace = true }
 gpui_shared_string = { workspace = true }
@@ -26,6 +27,7 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 wgpu = { workspace = true, features = ["vulkan", "gles", "dx12", "metal", "wgsl"] }
 winit = { workspace = true }
+zerocopy = { workspace = true }
 
 [lints.rust]
 unsafe_code = "allow"

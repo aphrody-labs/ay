@@ -44,6 +44,7 @@ export interface AyPluginClient {
   readonly id: AyPluginId;
   readonly path: string;
   invoke(cmd: string, payload?: string | Uint8Array): string;
+  invokeBytes(cmd: string, payload?: string | Uint8Array): Uint8Array;
   invokeJson<T = unknown>(cmd: string, payload?: unknown): T;
   close(): void;
 }
@@ -68,7 +69,7 @@ export function openAyPlugin(id: AyPluginId, explicitDir?: string): AyPluginClie
   const enc = new TextEncoder();
   const dec = new TextDecoder();
 
-  const invoke = (cmd: string, payload: string | Uint8Array = ""): string => {
+  const invokeBytes = (cmd: string, payload: string | Uint8Array = ""): Uint8Array => {
     const cmdBytes = enc.encode(cmd);
     const payBytes = typeof payload === "string" ? enc.encode(payload) : payload;
     const outBuf = new BigUint64Array(3); // [ptr, len, cap]
@@ -81,24 +82,29 @@ export function openAyPlugin(id: AyPluginId, explicitDir?: string): AyPluginClie
     );
     const outPtr = Number(outBuf[0]!);
     const outLen = Number(outBuf[1]!);
-    let text = "";
+    let copy = new Uint8Array(0);
     if (outPtr !== 0 && outLen > 0) {
       const view = new Uint8Array(toArrayBuffer(outPtr as never, 0, outLen));
-      text = dec.decode(view.slice());
+      copy = view.slice();
     }
     if (outPtr !== 0) {
       lib.symbols.ay_plugin_free_ptr(ptr(outBuf));
     }
     if (code !== 0) {
-      throw new Error(`[ay-plugin-sdk] ${id}.${cmd} failed (code ${code}): ${text}`);
+      throw new Error(`[ay-plugin-sdk] ${id}.${cmd} failed (code ${code}): ${dec.decode(copy)}`);
     }
-    return text;
+    return copy;
+  };
+
+  const invoke = (cmd: string, payload: string | Uint8Array = ""): string => {
+    return dec.decode(invokeBytes(cmd, payload));
   };
 
   return {
     id,
     path: libPath,
     invoke,
+    invokeBytes,
     invokeJson<T = unknown>(cmd: string, payload?: unknown): T {
       const raw =
         payload === undefined

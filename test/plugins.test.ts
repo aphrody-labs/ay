@@ -97,6 +97,71 @@ describe("ay single-workspace flat cdylib plugins via bun:ffi", () => {
       const hyb = gpui.invokeJson<{ ok: boolean; backend: string }>("hybrid");
       expect(hyb.ok).toBe(true);
       expect(hyb.backend.toLowerCase()).toBe("cpu");
+
+      const wgpuShowcase = gpui.invokeJson<{
+        ok: boolean;
+        shaders_discovered: number;
+        shaders_validated: number;
+        shaders_cross_compiled_5_targets: number;
+        zerocopy_magic: string;
+        zerocopy_header_bytes: number;
+        zerocopy_record_stride_bytes: number;
+        bun_wyhash_checksum: string;
+      }>("wgpu-showcase", { max_shaders: 16 });
+      expect(wgpuShowcase.ok).toBe(true);
+      expect(wgpuShowcase.shaders_discovered).toBeGreaterThanOrEqual(80);
+      expect(wgpuShowcase.shaders_validated).toBeGreaterThanOrEqual(8);
+      expect(wgpuShowcase.shaders_cross_compiled_5_targets).toBeGreaterThanOrEqual(8);
+      expect(wgpuShowcase.zerocopy_magic).toBe("AYC1");
+      expect(wgpuShowcase.zerocopy_header_bytes).toBe(40);
+      expect(wgpuShowcase.zerocopy_record_stride_bytes).toBe(40);
+      expect(wgpuShowcase.bun_wyhash_checksum).toMatch(/^0x[0-9a-f]{16}$/);
+
+      const kitCat = gpui.invokeJson<{
+        ok: boolean;
+        zerocopy_magic: string;
+        record_count: number;
+        themes_count: number;
+        radix_icons_count: number;
+        awesome_gpui_projects: number;
+        featured_best_apps_count: number;
+        bun_wyhash_checksum: string;
+      }>("gpui-kit-catalog");
+      expect(kitCat.ok).toBe(true);
+      expect(kitCat.zerocopy_magic).toBe("AYC1");
+      expect(kitCat.record_count).toBeGreaterThan(0);
+      expect(kitCat.themes_count).toBeGreaterThanOrEqual(20);
+      expect(kitCat.radix_icons_count).toBeGreaterThanOrEqual(300);
+      expect(kitCat.bun_wyhash_checksum).toMatch(/^0x[0-9a-f]{16}$/);
+
+      const nsh = gpui.invokeJson<{
+        ok: boolean;
+        zerocopy_magic: string;
+        zerocopy_record_stride_bytes: number;
+        backend_count: number;
+        taffy_layout_boxes: number;
+        disassembled_nsh: { demos: number; examples: number; docs: number };
+      }>("nsh-bridge", { idiom: "terminal" });
+      expect(nsh.ok).toBe(true);
+      expect(nsh.zerocopy_magic).toBe("NSH1");
+      expect(nsh.zerocopy_record_stride_bytes).toBe(32);
+      expect(nsh.backend_count).toBe(8);
+      expect(nsh.taffy_layout_boxes).toBe(3);
+      expect(nsh.disassembled_nsh.demos).toBeGreaterThanOrEqual(80);
+      expect(nsh.disassembled_nsh.docs).toBeGreaterThanOrEqual(190);
+
+      // Raw binary zero-copy wire format over bun:ffi (zero JSON!)
+      const rawBin = gpui.invokeBytes("catalog-bin");
+      expect(rawBin.byteLength).toBeGreaterThan(40);
+      const magic = new TextDecoder().decode(rawBin.subarray(0, 4));
+      expect(magic).toBe("AYC1");
+      const view = new DataView(rawBin.buffer, rawBin.byteOffset, rawBin.byteLength);
+      const version = view.getUint16(4, true);
+      const recordCount = view.getUint32(8, true);
+      const checksum = view.getBigUint64(32, true);
+      expect(version).toBe(1);
+      expect(recordCount).toBe(kitCat.record_count);
+      expect(checksum).not.toBe(0n);
     } finally {
       gpui.close();
     }

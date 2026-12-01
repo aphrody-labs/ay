@@ -5,6 +5,7 @@
 #![allow(unsafe_code)]
 
 pub mod hybrid;
+pub mod showcase;
 
 use std::sync::{
     Arc,
@@ -30,7 +31,7 @@ fn run_real_gpui_headless_probe() -> bool {
             flag.store(true, Ordering::SeqCst);
         }
         cx.spawn(async move |cx| {
-            let _ = cx.update(|cx| cx.quit());
+            cx.update(|cx| cx.quit());
         })
         .detach();
     });
@@ -39,7 +40,8 @@ fn run_real_gpui_headless_probe() -> bool {
 
 fn probe_in_tree_wgpu() -> serde_json::Value {
     let enabled_backends = wgpu::Instance::enabled_backend_features();
-    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle_from_env());
+    let instance =
+        wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle_from_env());
     let adapters = pollster::block_on(instance.enumerate_adapters(wgpu::Backends::all()));
     let adapter_reports: Vec<serde_json::Value> = adapters
         .iter()
@@ -132,7 +134,19 @@ fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
                 "instance_stride_bytes": size_of::<aui_rune_gpui::GpuiRuneInstance>(),
                 "wgpu_adapters": wgpu_report["adapter_count"],
                 "winit_version": winit_report["winit_version"],
-                "commands": ["info", "probe", "wgpu-info", "naga-compile", "winit-probe", "hybrid", "layout"],
+                "commands": [
+                    "info",
+                    "probe",
+                    "wgpu-info",
+                    "naga-compile",
+                    "winit-probe",
+                    "hybrid",
+                    "layout",
+                    "wgpu-showcase",
+                    "gpui-kit-catalog",
+                    "nsh-bridge",
+                    "catalog-bin"
+                ],
             }))
             .map_err(|e| (status::ERR_RUNTIME, e.to_string()))
         }
@@ -148,8 +162,12 @@ fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
             } else {
                 src
             };
-            let compiled = cross_compile_wgsl(effective)
-                .map_err(|e| (status::ERR_RUNTIME, format!("naga cross-compile failed: {e}")))?;
+            let compiled = cross_compile_wgsl(effective).map_err(|e| {
+                (
+                    status::ERR_RUNTIME,
+                    format!("naga cross-compile failed: {e}"),
+                )
+            })?;
             serde_json::to_vec(&serde_json::json!({
                 "ok": true,
                 "naga_version": "30.0.2 (in-tree)",
@@ -210,10 +228,58 @@ fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
             }))
             .map_err(|e| (status::ERR_RUNTIME, e.to_string()))
         }
+        "wgpu-showcase" => {
+            let root = showcase::resolve_repo_root(payload);
+            let max_shaders = std::str::from_utf8(payload)
+                .ok()
+                .and_then(|s| serde_json::from_str::<serde_json::Value>(s).ok())
+                .and_then(|v| v.get("max_shaders").and_then(serde_json::Value::as_u64))
+                .and_then(|n| usize::try_from(n).ok())
+                .unwrap_or(24)
+                .clamp(1, 256);
+            let report = showcase::run_wgpu_showcase(&root, max_shaders)
+                .map_err(|e| (status::ERR_RUNTIME, e))?;
+            serde_json::to_vec(&report).map_err(|e| (status::ERR_RUNTIME, e.to_string()))
+        }
+        "gpui-kit-catalog" => {
+            let root = showcase::resolve_repo_root(payload);
+            let report =
+                showcase::run_gpui_kit_catalog(&root).map_err(|e| (status::ERR_RUNTIME, e))?;
+            serde_json::to_vec(&report).map_err(|e| (status::ERR_RUNTIME, e.to_string()))
+        }
+        "nsh-bridge" => {
+            let root = showcase::resolve_repo_root(payload);
+            let idiom = std::str::from_utf8(payload)
+                .ok()
+                .and_then(|s| {
+                    let t = s.trim();
+                    if t.starts_with('{') {
+                        serde_json::from_str::<serde_json::Value>(t)
+                            .ok()
+                            .and_then(|v| {
+                                v.get("idiom")
+                                    .and_then(serde_json::Value::as_str)
+                                    .map(str::to_owned)
+                            })
+                    } else if !t.is_empty() && !t.contains('/') && !t.contains('\\') {
+                        Some(t.to_owned())
+                    } else {
+                        None
+                    }
+                })
+                .unwrap_or_else(|| "desktop".to_owned());
+            let report =
+                showcase::run_nsh_bridge(&root, &idiom).map_err(|e| (status::ERR_RUNTIME, e))?;
+            serde_json::to_vec(&report).map_err(|e| (status::ERR_RUNTIME, e.to_string()))
+        }
+        "catalog-bin" => {
+            let root = showcase::resolve_repo_root(payload);
+            Ok(showcase::build_unified_catalog_bin(&root))
+        }
         other => Err((
             status::ERR_UNKNOWN_CMD,
             format!(
-                "unknown gpui command `{other}` (expected: info, probe, wgpu-info, naga-compile, winit-probe, hybrid, layout)"
+                "unknown gpui command `{other}` (expected: info, probe, wgpu-info, naga-compile, winit-probe, hybrid, layout, wgpu-showcase, gpui-kit-catalog, nsh-bridge, catalog-bin)"
             ),
         )),
     }
@@ -255,5 +321,38 @@ mod tests {
             device_lost: false,
         });
         assert_eq!(b1, hybrid::RendererBackend::Cpu);
+    }
+
+    #[test]
+    fn runs_zerocopy_wgpu_showcase_gpui_kit_catalog_and_nsh_bridge() {
+        let root = showcase::resolve_repo_root(&[]);
+        let wgpu_sc = showcase::run_wgpu_showcase(&root, 12).expect("wgpu showcase");
+        assert_eq!(wgpu_sc["ok"], true);
+        assert!(wgpu_sc["shaders_validated"].as_u64().unwrap_or(0) >= 6);
+        assert!(
+            wgpu_sc["shaders_cross_compiled_5_targets"]
+                .as_u64()
+                .unwrap_or(0)
+                >= 6
+        );
+        assert_eq!(wgpu_sc["zerocopy_magic"], "AYC1");
+
+        let cat = showcase::run_gpui_kit_catalog(&root).expect("gpui-kit catalog");
+        assert_eq!(cat["ok"], true);
+        assert!(cat["awesome_gpui_projects"].as_u64().unwrap_or(0) >= 200);
+        assert!(cat["themes_count"].as_u64().unwrap_or(0) >= 20);
+        assert!(cat["radix_icons_count"].as_u64().unwrap_or(0) >= 300);
+
+        let nsh = showcase::run_nsh_bridge(&root, "terminal").expect("nsh bridge");
+        assert_eq!(nsh["ok"], true);
+        assert_eq!(nsh["zerocopy_magic"], "NSH1");
+        assert_eq!(nsh["backend_count"], 8);
+        assert_eq!(nsh["taffy_layout_boxes"], 3);
+        assert!(nsh["disassembled_nsh"]["demos"].as_u64().unwrap_or(0) >= 80);
+
+        let raw_bin = showcase::build_unified_catalog_bin(&root);
+        let (hdr, recs, _) = aui_core::parse_catalog(&raw_bin).expect("AYC1 binary parse");
+        assert_eq!(hdr.magic, aui_core::AUI_CATALOG_MAGIC);
+        assert!(recs.len() >= 350);
     }
 }

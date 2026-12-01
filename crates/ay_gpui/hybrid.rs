@@ -4,8 +4,8 @@
 //! Runs hardware GPU (`wgpu` DX12 / Vulkan / Metal / WebGPU) by default and swaps seamlessly to
 //! software CPU rasterization (`vello_cpu` / WARP / Lavapipe) under VRAM/GPU saturation or TDR.
 
-use std::sync::atomic::{AtomicU8, AtomicU32, Ordering};
 use serde::{Deserialize, Serialize};
+use std::sync::atomic::{AtomicU8, AtomicU32, Ordering};
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[repr(u8)]

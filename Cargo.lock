@@ -923,18 +923,11 @@ name = "aui_core"
 version = "2026.12.0"
 dependencies = [
  "accesskit 0.25.2",
+ "bun_wyhash",
  "serde",
  "taffy",
  "thiserror 2.0.21",
  "zerocopy",
-]
-
-[[package]]
-name = "aui_craft"
-version = "2026.12.0"
-dependencies = [
- "serde",
- "serde_json",
 ]
 
 [[package]]
@@ -986,7 +979,6 @@ version = "2026.12.0"
 dependencies = [
  "accesskit 0.25.2",
  "aui_core",
- "aui_craft",
  "aui_design",
  "aui_rune_gpui",
  "aui_ui",
@@ -1262,7 +1254,6 @@ dependencies = [
 name = "ay_egui"
 version = "2026.12.0"
 dependencies = [
- "aui_craft",
  "aui_wgsl",
  "ay_plugin_abi",
  "egui",
@@ -1278,6 +1269,7 @@ dependencies = [
  "aui_rune_gpui",
  "aui_wgsl",
  "ay_plugin_abi",
+ "bun_wyhash",
  "gpui",
  "gpui_platform",
  "gpui_shared_string",
@@ -1287,6 +1279,7 @@ dependencies = [
  "serde_json",
  "wgpu",
  "winit",
+ "zerocopy",
 ]
 
 [[package]]

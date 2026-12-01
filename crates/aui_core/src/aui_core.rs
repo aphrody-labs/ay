@@ -5,6 +5,21 @@
 
 #![forbid(unsafe_code)]
 
+pub mod catalog;
+
+pub use catalog::{
+    AUI_CATALOG_MAGIC, AUI_CATALOG_MAX_RECORDS, AUI_CATALOG_VERSION, AUI_NSH_MAGIC,
+    AuiCatalogError, AuiCatalogHeader, AuiCatalogRecord, AuiNshBackendRecord, CAT_FLAG_ACTIVE,
+    CAT_FLAG_FEATURED, CAT_FLAG_GPU_ACCELERATED, CAT_FLAG_ZEROCOPY_VERIFIED, CatalogEntryInput,
+    ECOSYSTEM_GPUI, ECOSYSTEM_GPUI_KIT, ECOSYSTEM_NSH, ECOSYSTEM_WGPU, KIND_APP, KIND_BACKEND,
+    KIND_DOC, KIND_ICON, KIND_SHADER, KIND_STORY, KIND_THEME, KIND_WEBSITE, NSH_CAP_ACCESSIBILITY,
+    NSH_CAP_DOCK, NSH_CAP_EMBED_HOST, NSH_CAP_FILE_DROP, NSH_CAP_GPU_VIEWS, NSH_CAP_HOT_RELOAD,
+    NSH_CAP_SHADER, NSH_CAP_TAFFY_LAYOUT, NSH_CAP_TERMINAL_CELLS, NSH_CAP_TEXT_VIEW,
+    NSH_IDIOM_BROWSER, NSH_IDIOM_DESKTOP, NSH_IDIOM_EMBEDDED, NSH_IDIOM_PHONE, NSH_IDIOM_TERMINAL,
+    NshBackendInput, encode_catalog, encode_nsh_backends, parse_catalog, parse_nsh_backends,
+    record_str,
+};
+
 use accesskit::{
     Node as AkNode, NodeId as AkNodeId, Role as AkRole, TreeInfo as AkTree, TreeUpdate,
 };
