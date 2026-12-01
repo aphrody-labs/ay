@@ -1,0 +1,19 @@
+name: Roadmap Item
+description: Track an open-source ay runtime, plugin, GPU, or Bun-kit deliverable
+title: "[roadmap] "
+labels: ["roadmap"]
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & Canonical Owner
+      placeholder: "Crate or package under src/*, crates/*, or packages/*"
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Live Verification Gate
+      placeholder: "bun run typecheck && bun test ./test/plugins.test.ts ./test/ecosystem.test.ts ./test/bun-unified.test.ts"
+    validations:
+      required: true

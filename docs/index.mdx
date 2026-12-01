@@ -1,0 +1,13 @@
+---
+title: "ay — Flat Zero-JSC Runtime & AUI GPU Stack"
+description: "Unified Bun-style flat workspace (wgpu 30.0.2, naga 30.0.2, winit 0.30.13, 6 dynamic cdylib plugins, 71 skills, 253 upstream showcases, and ay-bun-kit MCP+LSP)."
+---
+
+# ay — Flat Zero-JSC Runtime & AUI GPU Stack
+
+## Architecture
+
+- **`bun` / `bun.exe`**: Stock upstream `oven-sh/bun` `1.4.x` canary with zero-copy FFI bridge (`packages/aui`, `packages/ay-plugin-sdk`, `packages/ay-bun-kit`).
+- **`ay` / `ay.exe`**: Lean pure-Rust core binary (`1.51 MiB` stripped, 49 crates, `#![forbid(unsafe_code)]`, 0 JSC/WebKit) lazily loading 6 flat `cdylib` plugins (`aui_abi`, `ay_boa`, `ay_blitz`, `ay_dioxus`, `ay_gpui`, `ay_egui`).
+- **In-Tree GPU Stack**: `wgpu 30.0.2`, `naga 30.0.2` (WGSL / SPIR-V / MSL / HLSL / GLSL), and `winit 0.30.13` under `crates/*`.
+- **Unified Ecosystem**: 71 live skills (22 Bun + 41 design/web/SEO/icons + 8 graphics/UI), 253 upstream examples, 55 upstream docs, and 10 upstream scripts indexed live via `bun run ecosystem summary` and `bun run bun:info`.

@@ -1,0 +1,55 @@
+{
+  "name": "ay",
+  "version": "2026.12.0",
+  "private": true,
+  "type": "module",
+  "description": "ay — Unified Zero-JSC Bun-Style Pure-Rust Runtime, AUI Design/GPU Stack & Dynamic Plugin Monorepo (src/ runtime+bun+dioxus+blitz+plugins, crates/ aui+gpui, packages/ Bun TS SDKs).",
+  "workspaces": {
+    "packages": [
+      "packages/aui",
+      "packages/aui-plugin",
+      "packages/ay-plugin-sdk"
+    ],
+    "catalog": {
+      "@ag-ui/core": "1.0.5",
+      "@astryxdesign/core": "0.7.17",
+      "@base-ui/react": "1.9.0",
+      "@cloudflare/kumo": "2.19.1",
+      "@json-render/core": "0.23.2",
+      "@json-render/react": "0.23.2",
+      "@phosphor-icons/react": "2.1.10",
+      "@types/react": "19.2.14",
+      "@types/react-dom": "19.2.3",
+      "class-variance-authority": "0.7.1",
+      "clsx": "2.1.1",
+      "motion": "14.14.0",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "tailwind-merge": "3.7.1",
+      "tailwindcss": "4.3.5",
+      "typescript": "7.0.2"
+    }
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "catalog:"
+  },
+  "scripts": {
+    "build:core": "cargo build --profile release-thin -p ay_cli",
+    "build:plugins": "cargo build --profile release-thin -p aui_abi -p ay_boa -p ay_blitz -p ay_dioxus -p ay_gpui -p ay_egui",
+    "test:rust": "cargo test && cargo test -p aui_core -p aui_design -p aui_ui -p aui_craft -p aui_wgsl -p aui_macros -p aui_compiler -p aui_abi -p ay_boa -p ay_blitz -p ay_dioxus -p ay_gpui -p ay_egui",
+    "clippy": "cargo clippy --all-targets --no-deps -- -D warnings",
+    "typecheck": "bun check --no-script -p ./tsconfig.json",
+    "test": "bun test ./test",
+    "bindgen": "bun scripts/codegen/ay-bindgen.ts",
+    "vendor-patches": "bun scripts/vendor-patches.ts",
+    "ecosystem": "bun scripts/ecosystem.ts",
+    "docs:gen": "bun scripts/ecosystem.ts docs-json",
+    "bun:info": "bun packages/ay-bun-kit/src/mcp-lsp.ts info",
+    "mcp:bun": "bun packages/ay-bun-kit/src/mcp-lsp.ts mcp",
+    "lsp:bun": "bun packages/ay-bun-kit/src/mcp-lsp.ts lsp",
+    "bench:hyperfine": "bun bench/jetstream-hyperfine.ts",
+    "showcase": "bun examples/showcase.ts",
+    "check": "bun scripts/check.ts"
+  }
+}

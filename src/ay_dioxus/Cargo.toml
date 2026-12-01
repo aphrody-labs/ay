@@ -1,0 +1,31 @@
+[package]
+name = "ay_dioxus"
+version = "0.8.0-alpha.4"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Unified flat cdylib plugin for `ay` wiring real in-tree Dioxus 0.8 + dioxus-native (DioxusDocument + vello-gpu/vello-cpu) + subsecond + rsx! + autofmt + ssr + rsx-rosetta."
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+ay_plugin_abi = { workspace = true }
+blitz-dom = { workspace = true, features = ["system-fonts"] }
+blitz-traits = { workspace = true }
+dioxus = { workspace = true, default-features = false, features = ["macro", "html", "hooks", "signals"] }
+dioxus-autofmt = { workspace = true }
+dioxus-native-dom = { workspace = true }
+dioxus-rsx = { workspace = true }
+dioxus-rsx-rosetta = { workspace = true }
+dioxus-ssr = { workspace = true }
+dioxus-vdom = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+subsecond = { workspace = true }
+syn = { workspace = true }
+
+[lints.rust]
+unsafe_code = "allow"
+unsafe_op_in_unsafe_fn = "deny"

@@ -19,8 +19,21 @@ jobs:
     with:
       toolchain: "nightly-2026-11-14"
       run_cargo_deny: true
-      test_args: "-p ay -p ay_bridge -p ay_cli -p ay_depot -p ay_net -p aphrody-core -p bun_histogram -p bun_hpack -p bun_wyhash -p collections"
-      clippy_args: "-p ay -p ay_bridge -p ay_cli -p ay_depot -p ay_net -p aphrody-core -p bun_histogram -p bun_hpack -p bun_wyhash -p collections --all-targets"
+      test_args: "-p ay -p ay_bridge -p ay_cli -p ay_core -p ay_depot -p ay_net -p ay_plugin_abi -p ay_plugin_host -p bun_histogram -p bun_hpack -p bun_wyhash -p collections"
+      clippy_args: "-p ay -p ay_bridge -p ay_cli -p ay_core -p ay_depot -p ay_net -p ay_plugin_abi -p ay_plugin_host -p bun_histogram -p bun_hpack -p bun_wyhash -p collections --all-targets"
+
+  bun-and-ecosystem:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: canary
+      - run: bun install --frozen-lockfile || bun install
+      - run: bun run typecheck
+      - run: bun test ./test/bun-unified.test.ts ./test/ecosystem.test.ts
+      - run: bun run ecosystem summary
+      - run: bun run bun:info
 
   hygiene:
     uses: aphrody-labs/.github/.github/workflows/reusable-hygiene-ci.yml@main
