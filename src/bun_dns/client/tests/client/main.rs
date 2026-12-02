@@ -1,4 +1,4 @@
-#[path = "../../../../parsers/native_test_shims.rs"]
+#[path = "../../../../bun_parsers/native_test_shims.rs"]
 mod native_test_shims;
 
 mod machine;

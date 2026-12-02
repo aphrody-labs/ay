@@ -23,7 +23,7 @@ mod bit_rows;
 mod bits;
 mod lines;
 #[cfg(test)]
-#[path = "../parsers/native_test_shims.rs"]
+#[path = "../bun_parsers/native_test_shims.rs"]
 mod native_test_shims;
 pub mod patch;
 pub mod tokens;

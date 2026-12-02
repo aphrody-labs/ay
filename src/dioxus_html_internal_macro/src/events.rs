@@ -64,11 +64,11 @@ impl ToTokens for EventExtensions {
                 /// <details open>
                 /// <summary>General Event Handler Information</summary>
                 ///
-                #[doc = include_str!("../../docs/event_handlers.md")]
+                #[doc = include_str!("../docs/event_handlers.md")]
                 ///
                 /// </details>
                 ///
-                #[doc = include_str!("../../docs/common_event_handler_errors.md")]
+                #[doc = include_str!("../docs/common_event_handler_errors.md")]
                 #[inline]
                 fn #name<__Marker>(
                     self,
