@@ -1,6 +1,7 @@
 import { routeAgentRequest } from "agents";
 import { CROSS_ORIGIN_ISOLATION_HEADERS, jsonResponse, withIsolationHeaders } from "./headers.ts";
 import { logError, logInfo } from "./log.ts";
+import { filterPublicRegistry, PUBLIC_REGISTRY } from "./registry.ts";
 import {
   generateRequestId,
   parseReleaseKey,
@@ -12,6 +13,7 @@ export { AyEdgeAgent } from "./agent.ts";
 
 const MAX_JSON_BODY_BYTES = 16 * 1024;
 const IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable";
+const REGISTRY_CACHE_CONTROL = "public, max-age=300";
 
 function inferContentType(key: string): string {
   if (key.endsWith(".wasm")) return "application/wasm";
@@ -238,7 +240,6 @@ async function routeRequest(
           corp: CROSS_ORIGIN_ISOLATION_HEADERS["Cross-Origin-Resource-Policy"],
         },
         bindings: {
-          assets: Boolean(env.ASSETS),
           releases: Boolean(env.AY_RELEASES),
           ai: Boolean(env.AI),
           browser: Boolean(env.BROWSER),
@@ -283,6 +284,24 @@ async function routeRequest(
     return handleReleaseRequest(request, env, ctx, key, requestId);
   }
 
+  if (pathname === "/.well-known/agent-skills/index.json") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return jsonResponse({ error: "Method not allowed" }, requestId, 405, { Allow: "GET, HEAD" });
+    }
+    return jsonResponse(PUBLIC_REGISTRY, requestId, 200, {
+      "Cache-Control": REGISTRY_CACHE_CONTROL,
+    });
+  }
+
+  if (pathname === "/api/registry/public") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return jsonResponse({ error: "Method not allowed" }, requestId, 405, { Allow: "GET, HEAD" });
+    }
+    return jsonResponse(filterPublicRegistry(url.searchParams), requestId, 200, {
+      "Cache-Control": REGISTRY_CACHE_CONTROL,
+    });
+  }
+
   if (pathname === "/api/ai/complete") {
     return handleAiComplete(request, env, ctx, requestId);
   }
@@ -303,8 +322,26 @@ async function routeRequest(
     return handleBrowserMarkdown(request, env, ctx, requestId);
   }
 
-  const assetResponse = await env.ASSETS.fetch(request);
-  return withIsolationHeaders(assetResponse, requestId);
+  if (pathname === "/") {
+    return jsonResponse(
+      {
+        service: "ay-edge",
+        ui_policy: "wgpu-or-bun-only",
+        endpoints: [
+          "/health",
+          "/json/version",
+          "/.well-known/agent-skills/index.json",
+          "/api/registry/public",
+          "/agents/ay-edge-agent/default",
+          "/releases/:key",
+        ],
+      },
+      requestId,
+      200,
+    );
+  }
+
+  return jsonResponse({ error: "Not found", path: pathname }, requestId, 404);
 }
 
 export default {

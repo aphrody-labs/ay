@@ -49,6 +49,7 @@
     "bun:info": "bun packages/ay-bun-kit/src/mcp-lsp.ts info",
     "mcp:bun": "bun packages/ay-bun-kit/src/mcp-lsp.ts mcp",
     "lsp:bun": "bun packages/ay-bun-kit/src/mcp-lsp.ts lsp",
+    "ecosystem": "bun packages/aui/src/ecosystem.ts",
     "bench:hyperfine": "bun bench/jetstream-hyperfine.ts",
     "showcase": "bun examples/showcase.ts",
     "check": "bun scripts/check.ts"

@@ -1,0 +1,1069 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "schemaVersion": "1.0.0",
+  "version": "2026.12.0",
+  "generatedBy": "@aphrody/aui/ecosystem",
+  "repository": "https://github.com/aphrody-labs/ay",
+  "endpoints": {
+    "agentSkillsIndex": "/.well-known/agent-skills/index.json",
+    "publicRegistry": "/api/registry/public",
+    "health": "/health",
+    "agent": "/agents/ay-edge-agent/default"
+  },
+  "counts": {
+    "skills": 72,
+    "plugins": 12,
+    "dynamicPlugins": 5,
+    "packages": 13,
+    "templates": 6
+  },
+  "skills": [
+    {
+      "name": "aaa-engine",
+      "type": "skill-md",
+      "description": "Game-engine work on the real pieces: apps/crates/studio/world (Engine config, DDC, world.lock.toml), aui (GPUI/Bevy/wgpu crates), yoyo submodules bevy/blitz/anyrender/fyrox. Frame-budget and upscaler targets are Planned goals, not measured results.",
+      "url": "/.well-known/agent-skills/aaa-engine/SKILL.md",
+      "path": ".agents/skills/aaa-engine/SKILL.md",
+      "category": "graphics",
+      "digest": "sha256:9f1a6cad3a77a0cdec6907517e6e9c223ae9bcf856641fce667af135b8502788",
+      "referenceCount": 0
+    },
+    {
+      "name": "banner-design",
+      "type": "skill-md",
+      "description": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage.",
+      "url": "/.well-known/agent-skills/banner-design/SKILL.md",
+      "path": ".agents/skills/banner-design/SKILL.md",
+      "category": "design",
+      "digest": "sha256:ccb89ddc848f60bfe630cb19dfe3e062df94a029467a9b15259f2761019ac5c4",
+      "referenceCount": 1
+    },
+    {
+      "name": "brand",
+      "type": "skill-md",
+      "description": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides.",
+      "url": "/.well-known/agent-skills/brand/SKILL.md",
+      "path": ".agents/skills/brand/SKILL.md",
+      "category": "design",
+      "digest": "sha256:1c24139633e2ebf11da4f97eaeb1c0564f8658a40b3ad779387a5b8c6cb76dbc",
+      "referenceCount": 11
+    },
+    {
+      "name": "bun-api",
+      "type": "skill-md",
+      "description": "Exact Bun canary TypeScript API surface from bun-types (26 modules: $, Build, CSRF, Image, JSON5, JSONC, JSONL, Password, RedisClient, SQL, Security, Serve, Spawn, TOML, WebAssembly, WebView, XML, YAML, allocUnsafe, ansi, argv, build, color, concatArrayBuffers, connect, cron, deepEquals, deepMatch, deflateSync, diff, dns, embeddedFiles, enableANSIColors, env, escapeHTML, fetch, file, fileURLToPath, gc, generateHeapSnapshot…). Use for Bun API signatures, options, types, or whether an API exists.",
+      "url": "/.well-known/agent-skills/bun-api/SKILL.md",
+      "path": ".agents/skills/bun-api/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:02df2bef98e329006e781755b12798423ac6e84a47dce9d57db143538d6148e2",
+      "referenceCount": 52
+    },
+    {
+      "name": "bun-bundler",
+      "type": "skill-md",
+      "description": "Official Bun canary docs — Bundler (Core, Development Server, Asset Processing, Extensions, Optimization, Migration). Use for questions or code involving: Bundler, esbuild, minifier, Plugins, Macros, Fullstack dev server, Hot reloading, HTML & static sites, Standalone HTML, CSS, Loaders.",
+      "url": "/.well-known/agent-skills/bun-bundler/SKILL.md",
+      "path": ".agents/skills/bun-bundler/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:c6731e9e520dc2c7e055f0255f7443e34b5d8758c386023d2d7423d6ec80bfb1",
+      "referenceCount": 17
+    },
+    {
+      "name": "bun-changelog",
+      "type": "skill-md",
+      "description": "Bun release notes (211 releases, latest Bun v1.4.5), 64 merged-but-unreleased PRs, and 182 blog posts. Use for \"what changed in Bun X\", \"is this in canary yet\", breaking changes, or version history.",
+      "url": "/.well-known/agent-skills/bun-changelog/SKILL.md",
+      "path": ".agents/skills/bun-changelog/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:0f85edf9abd9db0c0e7680a01b1c5f81c1ec047be3e7bd4707f94223dd901c8c",
+      "referenceCount": 213
+    },
+    {
+      "name": "bun-compiler",
+      "type": "skill-md",
+      "description": "Official Bun canary docs — Compiler (Getting Started, Single File Executable, Ahead-of-Time Compilation, Guides). Use for questions or code involving: Single-file executable, Bytecode Caching, Compiler, Codesign a single-file JavaScript executable on macOS, Build-time constants with --define, Ahead-of-time compilation, How bun compile uses your types, Get more of your program typed, Compatibility, Test and debug a compiled program, Smaller executables, Libraries, Troubleshooting.",
+      "url": "/.well-known/agent-skills/bun-compiler/SKILL.md",
+      "path": ".agents/skills/bun-compiler/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:899592ad9d313eb1d67dc1342fea2de034e8cec16555a7c629c7b2b9b2ca8537",
+      "referenceCount": 17
+    },
+    {
+      "name": "bun-conventions",
+      "type": "skill-md",
+      "description": "Real upstream oven-sh/bun Rust, FFI, memory safety, error handling, and Bun test conventions distilled from bun/AGENTS.md, bun/src/AGENTS.md, and bun/REVIEW.md. Use when writing or reviewing Rust crates, FFI plugins, or Bun tests in ay.",
+      "url": "/.well-known/agent-skills/bun-conventions/SKILL.md",
+      "path": ".agents/skills/bun-conventions/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:c4534603fa6566916e608e8a8d58b838802e6f2130c203ca7c9e716df77efc03",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-format",
+      "type": "skill-md",
+      "description": "Official Bun canary docs — Formatter (Getting Started, Migrate). Use for questions or code involving: Formatter, Migrate from Prettier to bun fmt, Migrate from oxfmt to bun fmt.",
+      "url": "/.well-known/agent-skills/bun-format/SKILL.md",
+      "path": ".agents/skills/bun-format/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:b57086a417c82249905d2fa635b30628dba644202d0fe00b59a3c423ffe6c087",
+      "referenceCount": 5
+    },
+    {
+      "name": "bun-guides",
+      "type": "skill-md",
+      "description": "Official Bun canary docs — Guides (Overview, Deployment, Runtime & Debugging, Utilities, Ecosystem & Frameworks, HTTP & Networking, WebSocket, Processes & System, Package Manager, Test Runner, Linter & Formatter, Module System, File System, HTML Processing, Binary Data, Streams). Use for questions or code involving: Install TypeScript declarations for Bun, Re-map import paths, Debugging Bun with the VS Code extension, Debugging Bun with the web debugger, Inspect memory usage using V8 heap snapshots, Build-time constants with --define, Define and replace static globals & constants, Install and…",
+      "url": "/.well-known/agent-skills/bun-guides/SKILL.md",
+      "path": ".agents/skills/bun-guides/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:7d49e483d809b28cb612d523b043a222d6642b6d99c5a8c2b76c39afc08df7de",
+      "referenceCount": 211
+    },
+    {
+      "name": "bun-implementing-jsc-classes-cpp",
+      "type": "skill-md",
+      "description": "How the JavaScript classes that are written by hand in C++ are built. Use when changing one of them. For a new class use implementing-jsc-classes-rust.",
+      "url": "/.well-known/agent-skills/bun-implementing-jsc-classes-cpp/SKILL.md",
+      "path": ".agents/skills/bun-implementing-jsc-classes-cpp/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:cedde43e27a37b97144929c1231108d629a8c3d76330540acb46511cac935b92",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-implementing-jsc-classes-rust",
+      "type": "skill-md",
+      "description": "Creates JavaScript classes using Bun's bindings generator (.bind.ts). Use when implementing new JS APIs in Rust with JSC integration, prototypes, or constructors.",
+      "url": "/.well-known/agent-skills/bun-implementing-jsc-classes-rust/SKILL.md",
+      "path": ".agents/skills/bun-implementing-jsc-classes-rust/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:74dc7ef04bde74b90b388fabb173a740251c1b8456c406febdf85963e7860f1e",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-javascriptcore-garbage-collector",
+      "type": "skill-md",
+      "description": "JSC GC reference for Bun. Use for use-after-free, JS object leaks, \"collected too early\", or when touching WriteBarrier, visitChildren, visitAdditionalChildren, JSRef, JSC::Strong/Weak, hasPendingActivity, ensureStillAlive, addOpaqueRoot, reportExtraMemoryAllocated, IsoSubspace, HeapAnalyzer, finalize.",
+      "url": "/.well-known/agent-skills/bun-javascriptcore-garbage-collector/SKILL.md",
+      "path": ".agents/skills/bun-javascriptcore-garbage-collector/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:9a106bad7323bf53b451b38b0ad478437d4854464370eb4466c4e902de37f2fa",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-lint",
+      "type": "skill-md",
+      "description": "Official Bun canary docs — Linter (Getting Started, Rules, Migrate). Use for questions or code involving: Migrate from ESLint to bun lint, Migrate from oxlint to bun lint, Lint rules, ESLint plugins, Linter.",
+      "url": "/.well-known/agent-skills/bun-lint/SKILL.md",
+      "path": ".agents/skills/bun-lint/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:ed4a859230ee6643599c7ccc6873320b196f0b3eabc02d1cf382fc7f9012d0c3",
+      "referenceCount": 8
+    },
+    {
+      "name": "bun-migrate",
+      "type": "skill-md",
+      "description": "Migrate the current Node.js project to Bun canary and verify the build and tests pass.",
+      "url": "/.well-known/agent-skills/bun-migrate/SKILL.md",
+      "path": ".agents/skills/bun-migrate/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:7446862ac401b233ce6eb3ac2d46d231a5acccb04caefb34707fc48ced1048d7",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-news",
+      "type": "skill-md",
+      "description": "This skill should be used when the user asks \"what's new in Bun\", for Bun news, recent Bun releases/changelog, whether a Bun bug is fixed or a feature landed, the status of a Bun PR/issue/discussion, or to search Bun's GitHub history or blog. Queries a local, auto-synced SQLite mirror of every oven-sh/bun PR, issue, commit, discussion, release and blog post.",
+      "url": "/.well-known/agent-skills/bun-news/SKILL.md",
+      "path": ".agents/skills/bun-news/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:27f6969eb50999d2f3e665bfe09c22b29d48214dace1f7eecc9f24fb2b8ce83f",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-pm",
+      "type": "skill-md",
+      "description": "Official Bun canary docs — Package Manager (Core Commands, Publishing & Analysis, Workspace Management, Advanced Configuration). Use for questions or code involving: bun patch, bun --filter, Global cache, Global virtual store, Isolated installs, Lockfile, Lifecycle scripts, Scopes and registries, Overrides and resolutions, Package extensions, Security Scanner API, .npmrc support, Workspaces, Catalogs, bun link, bun pm, bun publish, bun outdated, bun why, bun audit, bun info, bun install, bun add, bun remove, bun update, bun dedupe, bun prune, bunx.",
+      "url": "/.well-known/agent-skills/bun-pm/SKILL.md",
+      "path": ".agents/skills/bun-pm/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:a5c289932aee174adb49167d42eed50daf7643579796109c17145e38ccb30d55",
+      "referenceCount": 32
+    },
+    {
+      "name": "bun-runtime",
+      "type": "skill-md",
+      "description": "Official Bun canary docs — Runtime (Get Started, Core Runtime, File & Module System, HTTP server, Networking, Data & Storage, Concurrency, Process & System, Interop & Tooling, Utilities, Standards & Compatibility, Contributing). Use for questions or code involving: Node-API, FFI, C Compiler, Transpiler, Welcome to Bun, Installation, Quickstart, TypeScript, TypeScript 6 and 7, bun init, bun create, File Types, Module Resolution, JSX, Auto-install, Plugins, File System Router, Bun Runtime, Watch Mode, Type checking, Debugging, REPL, bunfig.toml, Code generation from strings, Fetch, WebSockets,…",
+      "url": "/.well-known/agent-skills/bun-runtime/SKILL.md",
+      "path": ".agents/skills/bun-runtime/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:8dd53cf75c09e73fb3213cca117e8761ec7319f6c509d85565bb346a417fb61f",
+      "referenceCount": 90
+    },
+    {
+      "name": "bun-rust-system-calls",
+      "type": "skill-md",
+      "description": "Guides using bun_sys for system calls and file I/O in Rust. Use when implementing file operations, opening fds, or any syscall path instead of std::fs or libc.",
+      "url": "/.well-known/agent-skills/bun-rust-system-calls/SKILL.md",
+      "path": ".agents/skills/bun-rust-system-calls/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:547a6e37eb03a3fdd42ebde0e2ccb3992f6027dcd99457cc92e189b4f21841ba",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-slowest-tests",
+      "type": "skill-md",
+      "description": "Find the top-N slowest test files in CI from a recent BuildKite run, optionally posting the results to a Slack channel as a formatted table. Use when asked to find slow CI tests, \"what's making CI slow\", or to post a slow-test report to Slack.",
+      "url": "/.well-known/agent-skills/bun-slowest-tests/SKILL.md",
+      "path": ".agents/skills/bun-slowest-tests/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:57356ce644d49370c3deea02f662f25294402e2e5fd7c6ed7fbfb2a489c0d757",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-sync-react-compiler",
+      "type": "skill-md",
+      "description": "Re-sync src/react_compiler/ against upstream facebook/react. Use when bumping the React Compiler, when upstream lands a fix we need, or when src/react_compiler/UPSTREAM_PORTED is stale.",
+      "url": "/.well-known/agent-skills/bun-sync-react-compiler/SKILL.md",
+      "path": ".agents/skills/bun-sync-react-compiler/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:3db65468ecc6e68ef8d632e4588d8d4641af6612182909141fa64a9565ab65ca",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-test",
+      "type": "skill-md",
+      "description": "Official Bun canary docs — Test Runner (Getting Started, Test Execution, Test Features, Specialized Testing, Reporting). Use for questions or code involving: Test runner, Writing tests, Test configuration, Code coverage, Test Reporters, DOM testing, Lifecycle hooks, Mocks, Snapshots, Dates and times, Runtime behavior, Finding tests, Parallel & isolated test runs.",
+      "url": "/.well-known/agent-skills/bun-test/SKILL.md",
+      "path": ".agents/skills/bun-test/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:bf6710b90b0e3165a7f93e7aca3fe82488df558cbb86e68cd02c82b92c59e9a1",
+      "referenceCount": 18
+    },
+    {
+      "name": "bun-verify",
+      "type": "skill-md",
+      "description": "Verify a Bun runtime change by driving the debug binary end-to-end.",
+      "url": "/.well-known/agent-skills/bun-verify/SKILL.md",
+      "path": ".agents/skills/bun-verify/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:d3c6ff52d49b74cb1a7197b0b13cc1d955105461a180e03081d5e776ada68f4e",
+      "referenceCount": 1
+    },
+    {
+      "name": "bun-writing-bundler-tests",
+      "type": "skill-md",
+      "description": "Guides writing bundler tests using itBundled/expectBundled in test/bundler/. Use when creating or modifying bundler, transpiler, or code transformation tests.",
+      "url": "/.well-known/agent-skills/bun-writing-bundler-tests/SKILL.md",
+      "path": ".agents/skills/bun-writing-bundler-tests/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:ba1fdfadbb02be27ef6f48640cd886c24b42f3894f494330825969d2adb54000",
+      "referenceCount": 0
+    },
+    {
+      "name": "bun-writing-dev-server-tests",
+      "type": "skill-md",
+      "description": "Guides writing HMR/Dev Server tests in test/bake/. Use when creating or modifying dev server, hot reloading, or bundling tests.",
+      "url": "/.well-known/agent-skills/bun-writing-dev-server-tests/SKILL.md",
+      "path": ".agents/skills/bun-writing-dev-server-tests/SKILL.md",
+      "category": "bun",
+      "digest": "sha256:16790a9a2091ccc46036be27afa4c68d848a4fd3a1196988a7459d9539e0be35",
+      "referenceCount": 0
+    },
+    {
+      "name": "chrome-extensions",
+      "type": "skill-md",
+      "description": "Build and publish Chrome Extensions using Manifest V3 best practices. Use this skill whenever the user asks to create, modify, debug, or understand Chrome browser extensions, add-ons, or anything involving the Chrome Extensions API. Trigger on mentions of: 'Chrome extension', 'browser extension', 'manifest.json', 'content script', 'service worker' (in browser context), 'popup' (in browser extension context), 'side panel', 'chrome.* API', 'declarativeNetRequest', 'omnibox', 'context menu' (in extension context), 'userScripts', 'user script', 'script manager', or any request to build functionality that integrates with the Chrome browser UI. Also trigger for publishing to the Chrome Web Store: 'publish extension', preparing an extension for publishing, responding to a review rejection, writing permission justifications, or drafting a privacy policy.",
+      "url": "/.well-known/agent-skills/chrome-extensions/SKILL.md",
+      "path": ".agents/skills/chrome-extensions/SKILL.md",
+      "category": "runtime",
+      "digest": "sha256:c67d9e4ba9da93ed0da8b0147235e5890aa24e659548f65b7765c5af0a470c3f",
+      "referenceCount": 23
+    },
+    {
+      "name": "design",
+      "type": "skill-md",
+      "description": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or UberLLM AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design (15 styles, SVG, Gemini 3.1 Pro), social photos (HTML→screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads.",
+      "url": "/.well-known/agent-skills/design/SKILL.md",
+      "path": ".agents/skills/design/SKILL.md",
+      "category": "design",
+      "digest": "sha256:ba43873f21e52763f9986458ae8bf28a855f728377a5cf71b263d9205e9d0080",
+      "referenceCount": 18
+    },
+    {
+      "name": "design-system",
+      "type": "skill-md",
+      "description": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
+      "url": "/.well-known/agent-skills/design-system/SKILL.md",
+      "path": ".agents/skills/design-system/SKILL.md",
+      "category": "design",
+      "digest": "sha256:8aa5ff93320559a6e5289d37b6b06b3307737dbfb4a6f3fc44135c705613c511",
+      "referenceCount": 7
+    },
+    {
+      "name": "gpui-kit",
+      "type": "skill-md",
+      "description": "How to build desktop applications with GPUI Kit, the Rust framework published as the gpui-kit crate (GPUI plus gpui_kit::component, gpui_kit::base, gpui_kit::assets). Use when setting up a gpui-kit app, choosing or using a component (Button, Input, Select, Dialog, Sheet, Tabs, Sidebar, List, DataTable, Tree, Chart, etc.), handling component state, theming, or window overlays, and for GPUI mechanics: actions and keybindings, async tasks, contexts, custom elements, entities, events, focus, global state, layout and styling, ElementId, and tests including UI integration testing. Holds the normative Coding Guides: read them before any architecture, state-ownership, public API, naming, or testing decision. Pairs with the gpui-kit-design-guides skill for the Design Guides.",
+      "url": "/.well-known/agent-skills/gpui-kit/SKILL.md",
+      "path": ".agents/skills/gpui-kit/SKILL.md",
+      "category": "graphics",
+      "digest": "sha256:dadd275d45d17c23c6e1f2fc5c10562ba1cf9af8e81ee3d69a51814208ce76af",
+      "referenceCount": 26
+    },
+    {
+      "name": "gpui-kit-design-guides",
+      "type": "skill-md",
+      "description": "The normative Design Guides for GPUI Kit desktop applications. Read in full before designing or changing any screen, layout, spacing, visual hierarchy, color, density, component choice, interaction state, overlay, motion, data-heavy view, or interface copy in a GPUI Kit (gpui-kit / gpui-component) application, and before reviewing UI work for design quality. Also use when asked what the design rules are, or whether a UI decision follows them.",
+      "url": "/.well-known/agent-skills/gpui-kit-design-guides/SKILL.md",
+      "path": ".agents/skills/gpui-kit-design-guides/SKILL.md",
+      "category": "graphics",
+      "digest": "sha256:de874a5a8db458fc82c3300d5484afe1e0f5352bdae54db923e1f6dde64ea06a",
+      "referenceCount": 1
+    },
+    {
+      "name": "hallmark",
+      "type": "skill-md",
+      "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
+      "url": "/.well-known/agent-skills/hallmark/SKILL.md",
+      "path": ".agents/skills/hallmark/SKILL.md",
+      "category": "design",
+      "digest": "sha256:25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+      "referenceCount": 151
+    },
+    {
+      "name": "impeccable",
+      "type": "skill-md",
+      "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+      "url": "/.well-known/agent-skills/impeccable/SKILL.md",
+      "path": ".agents/skills/impeccable/SKILL.md",
+      "category": "design",
+      "digest": "sha256:fcb4000d8e3f96133b70a06000004588c96b0b5fe53249da49fb0f8b0d5ae07d",
+      "referenceCount": 0
+    },
+    {
+      "name": "modern-web-guidance",
+      "type": "skill-md",
+      "description": "Search tool for modern web development best practices. MANDATORY: Execute FIRST for all HTML/CSS and clientside JS tasks. Do NOT skip — web APIs evolve rapidly and training weights contain obsolete patterns. Trigger immediately for: modals/dialogs/popovers, tables, dark mode, anchor positioning, container queries, view transitions, scroll-driven animations, parallax/reveals, forms, validation, autofill, accessibility, custom selects, scrollbars, CWV (LCP, INP, CLS), content-visibility, fetch priority, image optimization, security, passkeys, HTML sanitization, web components, dates/timezones, built-in AI, WebAssembly, standard HTML/CSS/DOM in frameworks, etc. DO NOT trigger for: backend (SQL, ORMs, API routes), infra/scripts (CI/CD, Docker, Actions, Python/Go, Git), or tooling/trivial (Vite, tsconfig, ESLint, tests, copy/renames, 3P docs), etc.",
+      "url": "/.well-known/agent-skills/modern-web-guidance/SKILL.md",
+      "path": ".agents/skills/modern-web-guidance/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:e116e762865cfa509c9ab4957fe2f834a2ec32c2096fa4c7fd569e91a3d01598",
+      "referenceCount": 0
+    },
+    {
+      "name": "nsh",
+      "type": "skill-md",
+      "description": "Build, run, test and package Native Shell (NSH) apps in Rust, TSX or both. Use for NSH development requests and projects with nsh.json, nsh-* crate dependencies or imports from nsh modules. Covers NSH reactivity, components, styling and tooling, with Coding Guides and working app recipes.",
+      "url": "/.well-known/agent-skills/nsh/SKILL.md",
+      "path": ".agents/skills/nsh/SKILL.md",
+      "category": "graphics",
+      "digest": "sha256:af0e45a054fa2ac0455d286d114d74c9932418da7b980d16ed021718c9f0b50c",
+      "referenceCount": 9
+    },
+    {
+      "name": "nsh-design-guides",
+      "type": "skill-md",
+      "description": "The normative Design Guides for Native Shell (NSH) apps. Read before designing or changing any screen, layout, spacing, visual hierarchy, color, density, component choice, interaction state, overlay, motion (transitions, springs, gestures, layout animation, shaders), data-heavy view or interface copy in an NSH app, in TSX or Rust, and before reviewing UI work for design quality. Also use when asked what the design rules are, or whether a UI decision follows them.",
+      "url": "/.well-known/agent-skills/nsh-design-guides/SKILL.md",
+      "path": ".agents/skills/nsh-design-guides/SKILL.md",
+      "category": "graphics",
+      "digest": "sha256:fad043df75c4672ea4c6f8a35d94b5f252bdb603ec689c5dd05d1ca4aa5dbb53",
+      "referenceCount": 1
+    },
+    {
+      "name": "open-studio-native",
+      "type": "skill-md",
+      "description": "Native pure-Rust + Bun fusion of nexu-io/open-design, nexu-io/openmotion, and nexu-io/opengame optimized for Bevy, GPUI, wgpu, WebGPU, Wasm32, Craft (craft-libs/craft-anything/craft-apps), Impeccable, AllMark, Design.md, and Google Material Design 3.",
+      "url": "/.well-known/agent-skills/open-studio-native/SKILL.md",
+      "path": ".agents/skills/open-studio-native/SKILL.md",
+      "category": "graphics",
+      "digest": "sha256:d5bdc3c343a2182f130c3675e184f1683808a7f14c589f29e22dedec81c8a5a6",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo",
+      "type": "skill-md",
+      "description": "Comprehensive SEO analysis for any website or business type. Full site audits, single-page analysis, technical SEO (crawlability, indexability, Core Web Vitals with INP), schema markup, content quality (E-E-A-T), image optimization, sitemap analysis, and GEO for AI Overviews/ChatGPT/Perplexity. Industry detection for SaaS, e-commerce, local, publishers, agencies. Triggers on: SEO, audit, schema, Core Web Vitals, sitemap, E-E-A-T, AI Overviews, GEO, technical SEO, content quality, page speed. Use this hub only when the SEO domain is clear and the requested workflow is not; otherwise use the specific seo-* skill.",
+      "url": "/.well-known/agent-skills/seo/SKILL.md",
+      "path": ".agents/skills/seo/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:d7e899e2d57447e6d2206434707a9db1fa6b3de29111a3cc9dc4dc48c8f54b06",
+      "referenceCount": 17
+    },
+    {
+      "name": "seo-agentic",
+      "type": "skill-md",
+      "description": "Audit and fix agent readiness: the Lighthouse Agentic Browsing fraction, accessibility tree for agents, robots.txt and Content-Signal for AI agents, WAF treatment of agent traffic, llms.txt, Markdown delivery, ai-catalog.json, /.well-known discovery files, and WebMCP tools. Use when the user asks whether AI agents can use or browse the site, or about llms.txt or WebMCP. Exclude AI citability and brand signals (seo-geo) and commerce protocol depth (seo-ecommerce).",
+      "url": "/.well-known/agent-skills/seo-agentic/SKILL.md",
+      "path": ".agents/skills/seo-agentic/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:2a0d7d217d95ba3b87d2ad7ed25eed85035c2dc08d43acbfc516c1dba4c15841",
+      "referenceCount": 6
+    },
+    {
+      "name": "seo-audit",
+      "type": "skill-md",
+      "description": "Run a full-site SEO audit and return a scored, prioritized report. Use only for site-wide checks; use seo-page for one URL or seo-technical for a technical-only review.",
+      "url": "/.well-known/agent-skills/seo-audit/SKILL.md",
+      "path": ".agents/skills/seo-audit/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:dcee7fa04a718e86346c33910b31bc27f7e3661b9978f27316da8d26dbc5ccba",
+      "referenceCount": 1
+    },
+    {
+      "name": "seo-backlinks",
+      "type": "skill-md",
+      "description": "Analyze a site's backlink profile, anchors, toxic signals, competitors, gaps, and disavow candidates. Use only when links or referring domains are the requested focus.",
+      "url": "/.well-known/agent-skills/seo-backlinks/SKILL.md",
+      "path": ".agents/skills/seo-backlinks/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:8c1d762a3adace58750234fb834fd8ea9b2ee83a73d4ecd3969fbe98f20036c6",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-bing",
+      "type": "skill-md",
+      "description": "Bing Webmaster Tools + IndexNow extension. Microsoft Copilot citations are fed by the Bing index; this skill makes Bing visibility, link data, and IndexNow URL submission first-class.",
+      "url": "/.well-known/agent-skills/seo-bing/SKILL.md",
+      "path": ".agents/skills/seo-bing/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:bb36bc2cc4ed16894f847acf46e7f3084039334fdc7ae581581df4e8a4b98185",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-cluster",
+      "type": "skill-md",
+      "description": "Cluster keywords by SERP overlap and design hub-and-spoke content architecture with internal links. Use for planning; `/seo cluster execute` then writes the posts with claude-blog's blog-write skill when it is installed, or content briefs when it is not.",
+      "url": "/.well-known/agent-skills/seo-cluster/SKILL.md",
+      "path": ".agents/skills/seo-cluster/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:10d4b8eb12a6dc1e70847205b228494027ef695fac8a52d5bcee484bd4c71408",
+      "referenceCount": 3
+    },
+    {
+      "name": "seo-competitor-pages",
+      "type": "skill-md",
+      "description": "Generate SEO-optimized competitor comparison and alternatives pages. Covers \"X vs Y\" layouts, \"alternatives to X\" pages, feature matrices, schema markup, and conversion optimization. Use when user says \"comparison page\", \"vs page\", \"alternatives page\", \"competitor comparison\", \"X vs Y\", \"versus\", \"compare competitors\", or \"alternative to\".",
+      "url": "/.well-known/agent-skills/seo-competitor-pages/SKILL.md",
+      "path": ".agents/skills/seo-competitor-pages/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:c30050267760ac9747871ba376e5f74c1037ff1e432140b95324e2e91f3f43a4",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-content",
+      "type": "skill-md",
+      "description": "Evaluate page content for usefulness, E-E-A-T, readability, thinness, and AI citation readiness, plus last-mile draft cleanup (AI-typical phrasing and invisible Unicode watermark characters). Use for content-only analysis, not full-page technical checks.",
+      "url": "/.well-known/agent-skills/seo-content/SKILL.md",
+      "path": ".agents/skills/seo-content/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:d2e83124cc07e53a074882fac678fc388fce210c678ac8a1c3b275b8a04cd52f",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-content-brief",
+      "type": "skill-md",
+      "description": "Generate competitive SEO content briefs with per-section word counts, competitor scoring, keyword placement guidance, and page-type templates. Supports both new page briefs and improve-existing-page briefs. Use when user says \"content brief\", \"write a brief\", \"content outline\", \"blog brief\", \"service page brief\", \"brief for\", \"writing brief\", \"content plan\", or \"outline for\".",
+      "url": "/.well-known/agent-skills/seo-content-brief/SKILL.md",
+      "path": ".agents/skills/seo-content-brief/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:82bb9b77327088cb34f96a60251e63f60c2a6d8fb09ae733c6c64bf29032e1ad",
+      "referenceCount": 3
+    },
+    {
+      "name": "seo-dataforseo",
+      "type": "skill-md",
+      "description": "Live SEO data via DataForSEO MCP server: SERP analysis, keyword research (volume, difficulty, intent, trends), backlink profiles, on-page analysis, competitor and content analysis, business listings, AI visibility (LLM mention tracking), and domain analytics. Requires DataForSEO extension installed. Use when user says \"dataforseo\", \"live SERP\", \"keyword volume\", \"backlink data\", \"AI visibility check\", or \"real search data\".",
+      "url": "/.well-known/agent-skills/seo-dataforseo/SKILL.md",
+      "path": ".agents/skills/seo-dataforseo/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:f44e45def6d8af4e0f4fe30ae22419c9c4aa265c4100ee942e26204154a83127",
+      "referenceCount": 2
+    },
+    {
+      "name": "seo-drift",
+      "type": "skill-md",
+      "description": "SEO drift monitoring: capture baselines of SEO-critical elements, detect changes, and track regressions over time. Git for SEO: baseline, diff, and track changes to your on-page SEO. Use when user says \"SEO drift\", \"baseline\", \"track changes\", \"did anything break\", \"SEO regression\", \"compare SEO\", \"before and after\", \"monitor SEO changes\", or \"deployment check\".",
+      "url": "/.well-known/agent-skills/seo-drift/SKILL.md",
+      "path": ".agents/skills/seo-drift/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:6ef13de64672148271b23e9f7c9315fcca2e3199a0796e7f56ee8ea1e9bf8519",
+      "referenceCount": 1
+    },
+    {
+      "name": "seo-ecommerce",
+      "type": "skill-md",
+      "description": "Analyze ecommerce SEO across product pages, product schema, Shopping visibility, marketplace signals, and keyword gaps. Use only for stores, catalogs, or product listings.",
+      "url": "/.well-known/agent-skills/seo-ecommerce/SKILL.md",
+      "path": ".agents/skills/seo-ecommerce/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:acc42148dcd0393205aedbb7097f15de4f7fa9819f0a90b1c5c30fb623e683ee",
+      "referenceCount": 2
+    },
+    {
+      "name": "seo-flow",
+      "type": "skill-md",
+      "description": "FLOW framework integration: evidence-led SEO using the Find → Leverage → Optimize → Win loop. Surfaces stage-specific AI prompts from the FLOW knowledge base (41 prompts, CC BY 4.0). Use when user says \"FLOW\", \"FLOW framework\", \"seo flow\", \"evidence-led SEO\", \"find leverage optimize win\", or wants stage-specific SEO prompts.",
+      "url": "/.well-known/agent-skills/seo-flow/SKILL.md",
+      "path": ".agents/skills/seo-flow/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:634939b412c66c857fb59522782fb4f1f77893c499fb4324912ecb8dc4945601",
+      "referenceCount": 45
+    },
+    {
+      "name": "seo-geo",
+      "type": "skill-md",
+      "description": "Audit and improve content for AI Overviews and answer engines, including citability, entity clarity, crawler access, brand signals, and passage structure. Use when the user asks about AI Overviews, AI Mode, ChatGPT, Perplexity or Gemini citations, GEO, or AI search visibility.",
+      "url": "/.well-known/agent-skills/seo-geo/SKILL.md",
+      "path": ".agents/skills/seo-geo/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:78b02514c4728642a92fd4065426f7cdd2edb3ed8cb3537fa6c00df5375dcf9d",
+      "referenceCount": 3
+    },
+    {
+      "name": "seo-google",
+      "type": "skill-md",
+      "description": "Google SEO APIs: Search Console (Search Analytics, URL Inspection, Sitemaps), PageSpeed Insights v5, CrUX field data with 25-week history, Indexing API v3, and GA4 organic traffic. Provides real Google field data for Core Web Vitals, indexation status, search performance, and organic traffic trends. Use when user says \"search console\", \"GSC\", \"PageSpeed\", \"CrUX\", \"field data\", \"indexing API\", \"GA4 organic\", \"URL inspection\", or \"real CWV data\".",
+      "url": "/.well-known/agent-skills/seo-google/SKILL.md",
+      "path": ".agents/skills/seo-google/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:7039b8435302bd6304837548966a3b85b8975d66d11016cfab9cc368deaa9d2c",
+      "referenceCount": 12
+    },
+    {
+      "name": "seo-hreflang",
+      "type": "skill-md",
+      "description": "Hreflang and international SEO audit, validation, and generation. Detects common mistakes, validates language/region codes, and generates correct hreflang implementations. Use when user says \"hreflang\", \"i18n SEO\", \"international SEO\", \"multi-language\", \"multi-region\", or \"language tags\".",
+      "url": "/.well-known/agent-skills/seo-hreflang/SKILL.md",
+      "path": ".agents/skills/seo-hreflang/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:4757fd3f5a4b9a3960be765b1b96106d3dcd39313ffe96096c762810f5a28d2b",
+      "referenceCount": 4
+    },
+    {
+      "name": "seo-image-gen",
+      "type": "skill-md",
+      "description": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics. Powered by Gemini via nanobanana-mcp. Requires banana extension installed. Use when the user wants an SEO asset and says \"OG image\", \"social preview\", \"hero image\", \"blog image\", \"product photo\", \"infographic\", \"seo image\", \"image-gen\", \"favicon\", \"schema image\", or \"pinterest pin\". Not for general artwork, banners, or thumbnails unrelated to SEO.",
+      "url": "/.well-known/agent-skills/seo-image-gen/SKILL.md",
+      "path": ".agents/skills/seo-image-gen/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:44634bae2550a96daafed477838aa708617636bfc690ef98b95c9014a6dbe293",
+      "referenceCount": 9
+    },
+    {
+      "name": "seo-images",
+      "type": "skill-md",
+      "description": "Image optimization analysis for SEO and performance. Checks alt text, file sizes, formats, responsive images, lazy loading, CLS prevention, image SERP rankings (via DataForSEO), and image file optimization (WebP/AVIF conversion, IPTC/XMP metadata injection). Use when user says \"image optimization\", \"alt text\", \"image SEO\", \"image size\", \"image audit\", \"optimize images\", \"image metadata\", \"image SERP\", \"convert to webp\", or \"image file optimize\".",
+      "url": "/.well-known/agent-skills/seo-images/SKILL.md",
+      "path": ".agents/skills/seo-images/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:7767d760322dbbca9d87faac6f3ad15d4e23fde66db851a8a644c43d032c07a5",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-local",
+      "type": "skill-md",
+      "description": "Audit local SEO, including Google Business Profile, NAP consistency, citations, reviews, local schema, location pages, and multi-location structure. Use when the user asks about local SEO, a local business, the map pack, or a GBP profile; use seo-maps for geo-grid rank tracking.",
+      "url": "/.well-known/agent-skills/seo-local/SKILL.md",
+      "path": ".agents/skills/seo-local/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:8474b93e152ff9d0f5daff6890b2036495269ad4e7a2df7ad53f83704d7bdadc",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-maps",
+      "type": "skill-md",
+      "description": "Maps intelligence for local SEO: geo-grid rank tracking, GBP profile auditing via API, review intelligence across Google/Tripadvisor/Trustpilot, cross-platform NAP verification, competitor radius mapping, and LocalBusiness schema generation. Three tiers: free (Overpass + Geoapify), DataForSEO, and DataForSEO + Google. Use when user says \"maps\", \"geo-grid\", \"rank tracking\", \"GBP audit\", \"review velocity\", \"competitor radius\", or \"SoLV\".",
+      "url": "/.well-known/agent-skills/seo-maps/SKILL.md",
+      "path": ".agents/skills/seo-maps/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:d5be8401b49636f44afd9f0ffd9757841415ca6b00dedb86c30877a89c6e9ae9",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-page",
+      "type": "skill-md",
+      "description": "Analyze one supplied URL across on-page, content, technical metadata, schema, images, and performance. Use only for a single-page review.",
+      "url": "/.well-known/agent-skills/seo-page/SKILL.md",
+      "path": ".agents/skills/seo-page/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:f999e81ad54d3f2bf7b8c488499e55c5bafdfb8ea7f57eff0d7b210818ca441e",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-plan",
+      "type": "skill-md",
+      "description": "Strategic SEO planning for new or existing websites. Industry-specific templates, competitive analysis, content strategy, and implementation roadmap. Use when user says \"SEO plan\", \"SEO strategy\", \"SEO planning\", \"content strategy\", \"keyword strategy\", \"content calendar\", \"site architecture\", or \"SEO roadmap\".",
+      "url": "/.well-known/agent-skills/seo-plan/SKILL.md",
+      "path": ".agents/skills/seo-plan/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:cc784a0dcc18845aa392ba846ef8566974825e9009ca3a0b456975e884e877c4",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-posthog",
+      "type": "skill-md",
+      "description": "PostHog MCP extension. PostHog analytics as a GA4 alternative or complement. Organic traffic, landing pages, device / country breakdowns, referrers, via the PostHog MCP server. Triggers on \"PostHog\", \"posthog analytics\", \"GA4 alternative\", \"product analytics SEO\".",
+      "url": "/.well-known/agent-skills/seo-posthog/SKILL.md",
+      "path": ".agents/skills/seo-posthog/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:086e7b674b2fa18e9ca5dc07aba45495355831e25aa6f6bc3c20c19145db0fc4",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-programmatic",
+      "type": "skill-md",
+      "description": "Programmatic SEO planning and analysis for pages generated at scale from data sources. Covers template engines, URL patterns, internal linking automation, thin content safeguards, and index bloat prevention. Use when user says \"programmatic SEO\", \"pages at scale\", \"dynamic pages\", \"template pages\", \"generated pages\", or \"data-driven SEO\".",
+      "url": "/.well-known/agent-skills/seo-programmatic/SKILL.md",
+      "path": ".agents/skills/seo-programmatic/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:85431f9fd764e5a949e8a0a5850f628152a2169d99ed08d7ca51d4ce682d0a88",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-schema",
+      "type": "skill-md",
+      "description": "Detect, validate, or generate Schema.org JSON-LD for a supplied page or entity. Use only when structured data or rich-result markup is requested.",
+      "url": "/.well-known/agent-skills/seo-schema/SKILL.md",
+      "path": ".agents/skills/seo-schema/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:b55317595db65034231fce3df2d25ae75f86952c68f794f5e5682b2c00d0e7ed",
+      "referenceCount": 1
+    },
+    {
+      "name": "seo-shopify",
+      "type": "skill-md",
+      "description": "Uncapped, sitemap-complete crawl of a Shopify storefront using the merchant's Crawler Access signature from a project-local .shopify-env, feeding the standard seo-audit pipeline. Use when the user says 'Shopify audit', 'crawl the whole store', 'Crawler access', 'signature-agent', 'web-bot-auth', 'rate limited while crawling', or audits a host listed in .shopify-env.",
+      "url": "/.well-known/agent-skills/seo-shopify/SKILL.md",
+      "path": ".agents/skills/seo-shopify/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:fb05d1e5b654dc37b10978fd41a90bd13ca06d87804caf01db4357f4bc6aed75",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-sitemap",
+      "type": "skill-md",
+      "description": "Analyze existing XML sitemaps or generate new ones with industry templates. Validates format, URLs, and structure. Use when user says \"sitemap\", \"generate sitemap\", \"sitemap issues\", or \"XML sitemap\".",
+      "url": "/.well-known/agent-skills/seo-sitemap/SKILL.md",
+      "path": ".agents/skills/seo-sitemap/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:dc443b3f169d42ec6d743fefa7a95c352710ee6a25d6cdf642a72dce7216a3e9",
+      "referenceCount": 0
+    },
+    {
+      "name": "seo-sxo",
+      "type": "skill-md",
+      "description": "Diagnose search-experience and intent mismatches using SERP page types, user stories, and persona scoring. Use when ranking problems appear intent- or layout-driven.",
+      "url": "/.well-known/agent-skills/seo-sxo/SKILL.md",
+      "path": ".agents/skills/seo-sxo/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:a0fe8c2a19cbac79945ce24d552049de5972c4e84b0262e7fae376edd29abad3",
+      "referenceCount": 4
+    },
+    {
+      "name": "seo-technical",
+      "type": "skill-md",
+      "description": "Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow. Use when the user asks for a technical SEO audit or about crawling, indexing, rendering, or site speed. Exclude content strategy and backlinks.",
+      "url": "/.well-known/agent-skills/seo-technical/SKILL.md",
+      "path": ".agents/skills/seo-technical/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:ac4f78d8a6ca80c41b7a8d7611baa8ae28da47c1ed3bf3b576056235ab34deff",
+      "referenceCount": 1
+    },
+    {
+      "name": "slides",
+      "type": "skill-md",
+      "description": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.",
+      "url": "/.well-known/agent-skills/slides/SKILL.md",
+      "path": ".agents/skills/slides/SKILL.md",
+      "category": "design",
+      "digest": "sha256:86c07f19ec09f79441d3837e909cfcd51034b83bdcc88094c15e652be1e765cb",
+      "referenceCount": 5
+    },
+    {
+      "name": "ui-styling",
+      "type": "skill-md",
+      "description": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user interfaces, implementing design systems, creating responsive layouts, adding accessible components (dialogs, dropdowns, forms, tables), customizing themes and colors, implementing dark mode, generating visual designs and posters, or establishing consistent styling patterns across applications.",
+      "url": "/.well-known/agent-skills/ui-styling/SKILL.md",
+      "path": ".agents/skills/ui-styling/SKILL.md",
+      "category": "design",
+      "digest": "sha256:625e302c60ee8f2e22d56cbe638c4a739e2657f566dae42689503ad517c30f1e",
+      "referenceCount": 7
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "type": "skill-md",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks.",
+      "url": "/.well-known/agent-skills/ui-ux-pro-max/SKILL.md",
+      "path": ".agents/skills/ui-ux-pro-max/SKILL.md",
+      "category": "design",
+      "digest": "sha256:39a82568d06b2555ad248afa7dfd035ed991c5d8bd23ae53460bf955da3af967",
+      "referenceCount": 2
+    },
+    {
+      "name": "upstream-showcases",
+      "type": "skill-md",
+      "description": "Catalog of recovered upstream examples, showcases, websites, awesome registries, best apps, benchmarks, and docs from wgpu, learn-wgpu, winit, zed/gpui, awesome-gpui, gpui-component (longbridge/gpui-kit), gpuikit, gpuix, nsh, dioxus, blitz, boa, egui, rune, anyrender, and kitesurf.",
+      "url": "/.well-known/agent-skills/upstream-showcases/SKILL.md",
+      "path": ".agents/skills/upstream-showcases/SKILL.md",
+      "category": "graphics",
+      "digest": "sha256:3278aaa0f41b527a86915774fa452b83a47cd45ce7ff1f49525e33bb7f30ff3f",
+      "referenceCount": 0
+    },
+    {
+      "name": "baseline-status",
+      "type": "skill-md",
+      "description": "Use this skill to check the browser support and Baseline status of web features.",
+      "url": "/.well-known/agent-skills/web-baseline/SKILL.md",
+      "path": ".agents/skills/web-baseline/SKILL.md",
+      "category": "seo",
+      "digest": "sha256:971ded5d51e5440de522f04ed5459879ba682b430b3e666c14cbbd191a2b77a4",
+      "referenceCount": 0
+    },
+    {
+      "name": "wgpu-naga-winit",
+      "type": "skill-md",
+      "description": "Authoritative in-tree reference for wgpu 30.0.2, naga 30.0.2 (all 5 backends: WGSL, SPIR-V, MSL, HLSL, GLSL), and winit 0.30.13 in `ay` (`crates/wgpu*`, `crates/naga`, `crates/winit`), including exact 30.x/0.30.x API signatures, breaking changes, shader cross-compilation, windowing lifecycle, and zero-duplicate Cargo rules.",
+      "url": "/.well-known/agent-skills/wgpu-naga-winit/SKILL.md",
+      "path": ".agents/skills/wgpu-naga-winit/SKILL.md",
+      "category": "graphics",
+      "digest": "sha256:04d6303b1e266aa41a76dc414e3710c49cb1d63108ee16f5d0d6d007a88d6ca2",
+      "referenceCount": 0
+    },
+    {
+      "name": "create-skill",
+      "type": "skill-md",
+      "description": "Helps you create new agent skills for Zed. Use this to create a skill, ask about SKILLs.md, or package reusable agent instructions.",
+      "url": "/.well-known/agent-skills/zed-create-skill/SKILL.md",
+      "path": ".agents/skills/zed-create-skill/SKILL.md",
+      "category": "runtime",
+      "digest": "sha256:290a2c992e1091f9d4cbcdd076b92f073e95839acedf52bc224671f28e7e8c29",
+      "referenceCount": 0
+    }
+  ],
+  "plugins": [
+    {
+      "id": "ay_blitz",
+      "name": "ay_blitz",
+      "version": "0.3.0-beta.6",
+      "kind": "cdylib",
+      "dynamic": true,
+      "abiVersion": 1,
+      "path": "src/ay_blitz",
+      "license": "MIT OR Apache-2.0",
+      "description": "Flat cdylib plugin for `ay` wiring real in-tree Blitz (blitz-dom + blitz-html + blitz-paint) + Kitesurf-patched Stylo/Taffy/Parley/Anyrender/VelloCpu RGBA rasterization."
+    },
+    {
+      "id": "ay_boa",
+      "name": "ay_boa",
+      "version": "0.22.0",
+      "kind": "cdylib",
+      "dynamic": true,
+      "abiVersion": 1,
+      "path": "src/ay_boa",
+      "license": "MIT OR Apache-2.0",
+      "description": "Flat dynamic cdylib plugin for `ay` backed by in-tree disassembled `src/boa/*` (boa_engine + boa_runtime + boa_parser, zero JSC)."
+    },
+    {
+      "id": "ay_dioxus",
+      "name": "ay_dioxus",
+      "version": "0.8.0-alpha.4",
+      "kind": "cdylib",
+      "dynamic": true,
+      "abiVersion": 1,
+      "path": "src/ay_dioxus",
+      "license": "MIT OR Apache-2.0",
+      "description": "Unified flat cdylib plugin for `ay` wiring real in-tree Dioxus 0.8 + dioxus-native (DioxusDocument + vello-gpu/vello-cpu) + subsecond + rsx! + autofmt + ssr + rsx-rosetta."
+    },
+    {
+      "id": "ay_egui",
+      "name": "ay_egui",
+      "version": "2026.12.0",
+      "kind": "cdylib",
+      "dynamic": true,
+      "abiVersion": 1,
+      "path": "crates/ay_egui",
+      "license": "MIT OR Apache-2.0",
+      "description": "Flat dynamic cdylib plugin for `ay` backed by in-tree disassembled `crates/egui` + `crates/aui_wgsl`."
+    },
+    {
+      "id": "ay_gpui",
+      "name": "ay_gpui",
+      "version": "2026.12.0",
+      "kind": "cdylib",
+      "dynamic": true,
+      "abiVersion": 1,
+      "path": "crates/ay_gpui",
+      "license": "MIT OR Apache-2.0",
+      "description": "Flat cdylib plugin for `ay` wiring real in-tree Zed GPUI (Application::headless + gpui_platform) + RuneGpuiEngine + Naga 30.0.2 + gpui-pre-windows hybrid GPU<->CPU failover."
+    },
+    {
+      "id": "aphrody-core",
+      "name": "aphrody-core",
+      "version": "2026.12.0",
+      "kind": "core",
+      "dynamic": false,
+      "abiVersion": 1,
+      "path": "src/ay_core",
+      "license": "MIT OR Apache-2.0",
+      "description": "Bun-inspired pure-Rust core foundation (0 JSC, 0 V8): generational Arena/SlotId, zero-alloc byte scanning, static CoreError, capability bitsets, and scoped debug logging."
+    },
+    {
+      "id": "ay_bridge",
+      "name": "ay_bridge",
+      "version": "2026.12.0",
+      "kind": "core",
+      "dynamic": false,
+      "abiVersion": 1,
+      "path": "src/ay_bridge",
+      "license": "MIT OR Apache-2.0",
+      "description": "Zero-copy WSL/WHPX <-> Windows kernel, Wayland, GPU, Binder, hvsock/AF_VSOCK, and sysctl bridge."
+    },
+    {
+      "id": "ay_cli",
+      "name": "ay_cli",
+      "version": "2026.12.0",
+      "kind": "core",
+      "dynamic": false,
+      "abiVersion": 1,
+      "path": "src/ay_cli",
+      "license": "MIT OR Apache-2.0",
+      "description": "Aphrody ay Rust plugin (ay_cli)."
+    },
+    {
+      "id": "ay_depot",
+      "name": "ay_depot",
+      "version": "2026.12.0",
+      "kind": "core",
+      "dynamic": false,
+      "abiVersion": 1,
+      "path": "src/ay_depot",
+      "license": "MIT OR Apache-2.0",
+      "description": "Tuned Rust-lang depot tools, Cargo.lock zero-JS-engine auditor, and authoritative docs-provider catalog."
+    },
+    {
+      "id": "ay_net",
+      "name": "ay_net",
+      "version": "2026.12.0",
+      "kind": "core",
+      "dynamic": false,
+      "abiVersion": 1,
+      "path": "src/ay_net",
+      "license": "MIT OR Apache-2.0",
+      "description": "Aphrody ay Rust plugin (ay_net)."
+    },
+    {
+      "id": "ay_plugin_abi",
+      "name": "ay_plugin_abi",
+      "version": "2026.12.0",
+      "kind": "core",
+      "dynamic": false,
+      "abiVersion": 1,
+      "path": "src/ay_plugin_abi",
+      "license": "MIT OR Apache-2.0",
+      "description": "Zero-copy #[repr(C)] C-ABI contract for dynamically loaded `ay` cdylib plugins (boa, dioxus, dx, blitz, gpui, egui, aui)."
+    },
+    {
+      "id": "ay_plugin_host",
+      "name": "ay_plugin_host",
+      "version": "2026.12.0",
+      "kind": "core",
+      "dynamic": false,
+      "abiVersion": 1,
+      "path": "src/ay_plugin_host",
+      "license": "MIT OR Apache-2.0",
+      "description": "Lean libloading 0.9 dynamic plugin host for `ay` (lazy dlopen of boa, dioxus, dx, blitz, gpui, egui, and aui_abi)."
+    }
+  ],
+  "packages": [
+    {
+      "name": "@aphrody/aui",
+      "version": "0.1.0",
+      "path": "packages/aui",
+      "description": "Fullstack zero-copy UI framework uniting real @base-ui/react 1.9, Tailwind CSS v4, shadcn/CVA, @json-render/core, @ag-ui/core, React 19 SSR, and native libaui_abi (real Naga 30.0.2 + Taffy 0.16 + Anti-Slop compiler).",
+      "license": "MIT OR Apache-2.0",
+      "private": false,
+      "exports": [
+        ".",
+        "./components",
+        "./design-systems",
+        "./ecosystem",
+        "./ffi",
+        "./genui",
+        "./ssr"
+      ]
+    },
+    {
+      "name": "@aphrody/aui-plugin",
+      "version": "0.1.0",
+      "path": "packages/aui-plugin",
+      "description": "Real Bun.plugin & Bun.build plugin validating .wgsl with real Naga 30.0.2 and compiling .aui.json with anti-slop + Taffy 0.16 via libaui_abi bun:ffi.",
+      "license": "MIT OR Apache-2.0",
+      "private": false,
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@aphrody/ay-plugin-sdk",
+      "version": "2026.12.0",
+      "path": "packages/ay-plugin-sdk",
+      "description": "Zero-copy bun:ffi SDK for stock Bun canary to load and invoke `ay` cdylib plugins (boa, dioxus, dx, blitz, gpui, egui, aui) via ay_plugin_abi v1.",
+      "license": "MIT OR Apache-2.0",
+      "private": false,
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@aphrody/bun-upstream",
+      "version": "0.1.0",
+      "path": "packages/bun-upstream",
+      "description": "Upstream Bun canary docs, API surface, changelog, hook, and news mirror generator derived from oven-sh/bun.",
+      "license": "MIT OR Apache-2.0",
+      "private": false,
+      "exports": [
+        "./core",
+        "./hook",
+        "./news/db",
+        "./paths",
+        "./tree"
+      ]
+    },
+    {
+      "name": "@phosphor-icons/homepage",
+      "version": "2.1.1",
+      "path": "packages/phosphor-homepage",
+      "description": "A flexible icon family for interfaces, diagrams, presentations — whatever, really.",
+      "license": "MIT",
+      "private": true,
+      "exports": []
+    },
+    {
+      "name": "bun-debug-adapter-protocol",
+      "version": "0.0.1",
+      "path": "packages/bun-debug-adapter-protocol",
+      "description": "Workspace package (bun-debug-adapter-protocol).",
+      "license": "MIT OR Apache-2.0",
+      "private": false,
+      "exports": []
+    },
+    {
+      "name": "bun-inspector-protocol",
+      "version": "0.0.2",
+      "path": "packages/bun-inspector-protocol",
+      "description": "Workspace package (bun-inspector-protocol).",
+      "license": "MIT OR Apache-2.0",
+      "private": false,
+      "exports": []
+    },
+    {
+      "name": "bun-mdx-rs",
+      "version": "0.0.0",
+      "path": "packages/bun-build-mdx-rs",
+      "description": "Workspace package (bun-build-mdx-rs).",
+      "license": "MIT",
+      "private": false,
+      "exports": []
+    },
+    {
+      "name": "bun-types",
+      "version": "0.0.0",
+      "path": "packages/bun-types",
+      "description": "Type definitions and documentation for Bun, an incredibly fast JavaScript runtime",
+      "license": "MIT",
+      "private": false,
+      "exports": []
+    },
+    {
+      "name": "bun-vscode",
+      "version": "0.0.31",
+      "path": "packages/bun-vscode",
+      "description": "The Visual Studio Code extension for Bun.",
+      "license": "MIT",
+      "private": false,
+      "exports": []
+    },
+    {
+      "name": "hallmark",
+      "version": "2.0.0",
+      "path": "packages/hallmark",
+      "description": "A design skill for AI coding assistants. Makes the UIs they generate look made, not generated. Powered by Together AI.",
+      "license": "MIT",
+      "private": false,
+      "exports": []
+    },
+    {
+      "name": "impeccable",
+      "version": "4.12.1",
+      "path": "packages/impeccable",
+      "description": "Design skills, commands, and anti-pattern detection for AI coding agents",
+      "license": "Apache-2.0",
+      "private": false,
+      "exports": []
+    },
+    {
+      "name": "modern-web-guidance-src",
+      "version": "1.0.0",
+      "path": "packages/modern-web-guidance",
+      "description": "",
+      "license": "Apache-2.0",
+      "private": true,
+      "exports": []
+    }
+  ],
+  "templates": [
+    {
+      "id": "web-edge-worker",
+      "title": "Web / Edge WASM32 + WebGPU Worker",
+      "surface": "web",
+      "description": "Cross-origin isolated Cloudflare Worker serving WASM32, SharedArrayBuffer, R2 releases, and AyEdgeAgent.",
+      "language": "ts",
+      "command": "cd .cloudflare/edge && bunx wrangler dev",
+      "snippet": "const health = await fetch(\"https://ay-edge.aphrody-labs.workers.dev/health\").then((r) => r.json());\nconst registry = await fetch(\"https://ay-edge.aphrody-labs.workers.dev/.well-known/agent-skills/index.json\").then((r) => r.json());\nconsole.log({ isolated: health.isolation, skills: registry.counts.skills, plugins: registry.counts.plugins });"
+    },
+    {
+      "id": "desktop-gpui-wgpu",
+      "title": "Desktop GPUI + wgpu 30.0.2 + Naga Plugin",
+      "surface": "desktop",
+      "description": "Invoke the in-tree GPUI / wgpu / Naga / winit dynamic cdylib plugin directly from stock Bun canary via bun:ffi.",
+      "language": "ts",
+      "command": "bun run showcase",
+      "snippet": "import { openAyPlugin } from \"@aphrody/ay-plugin-sdk\";\n\nconst gpui = openAyPlugin(\"gpui\");\ntry {\n  console.log(gpui.invokeJson(\"wgpu-info\"));\n  console.log(gpui.invokeJson(\"naga-compile\"));\n} finally {\n  gpui.close();\n}"
+    },
+    {
+      "id": "mobile-aui-ssr",
+      "title": "Mobile & Responsive AUI React 19 SSR",
+      "surface": "mobile",
+      "description": "Compile responsive Base UI + Tailwind v4 + AG-UI surfaces with native Naga shader validation and anti-slop gate.",
+      "language": "ts",
+      "command": "bun test ./test/aui.test.ts",
+      "snippet": "import { compileAgUiPage, renderDefaultAuiShowcaseSsr } from \"@aphrody/aui\";\n\nconst ssrHtml = renderDefaultAuiShowcaseSsr();\nconst { compiled } = compileAgUiPage({\n  title: \"AUI Mobile Surface\",\n  description: \"Responsive W3C + WebGPU surface\",\n  preset: \"astryx-dark\",\n  lang: \"en\",\n  origin_url: \"https://ay-edge.aphrody-labs.workers.dev\",\n  root: { id: \"root\", kind: \"surface\", label: \"Main\", variant: \"default\", children: [] },\n});"
+    },
+    {
+      "id": "cli-lean-core",
+      "title": "TUI / CLI Zero-JSC Lean Core + Ecosystem",
+      "surface": "cli",
+      "description": "Build the < 6 MiB zero-JSC pure-Rust ay binary and inspect the live Aphrody plugin and skills registry.",
+      "language": "bash",
+      "command": "bun run ecosystem registry",
+      "snippet": "bun run check\nbun run build:core\nbun run build:plugins\nbun run ecosystem summary"
+    },
+    {
+      "id": "mcp-public-registry",
+      "title": "MCP JSON-RPC 2.0 Public Registry Tool",
+      "surface": "mcp",
+      "description": "Query all public Aphrody skills, dynamic cdylib plugins, packages, and templates over stdio MCP.",
+      "language": "bash",
+      "command": "bun run mcp:bun",
+      "snippet": "printf '%s\\n' \\\n  '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{}}' \\\n  '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"ay_public_registry\",\"arguments\":{\"section\":\"summary\"}}}' \\\n  | bun packages/ay-bun-kit/src/mcp-lsp.ts mcp"
+    },
+    {
+      "id": "codemode-agent-ws",
+      "title": "CodeMode Live AyEdgeAgent Telemetry",
+      "surface": "codemode",
+      "description": "Ping or connect via WebSocket to the stateful AyEdgeAgent Durable Object on Cloudflare Workers.",
+      "language": "ts",
+      "command": "curl -s https://ay-edge.aphrody-labs.workers.dev/agents/ay-edge-agent/default/status",
+      "snippet": "const status = await fetch(\"https://ay-edge.aphrody-labs.workers.dev/agents/ay-edge-agent/default/status\").then((r) => r.json());\nconst ws = new WebSocket(\"wss://ay-edge.aphrody-labs.workers.dev/agents/ay-edge-agent/default\");\nws.addEventListener(\"message\", (event) => console.log(\"agent:\", event.data));"
+    }
+  ]
+}

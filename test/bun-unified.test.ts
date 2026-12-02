@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { resolve } from "node:path";
+import { generatePublicRegistry, queryPublicRegistry } from "@aphrody/aui/ecosystem";
 import {
   extractBunNamespaceExports,
   getUnifiedBunInfo,
@@ -64,6 +65,12 @@ describe("Unified Bun skills, docs, refs, plugin, MCP, and LSP", () => {
         method: "tools/call",
         params: { name: "bun_api_lookup", arguments: { symbol: "Bun.serve" } },
       }),
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 4,
+        method: "tools/call",
+        params: { name: "ay_public_registry", arguments: { section: "summary" } },
+      }),
     ].join("\n") + "\n";
 
     const proc = Bun.spawn({
@@ -80,12 +87,32 @@ describe("Unified Bun skills, docs, refs, plugin, MCP, and LSP", () => {
     ]);
     expect(stderr).toBe("");
     const msgs = stdout.trim().split("\n").map((l) => JSON.parse(l) as { id: number; result?: Record<string, unknown> });
-    expect(msgs.length).toBe(3);
+    expect(msgs.length).toBe(4);
     expect((msgs[0]?.result?.serverInfo as { name?: string })?.name).toBe("ay-bun-mcp");
-    expect(((msgs[1]?.result?.tools as unknown[]) ?? []).length).toBeGreaterThanOrEqual(3);
+    const toolNames = (((msgs[1]?.result?.tools as Array<{ name: string }>) ?? []).map((t) => t.name));
+    expect(toolNames).toContain("ay_public_registry");
     const callText = ((msgs[2]?.result?.content as Array<{ text: string }>)?.[0]?.text) ?? "";
     expect(callText).toContain('"inNamespace": true');
+    const registryText = ((msgs[3]?.result?.content as Array<{ text: string }>)?.[0]?.text) ?? "";
+    expect(registryText).toContain('"agentSkillsIndex": "/.well-known/agent-skills/index.json"');
     expect(exitCode).toBe(0);
+  });
+
+  test("public unified Aphrody registry is deterministic and covers skills, plugins, packages, and templates", () => {
+    const first = generatePublicRegistry(REPO_ROOT);
+    const second = generatePublicRegistry(REPO_ROOT);
+    expect(JSON.stringify(first)).toBe(JSON.stringify(second));
+    expect(first.$schema).toBe("https://schemas.agentskills.io/discovery/0.2.0/schema.json");
+    expect(first.counts.skills).toBeGreaterThanOrEqual(70);
+    expect(first.counts.dynamicPlugins).toBeGreaterThanOrEqual(5);
+    expect(first.counts.packages).toBeGreaterThanOrEqual(10);
+    expect(first.counts.templates).toBeGreaterThanOrEqual(6);
+    const gpui = queryPublicRegistry(first, { section: "plugins", query: "ay_gpui" }) as {
+      count: number;
+      plugins: Array<{ id: string }>;
+    };
+    expect(gpui.count).toBe(1);
+    expect(gpui.plugins[0]?.id).toBe("ay_gpui");
   });
 
   test("live LSP Content-Length server responds to initialize, hover, completion, and shutdown", async () => {

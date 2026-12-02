@@ -8,6 +8,7 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./ecosystem": "./src/ecosystem.ts",
     "./ffi": "./src/ffi.ts",
     "./components": "./src/components.tsx",
     "./design-systems": "./src/design-systems.ts",

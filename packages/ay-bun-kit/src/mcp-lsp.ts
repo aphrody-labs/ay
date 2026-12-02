@@ -11,6 +11,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  generatePublicRegistry,
+  queryPublicRegistry,
+  type RegistryQueryOptions,
+} from "../../aui/src/ecosystem.ts";
 export { queryLspFileSymbols, type LspServerKind } from "./lsp-client.ts";
 
 const ROOT = resolve(dirname(Bun.fileURLToPath(import.meta.url)), "../../..");
@@ -199,6 +204,33 @@ const MCP_TOOLS = [
       },
     },
   },
+  {
+    name: "ay_public_registry",
+    description:
+      "Query the unified public Aphrody plugin, agent skills (/.well-known/agent-skills/index.json), workspace packages, and showcase templates registry.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        section: {
+          type: "string",
+          enum: ["all", "skills", "plugins", "packages", "templates", "summary"],
+          description: "Registry section to return (defaults to 'all').",
+        },
+        query: {
+          type: "string",
+          description: "Optional case-insensitive filter across names, descriptions, and paths.",
+        },
+        category: {
+          type: "string",
+          description: "Optional skill category filter (bun, seo, design, graphics, runtime).",
+        },
+        limit: {
+          type: "number",
+          description: "Optional maximum number of items per section.",
+        },
+      },
+    },
+  },
 ];
 
 interface JsonRpcReq {
@@ -251,6 +283,18 @@ function handleMcpRequest(req: JsonRpcReq): Record<string, unknown> | null {
         stdout: new TextDecoder().decode(r.stdout),
         stderr: new TextDecoder().decode(r.stderr),
       };
+    } else if (name === "ay_public_registry") {
+      const catalog = generatePublicRegistry(ROOT);
+      const opts: RegistryQueryOptions = {
+        section:
+          typeof args.section === "string"
+            ? (args.section as RegistryQueryOptions["section"])
+            : "all",
+        query: typeof args.query === "string" ? args.query : undefined,
+        category: typeof args.category === "string" ? args.category : undefined,
+        limit: typeof args.limit === "number" ? args.limit : undefined,
+      };
+      data = queryPublicRegistry(catalog, opts);
     } else {
       return {
         jsonrpc: "2.0",
