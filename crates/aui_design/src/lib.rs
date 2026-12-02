@@ -13,9 +13,11 @@
 
 pub mod audit;
 pub mod codegen;
+pub mod impeccable_rules;
 pub mod ingest;
 pub mod ir;
 pub mod material3;
+pub mod pillars;
 pub mod system;
 pub mod themes;
 
@@ -40,6 +42,12 @@ pub use material3::{
     MATERIAL3_KOTLIN_JSON, Material3KotlinBundle, ResolvedColorScheme, SurfaceUniformSpec,
     TaffyMaterialLayout, ThemeMode, TypeScaleEntry, WgpuMaterialSurfaceUniform, m3_bundle,
     wcag_contrast_ratio,
+};
+pub use pillars::{
+    DesignRecommendation, HallmarkBrief, PhosphorIcon, PillarAuditReport, PillarError,
+    PillarFinding, PillarId, PillarSummary, SiteSignals, audit_html_with_pillars,
+    audit_site_signals, audit_with_pillars, claude_seo_updates, hallmark_briefs, pillar_catalog,
+    recommend_design_system, search_phosphor_icons,
 };
 pub use system::{
     DensityScale, DesignSystemConfig, DesignSystemPreset, MotionConfig, TypographyConfig,

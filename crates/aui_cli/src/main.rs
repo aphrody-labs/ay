@@ -165,6 +165,60 @@ fn route_request(path: &str, bundle: &CompiledAuiBundle) -> (&'static str, &'sta
     }
 }
 
+fn print_json<T: serde::Serialize, E: std::fmt::Display>(result: Result<T, E>) {
+    match result {
+        Ok(value) => println!(
+            "{}",
+            serde_json::to_string_pretty(&value).unwrap_or_default()
+        ),
+        Err(err) => {
+            eprintln!("aui pillars error: {err}");
+            std::process::exit(1);
+        }
+    }
+}
+
+fn run_pillars(args: &[String]) {
+    let rest = args.get(1..).unwrap_or_default().join(" ");
+    match args.first().map(String::as_str) {
+        None => print_json(aui_design::pillar_catalog()),
+        Some("phosphor") => print_json(aui_design::search_phosphor_icons(&rest, 20)),
+        Some("recommend") => print_json(aui_design::recommend_design_system(&rest)),
+        Some("hallmark") => print_json(aui_design::hallmark_briefs()),
+        Some("impeccable") => {
+            print_json(Ok::<_, String>(aui_design::impeccable_rules::ANTIPATTERNS))
+        }
+        Some("audit") => {
+            let Some(path) = args.get(1) else {
+                eprintln!("usage: aui pillars audit <file.html>");
+                std::process::exit(2);
+            };
+            let read = if path == "-" {
+                let mut buf = String::new();
+                std::io::stdin().read_to_string(&mut buf).map(|_| buf)
+            } else {
+                std::fs::read_to_string(path)
+            };
+            let Ok(html) = read else {
+                eprintln!("aui pillars audit: failed to read `{path}`");
+                std::process::exit(1);
+            };
+            let findings = aui_design::audit_html_with_pillars(&html);
+            let failed = findings
+                .iter()
+                .any(|f| f.severity == aui_design::audit::AuditSeverity::Error);
+            print_json(Ok::<_, String>(findings));
+            if failed {
+                std::process::exit(1);
+            }
+        }
+        Some(other) => {
+            eprintln!("aui pillars: unknown subcommand `{other}`");
+            std::process::exit(2);
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
@@ -301,7 +355,11 @@ fn main() {
                     let mut buf = [0u8; 4096];
                     let n = stream.read(&mut buf).unwrap_or(0);
                     let req = String::from_utf8_lossy(&buf[..n]);
-                    let path = req.lines().next().and_then(|l| l.split_whitespace().nth(1)).unwrap_or("/");
+                    let path = req
+                        .lines()
+                        .next()
+                        .and_then(|l| l.split_whitespace().nth(1))
+                        .unwrap_or("/");
                     let wants_md = req.lines().any(|l| {
                         let lo = l.to_ascii_lowercase();
                         lo.starts_with("accept:") && lo.contains("text/markdown")
@@ -322,7 +380,9 @@ fn main() {
                 std::process::exit(2);
             }
             let (Some(src), Some(out)) = (args.get(2), args.get(3)) else {
-                eprintln!("usage: aui docs build <src_dir> <out_dir> [--origin URL] [--title TITLE]");
+                eprintln!(
+                    "usage: aui docs build <src_dir> <out_dir> [--origin URL] [--title TITLE]"
+                );
                 std::process::exit(2);
             };
             let mut cfg = aui_compiler::docs::DocsSiteConfig::default();
@@ -373,9 +433,10 @@ fn main() {
                 })
             );
         }
+        Some("pillars") => run_pillars(&args[1..]),
         _ => {
             eprintln!(
-                "usage: aui <doctor|wgsl <file>|compile [page.json]|serve [addr] [max_reqs]|docs build <src> <out>>"
+                "usage: aui <doctor|wgsl <file>|compile [page.json]|serve [addr] [max_reqs]|docs build <src> <out>|pillars [phosphor <q>|recommend <q>|hallmark|impeccable|audit <file.html|->]>"
             );
             std::process::exit(2);
         }
@@ -388,16 +449,56 @@ fn route_docs_request(
     site: &aui_compiler::docs::CompiledDocsSite,
 ) -> (&'static str, &'static str, Vec<u8>) {
     match path {
-        "/aui-docs.css" => ("200 OK", "text/css; charset=utf-8", site.css.as_bytes().to_vec()),
-        "/aui-docs.js" => ("200 OK", "application/javascript; charset=utf-8", site.client_js.as_bytes().to_vec()),
-        "/llms.txt" => ("200 OK", "text/plain; charset=utf-8", site.llms_txt.as_bytes().to_vec()),
-        "/llms-full.txt" => ("200 OK", "text/markdown; charset=utf-8", site.llms_full_txt.as_bytes().to_vec()),
-        "/sitemap.xml" => ("200 OK", "application/xml; charset=utf-8", site.sitemap_xml.as_bytes().to_vec()),
-        "/robots.txt" => ("200 OK", "text/plain; charset=utf-8", site.robots_txt.as_bytes().to_vec()),
-        "/feed.xml" => ("200 OK", "application/atom+xml; charset=utf-8", site.feed_xml.as_bytes().to_vec()),
-        "/search-index.json" => ("200 OK", "application/json; charset=utf-8", site.search_index_json.as_bytes().to_vec()),
-        "/.well-known/agent.json" => ("200 OK", "application/json; charset=utf-8", site.agent_json.as_bytes().to_vec()),
-        "/.well-known/mcp.json" => ("200 OK", "application/json; charset=utf-8", site.mcp_json.as_bytes().to_vec()),
+        "/aui-docs.css" => (
+            "200 OK",
+            "text/css; charset=utf-8",
+            site.css.as_bytes().to_vec(),
+        ),
+        "/aui-docs.js" => (
+            "200 OK",
+            "application/javascript; charset=utf-8",
+            site.client_js.as_bytes().to_vec(),
+        ),
+        "/llms.txt" => (
+            "200 OK",
+            "text/plain; charset=utf-8",
+            site.llms_txt.as_bytes().to_vec(),
+        ),
+        "/llms-full.txt" => (
+            "200 OK",
+            "text/markdown; charset=utf-8",
+            site.llms_full_txt.as_bytes().to_vec(),
+        ),
+        "/sitemap.xml" => (
+            "200 OK",
+            "application/xml; charset=utf-8",
+            site.sitemap_xml.as_bytes().to_vec(),
+        ),
+        "/robots.txt" => (
+            "200 OK",
+            "text/plain; charset=utf-8",
+            site.robots_txt.as_bytes().to_vec(),
+        ),
+        "/feed.xml" => (
+            "200 OK",
+            "application/atom+xml; charset=utf-8",
+            site.feed_xml.as_bytes().to_vec(),
+        ),
+        "/search-index.json" => (
+            "200 OK",
+            "application/json; charset=utf-8",
+            site.search_index_json.as_bytes().to_vec(),
+        ),
+        "/.well-known/agent.json" => (
+            "200 OK",
+            "application/json; charset=utf-8",
+            site.agent_json.as_bytes().to_vec(),
+        ),
+        "/.well-known/mcp.json" => (
+            "200 OK",
+            "application/json; charset=utf-8",
+            site.mcp_json.as_bytes().to_vec(),
+        ),
         _ => {
             let trimmed = path.trim_start_matches('/');
             let (slug, force_md) = if trimmed.is_empty() || trimmed == "index.html" {
@@ -411,12 +512,24 @@ fn route_docs_request(
             };
             if let Some(page) = site.pages.iter().find(|p| p.slug == slug) {
                 if force_md || wants_markdown {
-                    ("200 OK", "text/markdown; charset=utf-8", page.raw_markdown.as_bytes().to_vec())
+                    (
+                        "200 OK",
+                        "text/markdown; charset=utf-8",
+                        page.raw_markdown.as_bytes().to_vec(),
+                    )
                 } else {
-                    ("200 OK", "text/html; charset=utf-8", page.full_html.as_bytes().to_vec())
+                    (
+                        "200 OK",
+                        "text/html; charset=utf-8",
+                        page.full_html.as_bytes().to_vec(),
+                    )
                 }
             } else {
-                ("404 Not Found", "application/json; charset=utf-8", br#"{"error":"not_found"}"#.to_vec())
+                (
+                    "404 Not Found",
+                    "application/json; charset=utf-8",
+                    br#"{"error":"not_found"}"#.to_vec(),
+                )
             }
         }
     }

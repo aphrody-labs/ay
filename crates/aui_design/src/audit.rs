@@ -52,7 +52,6 @@ const BANNED_COPY_TERMS: &[&str] = &[
     "unified",
     "stack",
     "local",
-    "local",
     "kinetic glass",
     "constitution",
     "seamless",

@@ -3,7 +3,17 @@ import {
   compileAgUiPage,
   EventType,
   openAuiAbi,
+  PILLAR_IDS,
+  auditHtmlWithPillars,
+  getAuiPillarsSummary,
+  getClaudeSeoUpdates,
+  getHallmarkBriefs,
+  getImpeccableAntipatterns,
+  queryUiUxProMax,
+  recommendDesignSystem,
   renderDefaultAuiShowcaseSsr,
+  resolveAuiBinary,
+  searchPhosphorIcons,
 } from "@aphrody/aui";
 import { auiBunPlugin } from "@aphrody/aui-plugin";
 import { describe, expect, test } from "bun:test";
@@ -158,7 +168,7 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
   });
 
   test("live `aui serve` binary serves real W3C HTML5, CSS, JS, WGSL, REST, GraphQL, gRPC, AG-UI SSE, llms.txt, and agent.json over TCP", async () => {
-    const proc = Bun.spawn(["./target/debug/aui", "serve", "127.0.0.1:0", "10"], {
+    const proc = Bun.spawn([resolveAuiBinary(), "serve", "127.0.0.1:0", "10"], {
       cwd: process.cwd(),
       stdout: "pipe",
       stderr: "pipe",
@@ -201,5 +211,23 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
     expect(sse).toContain("event: STATE_SNAPSHOT");
 
     expect(await proc.exited).toBe(0);
+  });
+  test("six design pillars return live structured data and drive the HTML audit", () => {
+    const summary = getAuiPillarsSummary();
+    expect(summary.map((p) => p.id)).toEqual([...PILLAR_IDS]);
+    expect(summary.every((p) => p.items > 0)).toBe(true);
+
+    expect(getImpeccableAntipatterns({ category: "slop" }).length).toBeGreaterThan(0);
+    expect(searchPhosphorIcons("rocket")[0]?.name).toBe("rocket");
+    expect(getHallmarkBriefs().length).toBe(30);
+    expect(queryUiUxProMax("styles", "glassmorphism", 3).length).toBeGreaterThan(0);
+    expect(recommendDesignSystem("saas")?.primary.startsWith("#")).toBe(true);
+    expect(getClaudeSeoUpdates().length).toBeGreaterThan(50);
+
+    const findings = auditHtmlWithPillars("<html><body><h1>a</h1><h1>b</h1><img src=x></body></html>");
+    const pillars = new Set(findings.map((f) => f.pillar));
+    expect(pillars.has("modern-web-guidance")).toBe(true);
+    expect(pillars.has("claude-seo")).toBe(true);
+    expect(findings.some((f) => f.rule === "seo-img-alt")).toBe(true);
   });
 });

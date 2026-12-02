@@ -8,6 +8,7 @@
     "packages": [
       "packages/aui",
       "packages/aui-plugin",
+      "packages/ay-bun-kit",
       "packages/ay-plugin-sdk",
       "packages/bun-upstream"
     ],

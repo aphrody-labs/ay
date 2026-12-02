@@ -899,9 +899,11 @@ version = "2026.12.0"
 dependencies = [
  "aui_compiler",
  "aui_core",
+ "aui_design",
  "aui_macros",
  "aui_unified",
  "aui_wgsl",
+ "serde",
  "serde_json",
 ]
 
@@ -937,6 +939,7 @@ dependencies = [
  "png 0.18.1",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
  "zerocopy",
 ]
 

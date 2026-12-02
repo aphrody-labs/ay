@@ -40,6 +40,10 @@
         "@aphrody/aui": "workspace:*",
       },
     },
+    "packages/ay-bun-kit": {
+      "name": "@aphrody/ay-bun-kit",
+      "version": "2026.12.0",
+    },
     "packages/ay-plugin-sdk": {
       "name": "@aphrody/ay-plugin-sdk",
       "version": "2026.12.0",
@@ -83,6 +87,8 @@
     "@aphrody/aui": ["@aphrody/aui@workspace:packages/aui"],
 
     "@aphrody/aui-plugin": ["@aphrody/aui-plugin@workspace:packages/aui-plugin"],
+
+    "@aphrody/ay-bun-kit": ["@aphrody/ay-bun-kit@workspace:packages/ay-bun-kit"],
 
     "@aphrody/ay-plugin-sdk": ["@aphrody/ay-plugin-sdk@workspace:packages/ay-plugin-sdk"],
 

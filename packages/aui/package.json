@@ -13,6 +13,7 @@
     "./components": "./src/components.tsx",
     "./design-systems": "./src/design-systems.ts",
     "./genui": "./src/genui.ts",
+    "./pillars": "./src/pillars.ts",
     "./ssr": "./src/ssr.tsx"
   },
   "dependencies": {
