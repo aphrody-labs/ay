@@ -15,28 +15,74 @@ concurrency:
 
 jobs:
   rust:
-    uses: aphrody-labs/.github/.github/workflows/reusable-rust-ci.yml@main
-    with:
-      toolchain: "nightly-2026-11-14"
-      run_cargo_deny: true
-      test_args: "-p ay -p ay_bridge -p ay_cli -p ay_core -p ay_depot -p ay_net -p ay_plugin_abi -p ay_plugin_host -p bun_histogram -p bun_hpack -p bun_wyhash -p collections"
-      clippy_args: "-p ay -p ay_bridge -p ay_cli -p ay_core -p ay_depot -p ay_net -p ay_plugin_abi -p ay_plugin_host -p bun_histogram -p bun_hpack -p bun_wyhash -p collections --all-targets"
-
-  bun-cross-os:
-    name: Bun Cross-OS (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+    name: Rust fmt, clippy, tests and supply chain
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: canary
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: nightly-2026-11-14
+          components: rustfmt, clippy, rust-src
+      - name: Install Linux GUI and GPU libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lld pkg-config libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb1-dev libx11-dev libfontconfig1-dev libvulkan-dev mesa-vulkan-drivers libasound2-dev
       - run: bun install --frozen-lockfile || bun install
+      - name: Materialize Kitesurf vendor patches
+        run: bun run vendor-patches
+      - name: cargo fmt
+        run: cargo fmt -p ay -p ay_cli -p aphrody-core -p ay_net -p ay_depot -p ay_bridge -p ay_plugin_abi -p ay_plugin_host -p ay_boa -p ay_blitz -p ay_dioxus -p ay_gpui -p ay_egui -p aui_core -p aui_design -p aui_ui -p aui_wgsl -p aui_macros -p aui_compiler -p aui_abi -p aui_cli -p aui_unified -- --check
+      - name: cargo clippy
+        run: cargo clippy --all-targets --no-deps -p ay -p ay_cli -p aphrody-core -p ay_net -p ay_depot -p ay_bridge -p ay_plugin_abi -p ay_plugin_host -p ay_boa -p ay_blitz -p ay_dioxus -p ay_gpui -p ay_egui -p aui_core -p aui_design -p aui_ui -p aui_wgsl -p aui_macros -p aui_compiler -p aui_abi -p aui_cli -- -D warnings
+      - name: cargo test
+        run: cargo test -p ay -p ay_cli -p aphrody-core -p ay_net -p ay_depot -p ay_bridge -p ay_plugin_abi -p ay_plugin_host -p ay_boa -p ay_blitz -p ay_dioxus -p ay_egui -p aui_core -p aui_design -p aui_ui -p aui_wgsl -p aui_macros -p aui_compiler -p aui_abi -p aui_cli -p bun_wyhash -p bun_histogram -p bun_hpack -p bun_glob -p bun_dotenv -p bun_ini -p bun_base64 -p bun_errno -p bun_text_diff -p bun_sort_by_number -p bun_shell_parser -p bun_tar -p bun_md -p bun_cron -p bun_node_path -p bun_pod -p bun_which -p collections
+      - name: cargo deny
+        run: |
+          cargo install cargo-deny --locked
+          cargo deny check sources
+
+  cross-os:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: canary
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: nightly-2026-11-14
+          components: rustfmt, clippy, rust-src
+      - name: Install Linux GUI and GPU libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lld pkg-config libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb1-dev libx11-dev libfontconfig1-dev libvulkan-dev mesa-vulkan-drivers libasound2-dev
+      - run: bun install --frozen-lockfile || bun install
+      - name: Materialize Kitesurf vendor patches
+        run: bun run vendor-patches
+      - name: Build lean core ay binary
+        run: bun run build:core
+      - name: Build aui CLI
+        run: cargo build -p aui_cli
+      - name: Build cdylib plugins
+        run: bun run build:plugins
+      - run: bun run lint
+      - run: bun run fmt:check
       - run: bun run typecheck
-      - run: bun test ./test/bun-unified.test.ts
+      - run: bun test ./test
 
   hygiene:
     uses: aphrody-labs/.github/.github/workflows/reusable-hygiene-ci.yml@main

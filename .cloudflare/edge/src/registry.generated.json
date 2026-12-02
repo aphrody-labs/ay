@@ -14,7 +14,7 @@
     "skills": 72,
     "plugins": 12,
     "dynamicPlugins": 5,
-    "packages": 13,
+    "packages": 14,
     "templates": 6
   },
   "skills": [
@@ -888,6 +888,7 @@
         "./ecosystem",
         "./ffi",
         "./genui",
+        "./pillars",
         "./ssr"
       ]
     },
@@ -900,6 +901,17 @@
       "private": false,
       "exports": [
         "."
+      ]
+    },
+    {
+      "name": "@aphrody/ay-bun-kit",
+      "version": "2026.12.0",
+      "path": "packages/ay-bun-kit",
+      "description": "Bun MCP and LSP servers, docs and skills index for ay.",
+      "license": "MIT OR Apache-2.0",
+      "private": true,
+      "exports": [
+        "./mcp-lsp"
       ]
     },
     {
