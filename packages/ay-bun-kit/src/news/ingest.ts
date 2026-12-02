@@ -6,8 +6,61 @@ import type { Item, Kind, NewsDb } from "./db.ts";
 const REPO = `repository(owner:"oven-sh",name:"bun")`;
 const BODY_MAX = 6000;
 const clip = (s?: string | null) => (s ?? "").slice(0, BODY_MAX);
-const labels = (n: any) => (n.labels?.nodes ?? []).map((l: any) => l.name).join(",");
-const base = (n: any, kind: Kind) => ({
+
+/** One GraphQL node; each connection selects its own subset of these fields. */
+interface GqlNode {
+  id: string;
+  number?: number;
+  title?: string;
+  body?: string | null;
+  url?: string;
+  state?: string;
+  stateReason?: string | null;
+  merged?: boolean;
+  mergedAt?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+  publishedAt?: string | null;
+  author?: { login?: string } | null;
+  labels?: { nodes?: Array<{ name: string }> };
+  additions?: number;
+  deletions?: number;
+  changedFiles?: number;
+  reactions?: { totalCount: number };
+  comments?: { totalCount: number };
+  category?: { name?: string } | null;
+  answer?: { id: string } | null;
+  upvoteCount?: number;
+  tagName?: string;
+  name?: string;
+  description?: string | null;
+  isPrerelease?: boolean;
+}
+
+interface GqlCommit {
+  oid: string;
+  messageHeadline: string;
+  messageBody?: string | null;
+  url: string;
+  committedDate: string;
+  additions: number;
+  deletions: number;
+  author?: { name?: string; user?: { login?: string } | null } | null;
+  associatedPullRequests: { nodes: Array<{ number?: number } | null> };
+}
+
+interface PageInfo {
+  hasNextPage: boolean;
+  endCursor: string | null;
+}
+
+interface RepoData<T> {
+  repository: T;
+}
+
+const labels = (n: GqlNode) =>
+  (n.labels?.nodes ?? []).map((l) => l.name).join(",");
+const base = (n: GqlNode, kind: Kind) => ({
   id: n.id,
   kind,
   number: n.number ?? null,
@@ -24,7 +77,7 @@ type Connection = {
   conn: string;
   order: string;
   fields: string;
-  map: (n: any) => Item;
+  map: (n: GqlNode) => Item;
 };
 export const CONNECTIONS: Connection[] = [
   {
@@ -81,7 +134,8 @@ export const CONNECTIONS: Connection[] = [
     kind: "release",
     conn: "releases",
     order: "CREATED_AT",
-    fields: "id tagName name description url isPrerelease createdAt updatedAt publishedAt author{login}",
+    fields:
+      "id tagName name description url isPrerelease createdAt updatedAt publishedAt author{login}",
     map: (n) => ({
       ...base(
         {
@@ -107,13 +161,26 @@ async function connection(db: NewsDb, c: Connection, maxPages: number) {
   let newest = st.watermark;
   let total = 0;
   for (let page = 1; page <= maxPages; page++) {
-    const { nodes, pageInfo } = (await gql(q, { n: 50, after: cursor })).repository[c.conn];
-    const rows: Item[] = nodes.filter(Boolean).map(c.map);
+    const { nodes, pageInfo } = (
+      await gql<
+        RepoData<
+          Record<string, { nodes: Array<GqlNode | null>; pageInfo: PageInfo }>
+        >
+      >(q, { n: 50, after: cursor })
+    ).repository[c.conn]!;
+    const rows: Item[] = nodes
+      .filter((n): n is GqlNode => n !== null)
+      .map(c.map);
     db.upsert(rows);
     total += rows.length;
-    for (const r of rows) if (!newest || r.updated_at > newest) newest = r.updated_at;
+    for (const r of rows)
+      if (!newest || r.updated_at > newest) newest = r.updated_at;
     cursor = pageInfo.endCursor;
-    const caughtUp = st.backfilled && st.watermark && rows.length > 0 && rows.at(-1)!.updated_at <= st.watermark;
+    const caughtUp =
+      st.backfilled &&
+      st.watermark &&
+      rows.length > 0 &&
+      rows.at(-1)!.updated_at <= st.watermark;
     if (!pageInfo.hasNextPage || caughtUp) {
       db.save({ kind: c.kind, cursor: null, backfilled: 1, watermark: newest });
       break;
@@ -134,13 +201,19 @@ async function commits(db: NewsDb, maxPages: number) {
   let total = 0;
   for (let page = 1; page <= maxPages; page++) {
     const h = (
-      await gql(q, {
+      await gql<
+        RepoData<{
+          defaultBranchRef: {
+            target: { history: { nodes: GqlCommit[]; pageInfo: PageInfo } };
+          };
+        }>
+      >(q, {
         n: 100,
         after: cursor,
         since: st.backfilled ? st.watermark : null,
       })
     ).repository.defaultBranchRef.target.history;
-    const rows: Item[] = h.nodes.map((n: any) => ({
+    const rows: Item[] = h.nodes.map((n) => ({
       id: n.oid,
       kind: "commit",
       number: n.associatedPullRequests.nodes[0]?.number ?? null,
@@ -156,7 +229,8 @@ async function commits(db: NewsDb, maxPages: number) {
     }));
     db.upsert(rows);
     total += rows.length;
-    for (const r of rows) if (!newest || r.updated_at > newest) newest = r.updated_at;
+    for (const r of rows)
+      if (!newest || r.updated_at > newest) newest = r.updated_at;
     cursor = h.pageInfo.endCursor;
     if (!h.pageInfo.hasNextPage) {
       db.save({
@@ -172,11 +246,28 @@ async function commits(db: NewsDb, maxPages: number) {
   return total;
 }
 
+type XmlValue = string | { "#text"?: string };
+interface RssItem {
+  link?: XmlValue;
+  pubDate?: XmlValue;
+  title?: XmlValue;
+  description?: XmlValue;
+  "dc:creator"?: XmlValue;
+  author?: XmlValue;
+  category?: XmlValue | XmlValue[];
+}
+interface RssChannel {
+  item?: RssItem | RssItem[];
+}
+
 /** RSS 2.0 items → rows. `Bun.XML.parse` gives one object for a single <item>, an array for several. */
 export function parseRss(xml: string): Item[] {
-  const text = (v: unknown) => (typeof v === "string" ? v : ((v as any)?.["#text"] ?? "")).trim();
-  const channel = (Bun.XML.parse(xml) as any).rss?.channel ?? {};
-  return [channel.item ?? []].flat().map((it: any) => {
+  const text = (v: XmlValue | undefined) =>
+    (typeof v === "string" ? v : (v?.["#text"] ?? "")).trim();
+  const channel =
+    (Bun.XML.parse(xml) as { rss?: { channel?: RssChannel } }).rss?.channel ??
+    {};
+  return [channel.item ?? []].flat().map((it) => {
     const url = text(it.link);
     const date = new Date(text(it.pubDate) || Date.now()).toISOString();
     return {
@@ -208,17 +299,29 @@ async function blog(db: NewsDb) {
   return rows.length;
 }
 
-export const SOURCES = ["blog", "release", "pr", "issue", "discussion", "commit"] as const;
+export const SOURCES = [
+  "blog",
+  "release",
+  "pr",
+  "issue",
+  "discussion",
+  "commit",
+] as const;
 
 /** Run the selected sources concurrently (they share GitHub's rate budget, which `gql` waits on). Returns failures. */
 export async function ingest(
   db: NewsDb,
-  { only = [...SOURCES], maxPages = Infinity }: { only?: string[]; maxPages?: number } = {},
+  {
+    only = [...SOURCES],
+    maxPages = Infinity,
+  }: { only?: string[]; maxPages?: number } = {},
 ) {
   const run: Record<string, () => Promise<number>> = {
     blog: () => blog(db),
     commit: () => commits(db, maxPages),
-    ...Object.fromEntries(CONNECTIONS.map((c) => [c.kind, () => connection(db, c, maxPages)])),
+    ...Object.fromEntries(
+      CONNECTIONS.map((c) => [c.kind, () => connection(db, c, maxPages)]),
+    ),
   };
   const results = await Promise.allSettled(
     only.map(async (k) => {
@@ -230,7 +333,10 @@ export async function ingest(
   let failed = 0;
   results.forEach((r, i) => {
     if (r.status === "fulfilled") log(`${r.value[0]}: +${r.value[1]}`);
-    else (failed++, log(`${only[i]} FAILED: ${(r.reason as Error).message}`));
+    else {
+      failed++;
+      log(`${only[i]} FAILED: ${(r.reason as Error).message}`);
+    }
   });
   return failed;
 }

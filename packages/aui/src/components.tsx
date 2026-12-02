@@ -21,10 +21,12 @@ export const auiButtonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-surface text-foreground border border-border hover:bg-elevated",
+        default:
+          "bg-surface text-foreground border border-border hover:bg-elevated",
         primary: "bg-primary text-foreground border border-transparent",
         destructive: "bg-destructive text-foreground border border-transparent",
-        outline: "bg-transparent text-foreground border border-border hover:bg-elevated",
+        outline:
+          "bg-transparent text-foreground border border-border hover:bg-elevated",
         ghost: "bg-transparent text-foreground hover:bg-elevated",
       },
       size: {
@@ -41,10 +43,16 @@ export const auiButtonVariants = cva(
 );
 
 export interface AuiButtonProps
-  extends React.ComponentProps<typeof BaseUi.Button>,
+  extends
+    React.ComponentProps<typeof BaseUi.Button>,
     VariantProps<typeof auiButtonVariants> {}
 
-export function AuiButton({ className, variant, size, ...props }: AuiButtonProps): React.JSX.Element {
+export function AuiButton({
+  className,
+  variant,
+  size,
+  ...props
+}: AuiButtonProps): React.JSX.Element {
   return (
     <BaseUi.Button
       data-slot="button"
@@ -58,7 +66,11 @@ export interface AuiSurfaceProps extends React.HTMLAttributes<HTMLElement> {
   elevated?: boolean;
 }
 
-export function AuiSurface({ className, elevated = false, ...props }: AuiSurfaceProps): React.JSX.Element {
+export function AuiSurface({
+  className,
+  elevated = false,
+  ...props
+}: AuiSurfaceProps): React.JSX.Element {
   return (
     <section
       data-slot="surface"

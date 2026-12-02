@@ -53,6 +53,9 @@
     "ecosystem": "bun packages/aui/src/ecosystem.ts",
     "bench:hyperfine": "bun bench/jetstream-hyperfine.ts",
     "showcase": "bun examples/showcase.ts",
-    "check": "bun scripts/check.ts"
+    "check": "bun scripts/check.ts",
+    "lint": "bun lint packages/aui/src packages/aui-plugin packages/ay-plugin-sdk packages/ay-bun-kit/src scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts",
+    "fmt": "bun fmt packages/aui/src packages/aui-plugin packages/ay-plugin-sdk packages/ay-bun-kit/src scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts",
+    "fmt:check": "bun fmt --check packages/aui/src packages/aui-plugin packages/ay-plugin-sdk packages/ay-bun-kit/src scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts"
   }
 }

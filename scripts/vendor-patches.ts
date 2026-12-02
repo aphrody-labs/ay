@@ -9,7 +9,15 @@
  * wired into root `Cargo.toml` `[patch.crates-io]`.
  */
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
@@ -17,18 +25,19 @@ const ROOT = resolve(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const PATCH_DIR = resolve(ROOT, "patches/kitesurf/scripts/patches");
 const OUT_ROOT = resolve(ROOT, ".cache/vendor-patched");
 
-export const KITESURF_CRATES: ReadonlyArray<{ name: string; version: string }> = [
-  { name: "taffy", version: "0.16.0" },
-  { name: "parley", version: "0.13.0" },
-  { name: "parley_engine", version: "0.13.0" },
-  { name: "stylo", version: "0.24.0" },
-  { name: "selectors", version: "0.43.0" },
-  { name: "anyrender", version: "0.15.1" },
-  { name: "anyrender_vello_cpu", version: "0.19.0" },
-  { name: "vello_common", version: "0.4.0" },
-  { name: "vello_cpu", version: "0.4.0" },
-  { name: "usvg", version: "0.50.0" },
-];
+export const KITESURF_CRATES: ReadonlyArray<{ name: string; version: string }> =
+  [
+    { name: "taffy", version: "0.16.0" },
+    { name: "parley", version: "0.13.0" },
+    { name: "parley_engine", version: "0.13.0" },
+    { name: "stylo", version: "0.24.0" },
+    { name: "selectors", version: "0.43.0" },
+    { name: "anyrender", version: "0.15.1" },
+    { name: "anyrender_vello_cpu", version: "0.19.0" },
+    { name: "vello_common", version: "0.4.0" },
+    { name: "vello_cpu", version: "0.4.0" },
+    { name: "usvg", version: "0.50.0" },
+  ];
 
 const NULL_DEVICE = process.platform === "win32" ? "NUL" : "/dev/null";
 const GIT_ENV: Record<string, string> = {
@@ -44,14 +53,23 @@ const GIT_ENV: Record<string, string> = {
 };
 
 function runGit(args: string[], cwd: string): void {
-  const r = Bun.spawnSync(["git", ...args], { cwd, env: GIT_ENV, stdout: "pipe", stderr: "pipe" });
+  const r = Bun.spawnSync(["git", ...args], {
+    cwd,
+    env: GIT_ENV,
+    stdout: "pipe",
+    stderr: "pipe",
+  });
   if (r.exitCode !== 0) {
-    throw new Error(`git ${args.join(" ")} failed in ${cwd}: ${new TextDecoder().decode(r.stderr)}`);
+    throw new Error(
+      `git ${args.join(" ")} failed in ${cwd}: ${new TextDecoder().decode(r.stderr)}`,
+    );
   }
 }
 
 function findRegistrySource(crateName: string, version: string): string {
-  const cargoHome = resolve(process.env.CARGO_HOME ?? resolve(homedir(), ".cargo"));
+  const cargoHome = resolve(
+    process.env.CARGO_HOME ?? resolve(homedir(), ".cargo"),
+  );
   const srcRoot = resolve(cargoHome, "registry/src");
   const lookup = (): string | null => {
     if (!existsSync(srcRoot)) return null;
@@ -66,11 +84,14 @@ function findRegistrySource(crateName: string, version: string): string {
   if (first) return first;
 
   // Fetch exact crate into cargo registry cache via `cargo info`
-  const r = Bun.spawnSync(["cargo", "info", "--registry", "crates-io", `${crateName}@${version}`], {
-    cwd: ROOT,
-    stdout: "pipe",
-    stderr: "pipe",
-  });
+  const r = Bun.spawnSync(
+    ["cargo", "info", "--registry", "crates-io", `${crateName}@${version}`],
+    {
+      cwd: ROOT,
+      stdout: "pipe",
+      stderr: "pipe",
+    },
+  );
   const second = lookup();
   if (second) return second;
 
@@ -79,15 +100,23 @@ function findRegistrySource(crateName: string, version: string): string {
   mkdirSync(cacheDir, { recursive: true });
   const tgz = resolve(cacheDir, `${crateName}-${version}.crate`);
   const url = `https://static.crates.io/crates/${crateName}/${crateName}-${version}.crate`;
-  const dl = Bun.spawnSync(["curl", "-fsSL", url, "-o", tgz], { stdout: "pipe", stderr: "pipe" });
+  const dl = Bun.spawnSync(["curl", "-fsSL", url, "-o", tgz], {
+    stdout: "pipe",
+    stderr: "pipe",
+  });
   if (dl.exitCode !== 0) {
     throw new Error(`failed to fetch ${url} (cargo info rc=${r.exitCode})`);
   }
   const untarDir = resolve(cacheDir, "unpacked");
   mkdirSync(untarDir, { recursive: true });
-  const tx = Bun.spawnSync(["tar", "-xzf", tgz, "-C", untarDir], { stdout: "pipe", stderr: "pipe" });
+  const tx = Bun.spawnSync(["tar", "-xzf", tgz, "-C", untarDir], {
+    stdout: "pipe",
+    stderr: "pipe",
+  });
   if (tx.exitCode !== 0) {
-    throw new Error(`failed to unpack ${tgz}: ${new TextDecoder().decode(tx.stderr)}`);
+    throw new Error(
+      `failed to unpack ${tgz}: ${new TextDecoder().decode(tx.stderr)}`,
+    );
   }
   const unpacked = resolve(untarDir, `${crateName}-${version}`);
   if (!existsSync(unpacked)) {
@@ -117,14 +146,32 @@ function seriesSha8(patchFiles: string[]): string {
   return h.digest("hex").slice(0, 8);
 }
 
-function materializeOne(name: string, version: string): { name: string; version: string; patches: number; status: string; path: string } {
+function materializeOne(
+  name: string,
+  version: string,
+): {
+  name: string;
+  version: string;
+  patches: number;
+  status: string;
+  path: string;
+} {
   const patchFiles = listPatches(name, version);
   const outDir = resolve(OUT_ROOT, `${name}-${version}`);
   const stampFile = resolve(outDir, ".patch-sha8");
   const expectedSha = seriesSha8(patchFiles);
 
-  if (existsSync(stampFile) && readFileSync(stampFile, "utf8").trim() === expectedSha) {
-    return { name, version, patches: patchFiles.length, status: "cached", path: outDir };
+  if (
+    existsSync(stampFile) &&
+    readFileSync(stampFile, "utf8").trim() === expectedSha
+  ) {
+    return {
+      name,
+      version,
+      patches: patchFiles.length,
+      status: "cached",
+      path: outDir,
+    };
   }
 
   const regSrc = findRegistrySource(name, version);
@@ -141,10 +188,16 @@ function materializeOne(name: string, version: string): { name: string; version:
     // Drop unused optional `pixels_window_renderer` (`pixels 0.17` -> `wgpu 29.0.4`);
     // `ay` uses `softbuffer_window_renderer` + unified `wgpu 30.0.2`.
     manifest = manifest
-      .replace(/^    "pixels_window_renderer",\n/gm, "")
-      .replace(/^    "pixels_window_renderer\?\/log_frame_times",\n/gm, "")
-      .replace(/^pixels_window_renderer = \["dep:pixels_window_renderer"\]\n/gm, "")
-      .replace(/\n\[dependencies\.pixels_window_renderer\]\nversion = "[^"]+"\noptional = true\n/gm, "\n");
+      .replace(/^ {4}"pixels_window_renderer",\n/gm, "")
+      .replace(/^ {4}"pixels_window_renderer\?\/log_frame_times",\n/gm, "")
+      .replace(
+        /^pixels_window_renderer = \["dep:pixels_window_renderer"\]\n/gm,
+        "",
+      )
+      .replace(
+        /\n\[dependencies\.pixels_window_renderer\]\nversion = "[^"]+"\noptional = true\n/gm,
+        "\n",
+      );
   }
   if (!/^\[workspace\]/m.test(manifest)) {
     manifest = `${manifest}\n[workspace]\n`;
@@ -159,11 +212,23 @@ function materializeOne(name: string, version: string): { name: string; version:
     runGit(["am", "--whitespace=nowarn", ...patchFiles], outDir);
   }
   writeFileSync(stampFile, `${expectedSha}\n`);
-  return { name, version, patches: patchFiles.length, status: "applied", path: outDir };
+  return {
+    name,
+    version,
+    patches: patchFiles.length,
+    status: "applied",
+    path: outDir,
+  };
 }
 
 if (import.meta.main) {
   const results = KITESURF_CRATES.map((c) => materializeOne(c.name, c.version));
   const totalPatches = results.reduce((acc, r) => acc + r.patches, 0);
-  console.log(JSON.stringify({ ok: true, crates: results.length, totalPatches, results }, null, 2));
+  console.log(
+    JSON.stringify(
+      { ok: true, crates: results.length, totalPatches, results },
+      null,
+      2,
+    ),
+  );
 }

@@ -15,13 +15,19 @@ const KINDS = new Set([
   "lexical_declaration",
   "variable_declaration",
 ]);
-const WRAPPERS = new Set(["export_statement", "ambient_declaration", "expression_statement"]);
+const WRAPPERS = new Set([
+  "export_statement",
+  "ambient_declaration",
+  "expression_statement",
+]);
 const MODULES = new Set(["module", "internal_module"]);
 
 const kind = (n: SgNode) => String(n.kind());
 const docComment = (n: SgNode) => {
   const c = n.prev();
-  return c && kind(c) === "comment" && c.text().startsWith("/**") ? c.text() : "";
+  return c && kind(c) === "comment" && c.text().startsWith("/**")
+    ? c.text()
+    : "";
 };
 const firstDocLine = (n: SgNode) => {
   const c = docComment(n);
@@ -44,7 +50,12 @@ const nameOf = (n: SgNode) =>
 const unwrap = (n: SgNode) => {
   let d = n;
   while (WRAPPERS.has(kind(d))) {
-    const inner = d.children().find((x) => KINDS.has(kind(x)) || MODULES.has(kind(x)) || WRAPPERS.has(kind(x)));
+    const inner = d
+      .children()
+      .find(
+        (x) =>
+          KINDS.has(kind(x)) || MODULES.has(kind(x)) || WRAPPERS.has(kind(x)),
+      );
     if (!inner) break;
     d = inner;
   }
@@ -52,7 +63,10 @@ const unwrap = (n: SgNode) => {
 };
 
 /** Declarations of one .d.ts file, plus the names it adds to `declare module "bun"`. */
-export function declarations(src: string, file: string): { lines: string[]; bun: string[]; deprecated: string[] } {
+export function declarations(
+  src: string,
+  file: string,
+): { lines: string[]; bun: string[]; deprecated: string[] } {
   const lines: string[] = [];
   const bun: string[] = [];
   const deprecated: string[] = [];
@@ -69,11 +83,17 @@ export function declarations(src: string, file: string): { lines: string[]; bun:
         if (body) walk(body, d.field("name")?.text() ?? "");
       } else if (KINDS.has(kind(d))) {
         const doc = firstDocLine(c);
-        const label = kind(d).replace("_declaration", "").replace("_signature", "");
+        const label = kind(d)
+          .replace("_declaration", "")
+          .replace("_signature", "");
         const name = `${mod ? `${mod}.` : ""}${nameOf(d)}`;
         lines.push(`- \`${name}\` ${label}${doc ? ` — ${doc}` : ""}`);
-        const why = /@deprecated\b\s*([^\n]*)/.exec(docComment(c))?.[1]?.replace(/\*\/$/, "").trim();
-        if (why !== undefined) deprecated.push(`- \`${name}\`${why ? ` — ${why}` : ""}`);
+        const why = /@deprecated\b\s*([^\n]*)/
+          .exec(docComment(c))?.[1]
+          ?.replace(/\*\/$/, "")
+          .trim();
+        if (why !== undefined)
+          deprecated.push(`- \`${name}\`${why ? ` — ${why}` : ""}`);
       }
     }
   };
@@ -83,17 +103,23 @@ export function declarations(src: string, file: string): { lines: string[]; bun:
   // bun.d.ts can orphan the rest of that module at program level, so orphans there count too.
   for (const n of root.findAll({
     rule: {
-      any: ["function_signature", "variable_declarator", "internal_module"].map((kind) => ({ kind })),
+      any: ["function_signature", "variable_declarator", "internal_module"].map(
+        (kind) => ({ kind }),
+      ),
     },
   })) {
     const owner = n.ancestors().find((a) => MODULES.has(kind(a)));
-    const inBun = owner ? kind(owner) === "module" && owner.field("name")?.text() === '"bun"' : file === "bun.d.ts";
+    const inBun = owner
+      ? kind(owner) === "module" && owner.field("name")?.text() === '"bun"'
+      : file === "bun.d.ts";
     const name = n.field("name")?.text();
     if (
       inBun &&
       name &&
       !name.startsWith("_") &&
-      n.ancestors().every((a) => kind(a) !== "interface_body" && kind(a) !== "object_type")
+      n
+        .ancestors()
+        .every((a) => kind(a) !== "interface_body" && kind(a) !== "object_type")
     )
       bun.push(name);
   }
@@ -101,8 +127,14 @@ export function declarations(src: string, file: string): { lines: string[]; bun:
 }
 
 /** The `Bun.*` surface of bun-types at a git rev (a release tag), or undefined when the rev is not fetched. */
-export async function surfaceAt(repo: string, rev: string): Promise<Set<string> | undefined> {
-  const ls = await $`git -C ${repo} ls-tree --name-only ${rev} packages/bun-types/`.quiet().nothrow();
+export async function surfaceAt(
+  repo: string,
+  rev: string,
+): Promise<Set<string> | undefined> {
+  const ls =
+    await $`git -C ${repo} ls-tree --name-only ${rev} packages/bun-types/`
+      .quiet()
+      .nothrow();
   if (ls.exitCode) return;
   const files = ls.stdout
     .toString()
@@ -110,7 +142,11 @@ export async function surfaceAt(repo: string, rev: string): Promise<Set<string> 
     .filter((f) => f.endsWith(".d.ts"));
   const out = new Set<string>();
   for (const f of files)
-    for (const b of declarations(await $`git -C ${repo} show ${rev}:${f}`.quiet().text(), basename(f)).bun) out.add(b);
+    for (const b of declarations(
+      await $`git -C ${repo} show ${rev}:${f}`.quiet().text(),
+      basename(f),
+    ).bun)
+      out.add(b);
   return out;
 }
 
@@ -129,10 +165,16 @@ export async function api(
       const src = await Bun.file(join(types, f)).text();
       const { lines, bun, deprecated } = declarations(src, f);
       for (const b of bun) surface.add(b);
-      if (deprecated.length) (old.push(`## ${f}\n\n${deprecated.join("\n")}`), (count += deprecated.length));
+      if (deprecated.length) {
+        old.push(`## ${f}\n\n${deprecated.join("\n")}`);
+        count += deprecated.length;
+      }
       const md = f.replace(".d.ts", ".md");
       tree.file(`skills/api/references/types/${f}`, src);
-      tree.file(`skills/api/references/${md}`, `# ${f}\n\n${lines.join("\n")}\n`);
+      tree.file(
+        `skills/api/references/${md}`,
+        `# ${f}\n\n${lines.join("\n")}\n`,
+      );
       return `- [${f}](references/${md}) — ${lines.length} declarations`;
     }),
   );
@@ -153,6 +195,9 @@ ${rows.join("\n")}`,
     ),
   );
   old.sort();
-  tree.file("skills/api/references/DEPRECATED.md", `# Deprecated in bun-types @ ${sha}\n\n${old.join("\n\n")}\n`);
+  tree.file(
+    "skills/api/references/DEPRECATED.md",
+    `# Deprecated in bun-types @ ${sha}\n\n${old.join("\n\n")}\n`,
+  );
   return { surface: top, deprecated: count };
 }

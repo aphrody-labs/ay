@@ -47,7 +47,9 @@ export function readNews(path: string): News | undefined {
   if (!Bun.file(path).size) return;
   using db = openDb(path, { readonly: true });
   const releases = db
-    .query("SELECT title, body, url, created_at, labels FROM items WHERE kind = 'release' AND state = 'RELEASE'")
+    .query(
+      "SELECT title, body, url, created_at, labels FROM items WHERE kind = 'release' AND state = 'RELEASE'",
+    )
     .as(Release)
     .all()
     .filter((r) => Bun.semver.satisfies(r.version, "*"))
@@ -69,7 +71,9 @@ export function readNews(path: string): News | undefined {
     .as(Open)
     .all();
   const blog = db
-    .query("SELECT title, url, created_at FROM items WHERE kind = 'blog' ORDER BY created_at DESC")
+    .query(
+      "SELECT title, url, created_at FROM items WHERE kind = 'blog' ORDER BY created_at DESC",
+    )
     .as(Post)
     .all();
   return { releases, merged, open, blog };
@@ -82,7 +86,10 @@ export function changelog(tree: Tree, news: News) {
     `# Open core PRs (coming to canary)\n\n${open.map((p) => `- #${p.number} ${p.title} (@${p.author})`).join("\n")}\n`,
   );
   for (const r of releases)
-    tree.file(`skills/changelog/references/releases/${r.file}`, `# ${r.title} (${r.day})\n${r.url}\n\n${r.body}\n`);
+    tree.file(
+      `skills/changelog/references/releases/${r.file}`,
+      `# ${r.title} (${r.day})\n${r.url}\n\n${r.body}\n`,
+    );
   tree.file(
     "skills/changelog/references/blog.md",
     `# bun.com/blog\n\n${blog.map((b) => `- ${b.created_at.slice(0, 10)} [${b.title}](${b.url})`).join("\n")}\n`,

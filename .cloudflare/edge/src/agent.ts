@@ -23,16 +23,25 @@ export class AyEdgeAgent extends Agent<Env, AyAgentState> {
     lastSeenAt: null,
   };
 
-  override validateStateChange(nextState: AyAgentState, _source: Connection | "server"): void {
+  override validateStateChange(
+    nextState: AyAgentState,
+    _source: Connection | "server",
+  ): void {
     if (!Number.isInteger(nextState.sessions) || nextState.sessions < 0) {
       throw new Error("sessions must be a non-negative integer");
     }
-    if (typeof nextState.lastModel !== "string" || nextState.lastModel.length === 0) {
+    if (
+      typeof nextState.lastModel !== "string" ||
+      nextState.lastModel.length === 0
+    ) {
       throw new Error("lastModel must be a non-empty string");
     }
   }
 
-  override onStateUpdate(state: AyAgentState, source: Connection | "server"): void {
+  override onStateUpdate(
+    state: AyAgentState,
+    source: Connection | "server",
+  ): void {
     logInfo("agent.state_updated", {
       sessions: state.sessions,
       lastModel: state.lastModel,
@@ -68,7 +77,10 @@ export class AyEdgeAgent extends Agent<Env, AyAgentState> {
     const model = this.env.AY_AI_MODEL;
     const output = await this.env.AI.run(model, {
       messages: [
-        { role: "system", content: "You are the ay-edge concise technical assistant." },
+        {
+          role: "system",
+          content: "You are the ay-edge concise technical assistant.",
+        },
         { role: "user", content: trimmed },
       ],
       max_tokens: 256,

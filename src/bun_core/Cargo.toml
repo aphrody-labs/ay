@@ -28,4 +28,5 @@ thiserror.workspace = true
 [target.'cfg(windows)'.dependencies]
 bun_windows_sys.workspace = true
 
-[lints]
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(bun_asan)', 'cfg(bun_debug)', 'cfg(bun_disallow_code_generation_from_strings)', 'cfg(bun_locked_environment)'] }

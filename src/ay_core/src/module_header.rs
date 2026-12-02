@@ -3,8 +3,6 @@
 //! Shared by `ay` (`aphrody-core`) and `apps` (via `aphrody-core = { path = "../ay/src/ay_core" }`)
 //! with zero duplication, zero allocation, and `#![forbid(unsafe_code)]`.
 
-use core::mem::{align_of, size_of};
-
 use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout};
 
 /// Magic bytes `"AYZC"` in little-endian (`0x435A_5941`).

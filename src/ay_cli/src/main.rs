@@ -247,7 +247,13 @@ fn install_one_plugin(id: &str, debug: bool, json_mode: bool) -> Result<PathBuf,
         ));
     };
 
-    let mut args = vec!["build", "--manifest-path", spec.manifest_rel, "-p", spec.crate_name];
+    let mut args = vec![
+        "build",
+        "--manifest-path",
+        spec.manifest_rel,
+        "-p",
+        spec.crate_name,
+    ];
     if !debug {
         args.push("--release");
     }
@@ -263,7 +269,14 @@ fn install_one_plugin(id: &str, debug: bool, json_mode: bool) -> Result<PathBuf,
 
     // Resolve actual Cargo target directory via `cargo metadata` (respects custom build-dir)
     let meta_out = Command::new("cargo")
-        .args(["metadata", "--manifest-path", spec.manifest_rel, "--no-deps", "--format-version", "1"])
+        .args([
+            "metadata",
+            "--manifest-path",
+            spec.manifest_rel,
+            "--no-deps",
+            "--format-version",
+            "1",
+        ])
         .output();
     let target_dir = meta_out
         .ok()
@@ -351,22 +364,29 @@ fn main() -> ExitCode {
                 let mut installed_paths = Vec::new();
                 for t in targets {
                     match install_one_plugin(t, debug, json_mode) {
-                        Ok(p) => installed_paths.push(serde_json::json!({ "id": t, "path": p.display().to_string() })),
+                        Ok(p) => installed_paths
+                            .push(serde_json::json!({ "id": t, "path": p.display().to_string() })),
                         Err(code) => return code,
                     }
                 }
                 println!(
                     "{}",
-                    serde_json::to_string_pretty(&serde_json::json!({ "ok": true, "installed": installed_paths }))
-                        .unwrap_or_default()
+                    serde_json::to_string_pretty(
+                        &serde_json::json!({ "ok": true, "installed": installed_paths })
+                    )
+                    .unwrap_or_default()
                 );
                 ExitCode::SUCCESS
             }
         },
         Commands::Eval { code } => dispatch_plugin("boa", "eval", code.as_bytes(), pdir, json_mode),
-        Commands::Run { file } => {
-            dispatch_plugin("boa", "run", file.to_string_lossy().as_bytes(), pdir, json_mode)
-        }
+        Commands::Run { file } => dispatch_plugin(
+            "boa",
+            "run",
+            file.to_string_lossy().as_bytes(),
+            pdir,
+            json_mode,
+        ),
         Commands::Native { cmd, payload } => {
             dispatch_plugin("dioxus", &cmd, payload.as_bytes(), pdir, json_mode)
         }
@@ -543,7 +563,14 @@ fn main() -> ExitCode {
         Commands::Check => {
             for args in [
                 &["fmt", "--all", "--", "--check"][..],
-                &["clippy", "--all-targets", "--no-deps", "--", "-D", "warnings"][..],
+                &[
+                    "clippy",
+                    "--all-targets",
+                    "--no-deps",
+                    "--",
+                    "-D",
+                    "warnings",
+                ][..],
                 &["test"][..],
             ] {
                 let status = Command::new("cargo").args(args).status();

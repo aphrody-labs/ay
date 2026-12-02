@@ -248,7 +248,10 @@ mod tests {
     #[test]
     fn capability_names_and_buf_roundtrip() {
         let caps = cap::JS_ENGINE | cap::UI_NATIVE | cap::HYBRID_GPU_CPU;
-        assert_eq!(cap::names(caps), vec!["js-engine", "ui-native", "hybrid-gpu-cpu"]);
+        assert_eq!(
+            cap::names(caps),
+            vec!["js-engine", "ui-native", "hybrid-gpu-cpu"]
+        );
 
         let desc = AyPluginDescriptor::from_static("boa", "0.22.0", caps);
         assert_eq!(desc.abi_version, AY_PLUGIN_ABI_VERSION);

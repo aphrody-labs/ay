@@ -6,4 +6,7 @@ edition.workspace = true
 [lib]
 path = "lib.rs"
 
+[dev-dependencies]
+bstr.workspace = true
+
 [lints]

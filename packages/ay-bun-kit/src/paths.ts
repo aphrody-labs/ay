@@ -10,7 +10,12 @@ const c = config(
     upstream: join(home(), ".cache/bun-plugin/upstream"),
     newsDir: undefined as string | undefined,
   },
-  { repo: "BUN_REPO", pluginOut: "BUN_PLUGIN_OUT", upstream: "BUN_UPSTREAM", newsDir: "BUN_NEWS_DIR" },
+  {
+    repo: "BUN_REPO",
+    pluginOut: "BUN_PLUGIN_OUT",
+    upstream: "BUN_UPSTREAM",
+    newsDir: "BUN_NEWS_DIR",
+  },
 );
 /** The aphrody-dev/bun fork (upstream remote, news data). */
 export const REPO = c.repo;

@@ -16,7 +16,10 @@ export function generateRandomTokenHex(byteLength = 32): string {
  * Constant-time string comparison using Web Crypto SHA-256 digests so
  * secret length differences cannot leak via timing.
  */
-export async function timingSafeEqualStrings(provided: string, expected: string): Promise<boolean> {
+export async function timingSafeEqualStrings(
+  provided: string,
+  expected: string,
+): Promise<boolean> {
   const encoder = new TextEncoder();
   const [providedDigest, expectedDigest] = await Promise.all([
     crypto.subtle.digest("SHA-256", encoder.encode(provided)),
@@ -89,7 +92,10 @@ export function validatePublicHttpsUrl(raw: string): URL | null {
   if (parsed.protocol !== "https:") {
     return null;
   }
-  if (PRIVATE_HOST_RE.test(parsed.hostname) || parsed.hostname.endsWith(".local")) {
+  if (
+    PRIVATE_HOST_RE.test(parsed.hostname) ||
+    parsed.hostname.endsWith(".local")
+  ) {
     return null;
   }
   return parsed;

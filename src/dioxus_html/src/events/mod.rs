@@ -1,4 +1,4 @@
-#![doc = include_str!("../../docs/event_handlers.md")]
+#![doc = include_str!("../docs/event_handlers.md")]
 
 use std::any::Any;
 use std::sync::RwLock;

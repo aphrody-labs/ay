@@ -60,7 +60,10 @@ export function auiBunPlugin(options: AuiPluginOptions = {}): BunPlugin {
       });
 
       build.onLoad({ filter: /\.aui\.json$/ }, (args) => {
-        const spec = JSON.parse(readFileSync(args.path, "utf8")) as Record<string, unknown>;
+        const spec = JSON.parse(readFileSync(args.path, "utf8")) as Record<
+          string,
+          unknown
+        >;
         const abi = openAuiAbi(options.abiLibraryPath);
         try {
           const bundle = abi.compilePage(spec);

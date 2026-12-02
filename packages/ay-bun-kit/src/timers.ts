@@ -13,13 +13,18 @@ type Job = { description: string; exec: string[]; on: string };
 export const JOBS: Record<string, Job> = {
   // Continuous: every 10 min, ingest then regenerate (gen is incremental: only changed files are written).
   "bun-news-ingest": {
-    description: "Bun news: ingest oven-sh/bun and the blog, refresh the plugin",
+    description:
+      "Bun news: ingest oven-sh/bun and the blog, refresh the plugin",
     exec: [`-${BIN} ingest`, `${bun} ${GEN}`],
     on: "OnBootSec=3min\nOnUnitActiveSec=10min",
   },
   "bun-news-digest": {
     description: "Bun news: daily AI digest",
-    exec: [`-${BIN} ingest`, `${BIN} news digest --since 24h --ai`, `${bun} ${GEN}`],
+    exec: [
+      `-${BIN} ingest`,
+      `${BIN} news digest --since 24h --ai`,
+      `${bun} ${GEN}`,
+    ],
     on: "OnCalendar=*-*-* 08:00",
   },
   "bun-sync": {
@@ -51,9 +56,13 @@ WantedBy=timers.target
 
 if (import.meta.main) {
   const dir = join(Bun.env.HOME!, ".config/systemd/user");
-  const files = Object.entries(JOBS).flatMap(([n, j]) => Object.entries(units(n, j)));
+  const files = Object.entries(JOBS).flatMap(([n, j]) =>
+    Object.entries(units(n, j)),
+  );
   await Promise.all(files.map(([f, src]) => Bun.write(join(dir, f), src)));
   await $`systemctl --user daemon-reload`;
   await $`systemctl --user enable --now ${Object.keys(JOBS).map((n) => `${n}.timer`)}`.quiet();
-  console.log(`${files.length} units in ${dir}; timers: ${Object.keys(JOBS).join(", ")}`);
+  console.log(
+    `${files.length} units in ${dir}; timers: ${Object.keys(JOBS).join(", ")}`,
+  );
 }

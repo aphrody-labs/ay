@@ -15,12 +15,22 @@ const [upgrade] = await Promise.all([
   $`bun upgrade --canary`.quiet(),
   $`git -C ${REPO} fetch -q upstream main`.quiet(),
 ]);
-if (upgrade.exitCode) console.error(`bun upgrade --canary failed: ${upgrade.stderr.toString().trim()}`);
+if (upgrade.exitCode)
+  console.error(
+    `bun upgrade --canary failed: ${upgrade.stderr.toString().trim()}`,
+  );
 
-const head = async () => (await $`git -C ${UPSTREAM} rev-parse HEAD`.quiet().text()).trim();
+const head = async () =>
+  (await $`git -C ${UPSTREAM} rev-parse HEAD`.quiet().text()).trim();
 const before = (await exists(UPSTREAM)) ? await head() : "";
-if (before) await $`git -C ${UPSTREAM} checkout -q --detach -f upstream/main`.throws(true);
-else await $`git -C ${REPO} worktree add -q --detach ${UPSTREAM} upstream/main`.throws(true);
+if (before)
+  await $`git -C ${UPSTREAM} checkout -q --detach -f upstream/main`.throws(
+    true,
+  );
+else
+  await $`git -C ${REPO} worktree add -q --detach ${UPSTREAM} upstream/main`.throws(
+    true,
+  );
 const after = await head();
 
 if (before === after && !force) {
@@ -29,6 +39,7 @@ if (before === after && !force) {
 }
 // The latest release tag, for what is new since it (bun-types surface, Cargo crates); the generator skips that when absent.
 const tag = readNews(newsDb(DATA))?.releases[0]?.labels;
-if (tag) await $`git -C ${REPO} fetch -q --depth=1 upstream refs/tags/${tag}:refs/tags/${tag}`.quiet();
+if (tag)
+  await $`git -C ${REPO} fetch -q --depth=1 upstream refs/tags/${tag}:refs/tags/${tag}`.quiet();
 await $`bun install --silent`.cwd(join(PKG, "../..")).throws(true);
 await $`bun ${join(PKG, "../plugin/src/gen.ts")}`.throws(true);

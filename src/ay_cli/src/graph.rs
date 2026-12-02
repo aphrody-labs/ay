@@ -65,7 +65,13 @@ pub fn kahn_check(adj: &BTreeMap<String, BTreeSet<String>>) -> (bool, Vec<String
     }
 }
 
-fn collect_orphan_tomls(root: &Path, dir: &Path, depth: usize, ws_paths: &BTreeSet<String>, out: &mut Vec<String>) {
+fn collect_orphan_tomls(
+    root: &Path,
+    dir: &Path,
+    depth: usize,
+    ws_paths: &BTreeSet<String>,
+    out: &mut Vec<String>,
+) {
     if depth > 3 || !dir.is_dir() {
         return;
     }
@@ -79,7 +85,10 @@ fn collect_orphan_tomls(root: &Path, dir: &Path, depth: usize, ws_paths: &BTreeS
         }
         let name = entry.file_name();
         let name_str = name.to_string_lossy();
-        if matches!(name_str.as_ref(), "target" | "node_modules" | ".git" | ".cache") {
+        if matches!(
+            name_str.as_ref(),
+            "target" | "node_modules" | ".git" | ".cache"
+        ) {
             continue;
         }
         if path.join("Cargo.toml").is_file()
@@ -107,8 +116,8 @@ pub fn analyze_workspace(root: &Path, with_ts: bool) -> Result<GraphReport, Stri
         ));
     }
 
-    let doc: serde_json::Value =
-        serde_json::from_slice(&meta.stdout).map_err(|e| format!("invalid cargo metadata JSON: {e}"))?;
+    let doc: serde_json::Value = serde_json::from_slice(&meta.stdout)
+        .map_err(|e| format!("invalid cargo metadata JSON: {e}"))?;
     let ws_ids: BTreeSet<String> = doc["workspace_members"]
         .as_array()
         .into_iter()
@@ -120,7 +129,9 @@ pub fn analyze_workspace(root: &Path, with_ts: bool) -> Result<GraphReport, Stri
     let mut ws_names = BTreeSet::new();
     let mut ws_paths = BTreeSet::new();
     for pkg in &packages {
-        let Some(id) = pkg["id"].as_str() else { continue };
+        let Some(id) = pkg["id"].as_str() else {
+            continue;
+        };
         if !ws_ids.contains(id) {
             continue;
         }
@@ -135,23 +146,31 @@ pub fn analyze_workspace(root: &Path, with_ts: bool) -> Result<GraphReport, Stri
         }
     }
 
-    let mut adj: BTreeMap<String, BTreeSet<String>> =
-        ws_names.iter().map(|n| (n.clone(), BTreeSet::new())).collect();
+    let mut adj: BTreeMap<String, BTreeSet<String>> = ws_names
+        .iter()
+        .map(|n| (n.clone(), BTreeSet::new()))
+        .collect();
     let mut in_deg: BTreeMap<String, usize> = ws_names.iter().map(|n| (n.clone(), 0)).collect();
     let mut internal_edges = 0usize;
 
     for pkg in &packages {
-        let Some(id) = pkg["id"].as_str() else { continue };
+        let Some(id) = pkg["id"].as_str() else {
+            continue;
+        };
         if !ws_ids.contains(id) {
             continue;
         }
-        let Some(name) = pkg["name"].as_str() else { continue };
+        let Some(name) = pkg["name"].as_str() else {
+            continue;
+        };
         if let Some(deps) = pkg["dependencies"].as_array() {
             for dep in deps {
                 if !dep["kind"].is_null() {
                     continue;
                 }
-                let Some(dep_name) = dep["name"].as_str() else { continue };
+                let Some(dep_name) = dep["name"].as_str() else {
+                    continue;
+                };
                 if ws_names.contains(dep_name)
                     && dep_name != name
                     && let Some(entry) = adj.get_mut(name)
@@ -169,13 +188,27 @@ pub fn analyze_workspace(root: &Path, with_ts: bool) -> Result<GraphReport, Stri
     let (acyclic, cycle_nodes) = kahn_check(&adj);
     let isolated_crates: Vec<String> = ws_names
         .iter()
-        .filter(|n| adj.get(*n).is_none_or(BTreeSet::is_empty) && in_deg.get(*n).copied().unwrap_or(0) == 0)
+        .filter(|n| {
+            adj.get(*n).is_none_or(BTreeSet::is_empty) && in_deg.get(*n).copied().unwrap_or(0) == 0
+        })
         .cloned()
         .collect();
 
     let mut orphan_cargo_tomls = Vec::new();
-    collect_orphan_tomls(root, &root.join("crates"), 0, &ws_paths, &mut orphan_cargo_tomls);
-    collect_orphan_tomls(root, &root.join("src"), 0, &ws_paths, &mut orphan_cargo_tomls);
+    collect_orphan_tomls(
+        root,
+        &root.join("crates"),
+        0,
+        &ws_paths,
+        &mut orphan_cargo_tomls,
+    );
+    collect_orphan_tomls(
+        root,
+        &root.join("src"),
+        0,
+        &ws_paths,
+        &mut orphan_cargo_tomls,
+    );
     orphan_cargo_tomls.sort();
 
     let fallow_summary = if with_ts {

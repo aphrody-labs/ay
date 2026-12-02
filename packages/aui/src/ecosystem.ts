@@ -9,7 +9,13 @@
  *   - Copy-ready showcase templates for Web, Desktop, Mobile, TUI/CLI, MCP, and CodeMode
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 export type SkillCategory = "bun" | "seo" | "design" | "graphics" | "runtime";
@@ -83,7 +89,8 @@ export interface PublicRegistryCatalog {
 }
 
 export interface RegistryQueryOptions {
-  readonly section?: "all" | "skills" | "plugins" | "packages" | "templates" | "summary";
+  readonly section?:
+    "all" | "skills" | "plugins" | "packages" | "templates" | "summary";
   readonly query?: string;
   readonly category?: string;
   readonly limit?: number;
@@ -173,7 +180,8 @@ bun run ecosystem summary`,
     description:
       "Ping or connect via WebSocket to the stateful AyEdgeAgent Durable Object on Cloudflare Workers.",
     language: "ts",
-    command: "curl -s https://ay-edge.aphrody-labs.workers.dev/agents/ay-edge-agent/default/status",
+    command:
+      "curl -s https://ay-edge.aphrody-labs.workers.dev/agents/ay-edge-agent/default/status",
     snippet: `const status = await fetch("https://ay-edge.aphrody-labs.workers.dev/agents/ay-edge-agent/default/status").then((r) => r.json());
 const ws = new WebSocket("wss://ay-edge.aphrody-labs.workers.dev/agents/ay-edge-agent/default");
 ws.addEventListener("message", (event) => console.log("agent:", event.data));`,
@@ -199,7 +207,10 @@ function unquoteYaml(raw: string): string {
   return trimmed;
 }
 
-function parseSkillFrontmatter(markdown: string): { name?: string; description?: string } {
+function parseSkillFrontmatter(markdown: string): {
+  name?: string;
+  description?: string;
+} {
   const normalized = markdown.replace(/\r\n/g, "\n");
   if (!normalized.startsWith("---\n")) return {};
   const endIdx = normalized.indexOf("\n---", 4);
@@ -231,7 +242,12 @@ function parseSkillFrontmatter(markdown: string): { name?: string; description?:
 
 function classifySkill(name: string): SkillCategory {
   if (name.startsWith("bun-")) return "bun";
-  if (name.startsWith("seo") || name === "web-baseline" || name === "modern-web-guidance") return "seo";
+  if (
+    name.startsWith("seo") ||
+    name === "web-baseline" ||
+    name === "modern-web-guidance"
+  )
+    return "seo";
   if (
     name.includes("wgpu") ||
     name.includes("gpui") ||
@@ -270,7 +286,9 @@ function readWorkspaceMeta(root: string): { version: string; license: string } {
   const pkgPath = join(root, "package.json");
   let version = "2026.12.0";
   if (existsSync(pkgPath)) {
-    const parsed = JSON.parse(readFileSync(pkgPath, "utf8")) as { version?: string };
+    const parsed = JSON.parse(readFileSync(pkgPath, "utf8")) as {
+      version?: string;
+    };
     if (typeof parsed.version === "string" && parsed.version.length > 0) {
       version = parsed.version;
     }
@@ -324,7 +342,11 @@ function scanSkills(root: string): AgentSkillEntry[] {
   return out;
 }
 
-function scanPlugins(root: string, workspaceVersion: string, workspaceLicense: string): AphrodyPluginEntry[] {
+function scanPlugins(
+  root: string,
+  workspaceVersion: string,
+  workspaceLicense: string,
+): AphrodyPluginEntry[] {
   const roots: Array<{ dir: string; prefix: string }> = [
     { dir: join(root, "src"), prefix: "src" },
     { dir: join(root, "crates"), prefix: "crates" },
@@ -346,7 +368,8 @@ function scanPlugins(root: string, workspaceVersion: string, workspaceLicense: s
       const version = parseCargoField(toml, "version") ?? workspaceVersion;
       const license = parseCargoField(toml, "license") ?? workspaceLicense;
       const description =
-        parseCargoField(toml, "description") ?? `Aphrody ay Rust plugin (${name}).`;
+        parseCargoField(toml, "description") ??
+        `Aphrody ay Rust plugin (${name}).`;
       const isCdylib = /crate-type\s*=\s*\[[^\]]*"cdylib"/.test(toml);
       out.push({
         id: name,
@@ -362,7 +385,9 @@ function scanPlugins(root: string, workspaceVersion: string, workspaceLicense: s
     }
   }
 
-  out.sort((a, b) => Number(b.dynamic) - Number(a.dynamic) || a.id.localeCompare(b.id));
+  out.sort(
+    (a, b) => Number(b.dynamic) - Number(a.dynamic) || a.id.localeCompare(b.id),
+  );
   return out;
 }
 
@@ -410,7 +435,9 @@ function scanPackages(root: string): WorkspacePackageEntry[] {
   return out;
 }
 
-export function generatePublicRegistry(repoRoot = resolveAyRepoRoot()): PublicRegistryCatalog {
+export function generatePublicRegistry(
+  repoRoot = resolveAyRepoRoot(),
+): PublicRegistryCatalog {
   const meta = readWorkspaceMeta(repoRoot);
   const skills = scanSkills(repoRoot);
   const plugins = scanPlugins(repoRoot, meta.version, meta.license);
@@ -451,7 +478,9 @@ export function queryPublicRegistry(
   const q = (options.query ?? "").trim().toLowerCase();
   const category = (options.category ?? "").trim().toLowerCase();
   const limit =
-    typeof options.limit === "number" && Number.isFinite(options.limit) && options.limit > 0
+    typeof options.limit === "number" &&
+    Number.isFinite(options.limit) &&
+    options.limit > 0
       ? Math.floor(options.limit)
       : undefined;
 
@@ -504,10 +533,16 @@ export function queryPublicRegistry(
     return { count: filteredPlugins.length, plugins: slice(filteredPlugins) };
   }
   if (section === "packages") {
-    return { count: filteredPackages.length, packages: slice(filteredPackages) };
+    return {
+      count: filteredPackages.length,
+      packages: slice(filteredPackages),
+    };
   }
   if (section === "templates") {
-    return { count: filteredTemplates.length, templates: slice(filteredTemplates) };
+    return {
+      count: filteredTemplates.length,
+      templates: slice(filteredTemplates),
+    };
   }
 
   return {
@@ -526,8 +561,12 @@ export function queryPublicRegistry(
   };
 }
 
-export function getEcosystemSummary(repoRoot = resolveAyRepoRoot()): Record<string, unknown> {
-  return queryPublicRegistry(generatePublicRegistry(repoRoot), { section: "summary" });
+export function getEcosystemSummary(
+  repoRoot = resolveAyRepoRoot(),
+): Record<string, unknown> {
+  return queryPublicRegistry(generatePublicRegistry(repoRoot), {
+    section: "summary",
+  });
 }
 
 if (import.meta.main) {
@@ -562,7 +601,9 @@ if (import.meta.main) {
       process.stdout.write(json);
     }
   } else {
-    console.error("Usage: bun run ecosystem <summary|registry [--write <path>]>");
+    console.error(
+      "Usage: bun run ecosystem <summary|registry [--write <path>]>",
+    );
     process.exit(2);
   }
 }

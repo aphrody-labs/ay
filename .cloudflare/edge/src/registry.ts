@@ -70,13 +70,18 @@ export interface PublicRegistryPayload {
 
 export const PUBLIC_REGISTRY: PublicRegistryPayload = rawRegistry;
 
-export function filterPublicRegistry(params: URLSearchParams): Record<string, unknown> {
+export function filterPublicRegistry(
+  params: URLSearchParams,
+): Record<string, unknown> {
   const section = (params.get("section") ?? "all").trim().toLowerCase();
   const q = (params.get("q") ?? params.get("query") ?? "").trim().toLowerCase();
   const category = (params.get("category") ?? "").trim().toLowerCase();
   const rawLimit = params.get("limit");
   const parsedLimit = rawLimit !== null ? Number(rawLimit) : Number.NaN;
-  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? Math.floor(parsedLimit) : undefined;
+  const limit =
+    Number.isFinite(parsedLimit) && parsedLimit > 0
+      ? Math.floor(parsedLimit)
+      : undefined;
 
   if (!q && !category && limit === undefined && section === "all") {
     return PUBLIC_REGISTRY as unknown as Record<string, unknown>;
@@ -115,10 +120,14 @@ export function filterPublicRegistry(params: URLSearchParams): Record<string, un
       counts: PUBLIC_REGISTRY.counts,
     };
   }
-  if (section === "skills") return { count: skills.length, skills: slice(skills) };
-  if (section === "plugins") return { count: plugins.length, plugins: slice(plugins) };
-  if (section === "packages") return { count: packages.length, packages: slice(packages) };
-  if (section === "templates") return { count: templates.length, templates: slice(templates) };
+  if (section === "skills")
+    return { count: skills.length, skills: slice(skills) };
+  if (section === "plugins")
+    return { count: plugins.length, plugins: slice(plugins) };
+  if (section === "packages")
+    return { count: packages.length, packages: slice(packages) };
+  if (section === "templates")
+    return { count: templates.length, templates: slice(templates) };
 
   return {
     ...PUBLIC_REGISTRY,

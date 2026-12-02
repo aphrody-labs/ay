@@ -11,7 +11,13 @@ import * as Motion from "motion/react";
 
 export { AstryxCore, JsonRenderReact, Kumo, Motion, PhosphorIcons };
 
-export type AuiDesignSystemId = "astryx-dark" | "kumo-dark" | "vice-city-sunset" | "studio-light" | "cosmic-dark" | "zed-one-dark";
+export type AuiDesignSystemId =
+  | "astryx-dark"
+  | "kumo-dark"
+  | "vice-city-sunset"
+  | "studio-light"
+  | "cosmic-dark"
+  | "zed-one-dark";
 
 export const AUI_UPSTREAM_ECOSYSTEM = {
   astryx: Boolean(AstryxCore),

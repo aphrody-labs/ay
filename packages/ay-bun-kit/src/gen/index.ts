@@ -2,30 +2,16 @@
 // Derives the whole `bun` plugin and brain.md from sources: upstream docs/docs.json, packages/bun-types, .claude,
 // the news mirror, and this package's static/ + src/. Writes only what changed, deletes what is no longer generated.
 import { $, Glob } from "bun";
-import { chmod, mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { DATA, OUT, PKG, REPO, STATIC, UPSTREAM } from "../paths.ts";
-import { Tree, apply, clip } from "../tree.ts";
+import { Tree, clip } from "../tree.ts";
 import { api, surfaceAt } from "./api.ts";
 import { changelog, newsDb, readNews } from "./changelog.ts";
 import { docs } from "./docs.ts";
 import { deprecations, facts, rustPorts, topics } from "./facts.ts";
 import { upstream } from "./upstream.ts";
-
-/** Generated output; anything else in OUT (e.g. a user's .bun-first-off) is left alone. */
-const OWNED = [
-  "skills/**",
-  "commands/**",
-  "agents/**",
-  "hooks/**",
-  "bin/**",
-  ".claude-plugin/**",
-  "brain.md",
-  "README.md",
-];
-/** Pre-rewrite layout: sources used to live inside the generated plugin. */
-const LEGACY = ["static", "scripts", ".build"];
 
 const BIN = "bin/bun-plugin";
 
@@ -36,11 +22,17 @@ const BIN = "bin/bun-plugin";
 async function binary(tree: Tree) {
   // its own runtime sources and packages/core, which it imports
   const sources = [
-    ...(await Array.fromAsync(new Glob("src/**/*.ts").scan(PKG))).filter((f) => !f.startsWith("src/gen/")),
+    ...(await Array.fromAsync(new Glob("src/**/*.ts").scan(PKG))).filter(
+      (f) => !f.startsWith("src/gen/"),
+    ),
     ...(await Array.fromAsync(new Glob("../core/src/**/*.ts").scan(PKG))),
   ].sort();
   const key = Bun.hash
-    .xxHash3((await Promise.all(sources.map((f) => Bun.file(join(PKG, f)).text()))).join("\0") + Bun.revision)
+    .xxHash3(
+      (
+        await Promise.all(sources.map((f) => Bun.file(join(PKG, f)).text()))
+      ).join("\0") + Bun.revision,
+    )
     .toString(16);
   const stamp = `${BIN}.key`;
   tree.file(stamp, `${key}\n`);
@@ -59,7 +51,9 @@ async function binary(tree: Tree) {
     const outfile = join(dir, "bun-plugin");
     await Bun.build({
       entrypoints: [join(PKG, "src/bin.ts")],
-      compile: { outfile, aot: true, trim: true } as Bun.CompileBuildOptions & { aot: boolean },
+      compile: { outfile, aot: true, trim: true } as Bun.CompileBuildOptions & {
+        aot: boolean;
+      },
       minify: true,
       throw: true,
     });
@@ -75,7 +69,9 @@ async function statics(tree: Tree) {
 }
 
 export async function generate(tree = new Tree()) {
-  const sha = (await $`git -C ${UPSTREAM} rev-parse --short HEAD`.text()).trim();
+  const sha = (
+    await $`git -C ${UPSTREAM} rev-parse --short HEAD`.text()
+  ).trim();
   const news = readNews(newsDb(DATA));
   const tag = news?.releases[0]?.labels;
   const known = await facts(tree, UPSTREAM, REPO, tag, news);
@@ -192,4 +188,5 @@ Source: \`agentkit/packages/bun\` (\`bun run --filter @aphrody/bun gen\`), deriv
 
 // Run alone, this regenerates the whole agentkit plugin: Bun knowledge is one part of it, and writing only this part
 // would delete the others (they share OWNED paths).
-if (import.meta.main) await import("../../../plugin/src/gen.ts").then((m) => m.main());
+if (import.meta.main)
+  await import("../../../plugin/src/gen.ts").then((m) => m.main());

@@ -13,7 +13,6 @@ doctest = false
 [dependencies]
 ay_plugin_abi = { workspace = true }
 boa_engine = { workspace = true }
-boa_parser = { workspace = true }
 boa_runtime = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -21,3 +20,22 @@ serde_json = { workspace = true }
 [lints.rust]
 unsafe_code = "allow"
 unsafe_op_in_unsafe_fn = "deny"
+redundant_imports = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+undocumented_unsafe_blocks = "deny"
+unwrap_used = "deny"
+panic_in_result_fn = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+redundant_clone = "deny"
+unnecessary_to_owned = "deny"
+needless_collect = "deny"
+clone_on_ref_ptr = "deny"
+trivially_copy_pass_by_ref = "deny"
+large_types_passed_by_value = "deny"
+manual_memcpy = "deny"
+inefficient_to_string = "deny"
+manual_string_new = "deny"

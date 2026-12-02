@@ -51,8 +51,14 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
       `;
       expect(abi.wgslValidateNaga(validWgsl)).not.toBe(0n);
       // Real Naga rejects both GLSL AND WGSL type mismatches!
-      expect(abi.wgslValidateNaga("void main() { gl_FragColor = vec4(1.0); }")).toBe(0n);
-      expect(abi.wgslValidateNaga("@fragment fn fs() -> @location(0) vec4<f32> { return 42u; }")).toBe(0n);
+      expect(
+        abi.wgslValidateNaga("void main() { gl_FragColor = vec4(1.0); }"),
+      ).toBe(0n);
+      expect(
+        abi.wgslValidateNaga(
+          "@fragment fn fs() -> @location(0) vec4<f32> { return 42u; }",
+        ),
+      ).toBe(0n);
     } finally {
       abi.close();
     }
@@ -69,8 +75,20 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
         label: "Control Plane",
         variant: "default",
         children: [
-          { id: "h1", kind: "h1", label: "Agent Design Studio", variant: "default", children: [] },
-          { id: "go", kind: "button", label: "Apply Changes", variant: "primary", children: [] },
+          {
+            id: "h1",
+            kind: "h1",
+            label: "Agent Design Studio",
+            variant: "default",
+            children: [],
+          },
+          {
+            id: "go",
+            kind: "button",
+            label: "Apply Changes",
+            variant: "primary",
+            children: [],
+          },
         ],
       },
     });
@@ -93,7 +111,13 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
           label: "Workspace",
           variant: "default",
           children: [
-            { id: "h1", kind: "h1", label: "Lorem ipsum", variant: "default", children: [] },
+            {
+              id: "h1",
+              kind: "h1",
+              label: "Lorem ipsum",
+              variant: "default",
+              children: [],
+            },
           ],
         },
       }),
@@ -121,8 +145,20 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
             label: "Main",
             variant: "default",
             children: [
-              { id: "title", kind: "h1", label: "AUI Live Build", variant: "default", children: [] },
-              { id: "run", kind: "button", label: "Run Check", variant: "primary", children: [] },
+              {
+                id: "title",
+                kind: "h1",
+                label: "AUI Live Build",
+                variant: "default",
+                children: [],
+              },
+              {
+                id: "run",
+                kind: "button",
+                label: "Run Check",
+                variant: "primary",
+                children: [],
+              },
             ],
           },
         }),
@@ -155,7 +191,12 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
       });
       expect(built.success).toBe(true);
       const mod = (await import(built.outputs[0]!.path)) as {
-        verify: () => { fp: string; nodes: number; hasDoctype: boolean; accesskitNodes: number };
+        verify: () => {
+          fp: string;
+          nodes: number;
+          hasDoctype: boolean;
+          accesskitNodes: number;
+        };
       };
       const res = mod.verify();
       expect(res.fp.startsWith("0x")).toBe(true);
@@ -187,22 +228,42 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
 
     const htmlRes = await fetch(`${listening}/`);
     expect(htmlRes.status).toBe(200);
-    expect(htmlRes.headers.get("cross-origin-opener-policy")).toBe("same-origin");
-    expect(htmlRes.headers.get("cross-origin-embedder-policy")).toBe("require-corp");
+    expect(htmlRes.headers.get("cross-origin-opener-policy")).toBe(
+      "same-origin",
+    );
+    expect(htmlRes.headers.get("cross-origin-embedder-policy")).toBe(
+      "require-corp",
+    );
     expect(await htmlRes.text()).toContain("<!DOCTYPE html>");
 
-    expect(await (await fetch(`${listening}/aui.css`)).text()).toContain("@theme {");
-    expect(await (await fetch(`${listening}/aui-client.js`)).text()).toContain("navigator.gpu");
-    expect(await (await fetch(`${listening}/aui.wgsl`)).text()).toContain("@fragment");
-    expect(await (await fetch(`${listening}/llms.txt`)).text()).toContain("GraphQL");
-    const agent = (await (await fetch(`${listening}/.well-known/agent.json`)).json()) as { protocols: string[] };
+    expect(await (await fetch(`${listening}/aui.css`)).text()).toContain(
+      "@theme {",
+    );
+    expect(await (await fetch(`${listening}/aui-client.js`)).text()).toContain(
+      "navigator.gpu",
+    );
+    expect(await (await fetch(`${listening}/aui.wgsl`)).text()).toContain(
+      "@fragment",
+    );
+    expect(await (await fetch(`${listening}/llms.txt`)).text()).toContain(
+      "GraphQL",
+    );
+    const agent = (await (
+      await fetch(`${listening}/.well-known/agent.json`)
+    ).json()) as { protocols: string[] };
     expect(agent.protocols).toContain("webgpu-wgsl");
-    const health = (await (await fetch(`${listening}/api/health`)).json()) as { ok: boolean };
+    const health = (await (await fetch(`${listening}/api/health`)).json()) as {
+      ok: boolean;
+    };
     expect(health.ok).toBe(true);
-    const gql = (await (await fetch(`${listening}/graphql`)).json()) as { data: { aui: { version: string } } };
+    const gql = (await (await fetch(`${listening}/graphql`)).json()) as {
+      data: { aui: { version: string } };
+    };
     expect(gql.data.aui.version).toBe("2026.12.0");
 
-    const grpcBuf = new Uint8Array(await (await fetch(`${listening}/grpc`)).arrayBuffer());
+    const grpcBuf = new Uint8Array(
+      await (await fetch(`${listening}/grpc`)).arrayBuffer(),
+    );
     expect(grpcBuf[0]).toBe(0); // uncompressed gRPC frame header
     const grpcLen = new DataView(grpcBuf.buffer).getUint32(1, false);
     expect(grpcBuf.byteLength).toBe(5 + grpcLen);
@@ -217,14 +278,20 @@ describe("AUI — Bun for UI, Design, and Agents Design UI (end-to-end live veri
     expect(summary.map((p) => p.id)).toEqual([...PILLAR_IDS]);
     expect(summary.every((p) => p.items > 0)).toBe(true);
 
-    expect(getImpeccableAntipatterns({ category: "slop" }).length).toBeGreaterThan(0);
+    expect(
+      getImpeccableAntipatterns({ category: "slop" }).length,
+    ).toBeGreaterThan(0);
     expect(searchPhosphorIcons("rocket")[0]?.name).toBe("rocket");
     expect(getHallmarkBriefs().length).toBe(30);
-    expect(queryUiUxProMax("styles", "glassmorphism", 3).length).toBeGreaterThan(0);
+    expect(
+      queryUiUxProMax("styles", "glassmorphism", 3).length,
+    ).toBeGreaterThan(0);
     expect(recommendDesignSystem("saas")?.primary.startsWith("#")).toBe(true);
     expect(getClaudeSeoUpdates().length).toBeGreaterThan(50);
 
-    const findings = auditHtmlWithPillars("<html><body><h1>a</h1><h1>b</h1><img src=x></body></html>");
+    const findings = auditHtmlWithPillars(
+      "<html><body><h1>a</h1><h1>b</h1><img src=x></body></html>",
+    );
     const pillars = new Set(findings.map((f) => f.pillar));
     expect(pillars.has("modern-web-guidance")).toBe(true);
     expect(pillars.has("claude-seo")).toBe(true);

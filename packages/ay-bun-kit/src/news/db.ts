@@ -3,7 +3,14 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { open } from "@aphrody/core";
 
-export const KINDS = ["pr", "issue", "discussion", "commit", "release", "blog"] as const;
+export const KINDS = [
+  "pr",
+  "issue",
+  "discussion",
+  "commit",
+  "release",
+  "blog",
+] as const;
 export type Kind = (typeof KINDS)[number];
 
 export type Item = {
@@ -90,7 +97,9 @@ export class NewsDb {
   cursor(kind: string): Cursor {
     return (
       this.db
-        .query<Cursor, [string]>("SELECT kind, cursor, backfilled, watermark FROM sync WHERE kind = ?")
+        .query<Cursor, [string]>(
+          "SELECT kind, cursor, backfilled, watermark FROM sync WHERE kind = ?",
+        )
         .get(kind) ?? {
         kind,
         cursor: null,
@@ -102,7 +111,13 @@ export class NewsDb {
   save(c: Cursor) {
     this.db
       .query("INSERT OR REPLACE INTO sync VALUES (?, ?, ?, ?, ?)")
-      .run(c.kind, c.cursor, c.backfilled, c.watermark, new Date().toISOString());
+      .run(
+        c.kind,
+        c.cursor,
+        c.backfilled,
+        c.watermark,
+        new Date().toISOString(),
+      );
   }
 
   rows(sql: string, ...params: (string | number | null)[]) {

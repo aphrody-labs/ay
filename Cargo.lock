@@ -1192,7 +1192,6 @@ version = "0.22.0"
 dependencies = [
  "ay_plugin_abi",
  "boa_engine",
- "boa_parser",
  "boa_runtime",
  "serde",
  "serde_json",
@@ -2846,6 +2845,7 @@ version = "2026.12.0"
 name = "bun_text_diff"
 version = "2026.12.0"
 dependencies = [
+ "bstr",
  "bun_core",
  "bun_wyhash",
 ]
@@ -2931,6 +2931,9 @@ version = "2026.12.0"
 [[package]]
 name = "bun_wyhash"
 version = "2026.12.0"
+dependencies = [
+ "bstr",
+]
 
 [[package]]
 name = "bun_yarr"

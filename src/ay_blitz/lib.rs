@@ -70,8 +70,10 @@ fn paint_rgba(html: &str, width: u32, height: u32) -> serde_json::Value {
     );
 
     let non_zero_pixels = rgba
-        .chunks_exact(4)
-        .filter(|px| px[0] != 0 || px[1] != 0 || px[2] != 0 || px[3] != 0)
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .filter(|px| px.iter().any(|&c| c != 0))
         .count();
     let wyhash = bun_wyhash::hash(&rgba);
 
@@ -86,14 +88,20 @@ fn paint_rgba(html: &str, width: u32, height: u32) -> serde_json::Value {
     })
 }
 
-const BROWSER_CSS: &str = include_str!("../../examples/upstream/blitz/apps/browser/assets/browser.css");
-const README_CSS: &str = include_str!("../../examples/upstream/blitz/apps/readme/assets/github-markdown.css");
+const BROWSER_CSS: &str =
+    include_str!("../../examples/upstream/blitz/apps/browser/assets/browser.css");
+const README_CSS: &str =
+    include_str!("../../examples/upstream/blitz/apps/readme/assets/github-markdown.css");
 
 fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
     let html = std::str::from_utf8(payload)
         .map_err(|e| (status::ERR_INVALID_ARG, format!("invalid UTF-8 HTML: {e}")))?;
     let default_html = "<body style='margin:0;background:#111827'><div style='width:240px;height:80px;background:#3b82f6;color:#fff'>Blitz</div></body>";
-    let effective = if html.trim().is_empty() { default_html } else { html };
+    let effective = if html.trim().is_empty() {
+        default_html
+    } else {
+        html
+    };
 
     match cmd {
         "info" => serde_json::to_vec(&serde_json::json!({
@@ -126,7 +134,9 @@ fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
         }
         other => Err((
             status::ERR_UNKNOWN_CMD,
-            format!("unknown blitz command `{other}` (expected: info, parse, paint, browser-shell, readme-render)"),
+            format!(
+                "unknown blitz command `{other}` (expected: info, parse, paint, browser-shell, readme-render)"
+            ),
         )),
     }
 }
@@ -147,9 +157,17 @@ mod tests {
         let out = parse_and_layout("<div style='width:240px;height:80px'>hello</div>");
         assert_eq!(out["ok"], true);
         let boxes = out["layout"].as_array().expect("layout array");
-        assert!(boxes.iter().any(|b| b["tag"] == "div" && b["width"] == 240.0 && b["height"] == 80.0));
+        assert!(
+            boxes
+                .iter()
+                .any(|b| b["tag"] == "div" && b["width"] == 240.0 && b["height"] == 80.0)
+        );
 
-        let painted = paint_rgba("<div style='width:120px;height:60px;background:#3b82f6'></div>", 160, 96);
+        let painted = paint_rgba(
+            "<div style='width:120px;height:60px;background:#3b82f6'></div>",
+            160,
+            96,
+        );
         assert_eq!(painted["rgba_bytes"], 160 * 96 * 4);
         assert!(painted["non_zero_pixels"].as_u64().unwrap_or(0) > 0);
     }

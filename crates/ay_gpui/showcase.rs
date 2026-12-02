@@ -148,11 +148,10 @@ pub fn run_wgpu_showcase(root: &Path, max_shaders: usize) -> Result<Value, Strin
             validated_count += 1;
             let mut flags = CAT_FLAG_ACTIVE | CAT_FLAG_GPU_ACCELERATED | CAT_FLAG_ZEROCOPY_VERIFIED;
             let mut spirv_words = 0usize;
-            let compiled = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                cross_compile_wgsl(&src)
-            }))
-            .ok()
-            .and_then(Result::ok);
+            let compiled =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| cross_compile_wgsl(&src)))
+                    .ok()
+                    .and_then(Result::ok);
             if let Some(cc) = compiled {
                 cross_compiled_count += 1;
                 spirv_words = cc.spirv_words;

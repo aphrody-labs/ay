@@ -1,17 +1,21 @@
-export const CROSS_ORIGIN_ISOLATION_HEADERS: Readonly<Record<string, string>> = {
-  "Cross-Origin-Opener-Policy": "same-origin",
-  "Cross-Origin-Embedder-Policy": "require-corp",
-  "Cross-Origin-Resource-Policy": "same-origin",
-  "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "strict-origin-when-cross-origin",
-};
+export const CROSS_ORIGIN_ISOLATION_HEADERS: Readonly<Record<string, string>> =
+  {
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Embedder-Policy": "require-corp",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+  };
 
 /**
  * Attach COOP/COEP/CORP isolation headers and X-Request-Id to an HTTP response
  * while streaming the body directly without buffering. WebSocket upgrades (101)
  * are returned untouched.
  */
-export function withIsolationHeaders(response: Response, requestId: string): Response {
+export function withIsolationHeaders(
+  response: Response,
+  requestId: string,
+): Response {
   if (response.status === 101) {
     return response;
   }

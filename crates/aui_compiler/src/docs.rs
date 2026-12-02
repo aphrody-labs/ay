@@ -119,7 +119,9 @@ fn parse_frontmatter(raw: &str, fallback_slug: &str, default_lang: &str) -> Fron
     let mut lang = default_lang.to_owned();
     let mut body = raw.to_owned();
 
-    if let Some(rest) = raw.strip_prefix("---\n").or_else(|| raw.strip_prefix("---\r\n"))
+    if let Some(rest) = raw
+        .strip_prefix("---\n")
+        .or_else(|| raw.strip_prefix("---\r\n"))
         && let Some(end) = rest.find("\n---")
     {
         let fm = &rest[..end];
@@ -621,7 +623,10 @@ pub fn compile_docs_dir(
         let url = format!("{origin}{}", page_href(&p.slug));
         let md_url = format!("{origin}{}", page_md_href(&p.slug));
         llms_txt.push_str(&format!("- [{}]({}): {}\n", p.title, md_url, p.description));
-        llms_full_txt.push_str(&format!("---\nurl: {md_url}\ntitle: {}\n---\n\n{}\n\n", p.title, p.raw_markdown));
+        llms_full_txt.push_str(&format!(
+            "---\nurl: {md_url}\ntitle: {}\n---\n\n{}\n\n",
+            p.title, p.raw_markdown
+        ));
         sitemap_urls.push_str(&format!("  <url><loc>{}</loc></url>\n", escape_html(&url)));
         feed_entries.push_str(&format!(
             "  <entry><title>{}</title><id>{}</id><link href=\"{}\"/><summary>{}</summary></entry>\n",
@@ -644,12 +649,15 @@ pub fn compile_docs_dir(
     let sitemap_xml = format!(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{sitemap_urls}</urlset>\n"
     );
-    let robots_txt = format!("User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\nLLMs: {origin}/llms.txt\n");
+    let robots_txt = format!(
+        "User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\nLLMs: {origin}/llms.txt\n"
+    );
     let feed_xml = format!(
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n  <title>{}</title>\n  <id>{origin}/</id>\n  <link href=\"{origin}/feed.xml\" rel=\"self\"/>\n{feed_entries}</feed>\n",
         escape_html(&config.site_title)
     );
-    let search_index_json = serde_json::to_string_pretty(&search_items).unwrap_or_else(|_| "[]".to_owned());
+    let search_index_json =
+        serde_json::to_string_pretty(&search_items).unwrap_or_else(|_| "[]".to_owned());
     let agent_json = serde_json::json!({
         "name": config.site_title,
         "description": config.site_description,
@@ -734,7 +742,11 @@ mod tests {
         assert_eq!(site.pages.len(), 1);
         assert!(site.pages[0].full_html.contains("application/ld+json"));
         assert!(site.pages[0].full_html.contains("TechArticle"));
-        assert!(site.pages[0].full_html.contains("rel=\"alternate\" type=\"text/markdown\""));
+        assert!(
+            site.pages[0]
+                .full_html
+                .contains("rel=\"alternate\" type=\"text/markdown\"")
+        );
         assert!(site.llms_txt.contains("Home"));
         assert!(site.sitemap_xml.contains("<urlset"));
         assert!(site.mcp_json.contains("2026-07-28"));

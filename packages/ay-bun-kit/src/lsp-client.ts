@@ -140,7 +140,10 @@ export function inferLanguageId(filePath: string): string {
   }
 }
 
-export function resolveLspCommand(server: LspServerKind, extraArgs?: string[]): string[] {
+export function resolveLspCommand(
+  server: LspServerKind,
+  extraArgs?: string[],
+): string[] {
   let cmd: string[];
   if (server === "clangd") {
     const bin = Bun.which("clangd");
@@ -171,7 +174,12 @@ function concatBytes(a: Uint8Array, b: Uint8Array): Uint8Array {
 
 function findHeaderEnd(buf: Uint8Array): number {
   for (let i = 0; i <= buf.length - 4; i++) {
-    if (buf[i] === 13 && buf[i + 1] === 10 && buf[i + 2] === 13 && buf[i + 3] === 10) {
+    if (
+      buf[i] === 13 &&
+      buf[i + 1] === 10 &&
+      buf[i + 2] === 13 &&
+      buf[i + 3] === 10
+    ) {
       return i;
     }
   }
@@ -240,7 +248,10 @@ function normalizeSymbols(raw: unknown, uri?: string): LspSymbol[] {
         endLine: (loc.range?.end?.line ?? 0) + 1,
         endCharacter: (loc.range?.end?.character ?? 0) + 1,
         uri: loc.uri ?? uri,
-        containerName: typeof obj.containerName === "string" ? obj.containerName : containerName,
+        containerName:
+          typeof obj.containerName === "string"
+            ? obj.containerName
+            : containerName,
       });
     }
   };
@@ -256,7 +267,11 @@ function normalizeLocations(raw: unknown): LspLocation[] {
   for (const item of items) {
     if (!item || typeof item !== "object") continue;
     const obj = item as Record<string, unknown>;
-    if (typeof obj.uri === "string" && obj.range && typeof obj.range === "object") {
+    if (
+      typeof obj.uri === "string" &&
+      obj.range &&
+      typeof obj.range === "object"
+    ) {
       out.push({ uri: obj.uri, range: obj.range as LspRange });
     } else if (typeof obj.targetUri === "string" && obj.targetSelectionRange) {
       out.push({
@@ -277,7 +292,10 @@ export class LspClient {
   private nextId = 1;
   private pending = new Map<number, PendingRequest>();
   private diagnostics = new Map<string, LspDiagnostic[]>();
-  private diagWaiters = new Map<string, Array<(diags: LspDiagnostic[]) => void>>();
+  private diagWaiters = new Map<
+    string,
+    Array<(diags: LspDiagnostic[]) => void>
+  >();
   private stderrChunks: string[] = [];
   private closed = false;
   private readLoopDone: Promise<void> | null = null;
@@ -346,7 +364,11 @@ export class LspClient {
       reader.releaseLock();
       for (const [id, req] of this.pending) {
         clearTimeout(req.timer);
-        req.reject(new Error(`LSP server '${this.server}' closed before replying to ${req.method} (#${id})`));
+        req.reject(
+          new Error(
+            `LSP server '${this.server}' closed before replying to ${req.method} (#${id})`,
+          ),
+        );
       }
       this.pending.clear();
     }
@@ -373,7 +395,9 @@ export class LspClient {
       cur = cur.subarray(bodyEnd);
 
       try {
-        const msg = JSON.parse(this.decoder.decode(bodyBytes)) as JsonRpcMessage;
+        const msg = JSON.parse(
+          this.decoder.decode(bodyBytes),
+        ) as JsonRpcMessage;
         this.handleMessage(msg);
       } catch {
         // Ignore malformed frame and continue draining.
@@ -390,7 +414,11 @@ export class LspClient {
         this.pending.delete(idNum);
         clearTimeout(req.timer);
         if (msg.error) {
-          req.reject(new Error(`LSP ${req.method} error (${msg.error.code}): ${msg.error.message}`));
+          req.reject(
+            new Error(
+              `LSP ${req.method} error (${msg.error.code}): ${msg.error.message}`,
+            ),
+          );
         } else {
           req.resolve(msg.result);
         }
@@ -403,21 +431,31 @@ export class LspClient {
       let result: unknown = null;
       if (msg.method === "workspace/configuration") {
         const params = msg.params as { items?: unknown[] } | undefined;
-        result = Array.isArray(params?.items) ? params.items.map(() => ({})) : [];
+        result = Array.isArray(params?.items)
+          ? params.items.map(() => ({}))
+          : [];
       }
       this.writeFrame({ jsonrpc: "2.0", id: msg.id, result });
       return;
     }
 
     // Server notification
-    if (msg.method === "textDocument/publishDiagnostics" && msg.params && typeof msg.params === "object") {
-      const params = msg.params as { uri?: string; diagnostics?: LspDiagnostic[] };
+    if (
+      msg.method === "textDocument/publishDiagnostics" &&
+      msg.params &&
+      typeof msg.params === "object"
+    ) {
+      const params = msg.params as {
+        uri?: string;
+        diagnostics?: LspDiagnostic[];
+      };
       if (typeof params.uri === "string" && Array.isArray(params.diagnostics)) {
         this.diagnostics.set(params.uri, params.diagnostics);
         const waiters = this.diagWaiters.get(params.uri);
         if (waiters) {
           this.diagWaiters.delete(params.uri);
-          for (const resolveWaiter of waiters) resolveWaiter(params.diagnostics);
+          for (const resolveWaiter of waiters)
+            resolveWaiter(params.diagnostics);
         }
       }
     }
@@ -428,7 +466,9 @@ export class LspClient {
       throw new Error(`LSP client '${this.server}' is not running`);
     }
     const body = this.encoder.encode(JSON.stringify(payload));
-    const header = this.encoder.encode(`Content-Length: ${body.byteLength}\r\n\r\n`);
+    const header = this.encoder.encode(
+      `Content-Length: ${body.byteLength}\r\n\r\n`,
+    );
     const frame = concatBytes(header, body);
     this.proc.stdin.write(frame);
   }
@@ -438,7 +478,11 @@ export class LspClient {
     return new Promise<T>((resolveReq, rejectReq) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        rejectReq(new Error(`LSP request '${method}' timed out after ${this.requestTimeoutMs}ms`));
+        rejectReq(
+          new Error(
+            `LSP request '${method}' timed out after ${this.requestTimeoutMs}ms`,
+          ),
+        );
       }, this.requestTimeoutMs);
 
       this.pending.set(id, {
@@ -498,7 +542,12 @@ export class LspClient {
     return res;
   }
 
-  async didOpen(uri: string, languageId: string, text: string, version = 1): Promise<void> {
+  async didOpen(
+    uri: string,
+    languageId: string,
+    text: string,
+    version = 1,
+  ): Promise<void> {
     this.sendNotification("textDocument/didOpen", {
       textDocument: { uri, languageId, version, text },
     });
@@ -517,11 +566,18 @@ export class LspClient {
     return normalizeSymbols(raw, uri);
   }
 
-  async hover(uri: string, line: number, character: number): Promise<LspHoverResult | null> {
-    const raw = await this.sendRequest<Record<string, unknown> | null>("textDocument/hover", {
-      textDocument: { uri },
-      position: { line, character },
-    });
+  async hover(
+    uri: string,
+    line: number,
+    character: number,
+  ): Promise<LspHoverResult | null> {
+    const raw = await this.sendRequest<Record<string, unknown> | null>(
+      "textDocument/hover",
+      {
+        textDocument: { uri },
+        position: { line, character },
+      },
+    );
     if (!raw) return null;
     return {
       contents: extractHoverText(raw.contents),
@@ -529,7 +585,11 @@ export class LspClient {
     };
   }
 
-  async definition(uri: string, line: number, character: number): Promise<LspLocation[]> {
+  async definition(
+    uri: string,
+    line: number,
+    character: number,
+  ): Promise<LspLocation[]> {
     const raw = await this.sendRequest<unknown>("textDocument/definition", {
       textDocument: { uri },
       position: { line, character },
@@ -582,13 +642,19 @@ export class LspClient {
     } catch {
       // Ignore already-closed stdin.
     }
-    await Promise.race([proc.exited, new Promise<void>((r) => setTimeout(r, 1000))]);
+    await Promise.race([
+      proc.exited,
+      new Promise<void>((r) => setTimeout(r, 1000)),
+    ]);
     if (proc.exitCode === null) {
       proc.kill("SIGKILL");
       await proc.exited;
     }
     if (this.readLoopDone) {
-      await Promise.race([this.readLoopDone, new Promise<void>((r) => setTimeout(r, 500))]);
+      await Promise.race([
+        this.readLoopDone,
+        new Promise<void>((r) => setTimeout(r, 500)),
+      ]);
     }
     this.proc = null;
   }
@@ -633,9 +699,19 @@ export async function queryLspFileSymbols(
     await client.initialize(filePathToUri(absRoot));
     await client.didOpen(uri, languageId, text);
     const symbols = await client.documentSymbols(uri);
-    const hoverRes = opts?.hover ? await client.hover(uri, opts.hover.line, opts.hover.character) : undefined;
-    const defRes = opts?.definition ? await client.definition(uri, opts.definition.line, opts.definition.character) : undefined;
-    const diagnostics = opts?.includeDiagnostics ? await client.getDiagnostics(uri, 400) : undefined;
+    const hoverRes = opts?.hover
+      ? await client.hover(uri, opts.hover.line, opts.hover.character)
+      : undefined;
+    const defRes = opts?.definition
+      ? await client.definition(
+          uri,
+          opts.definition.line,
+          opts.definition.character,
+        )
+      : undefined;
+    const diagnostics = opts?.includeDiagnostics
+      ? await client.getDiagnostics(uri, 400)
+      : undefined;
     return {
       server,
       file: filePath,

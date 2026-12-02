@@ -14,7 +14,6 @@ use dioxus_autofmt::{IndentOptions, IndentType, try_fmt_file};
 use dioxus_native_dom::DioxusDocument;
 use dioxus_rsx::CallBody;
 use dioxus_rsx_rosetta as rsx_rosetta;
-use dioxus_vdom::VirtualDom;
 
 fn demo_native_app() -> Element {
     rsx! {
@@ -84,8 +83,12 @@ fn build_native_document_layout() -> serde_json::Value {
 }
 
 fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
-    let text = std::str::from_utf8(payload)
-        .map_err(|e| (status::ERR_INVALID_ARG, format!("invalid UTF-8 payload: {e}")))?;
+    let text = std::str::from_utf8(payload).map_err(|e| {
+        (
+            status::ERR_INVALID_ARG,
+            format!("invalid UTF-8 payload: {e}"),
+        )
+    })?;
 
     match cmd {
         "info" => serde_json::to_vec(&serde_json::json!({
@@ -122,7 +125,8 @@ fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
             let dom = rsx_rosetta::Dom::parse(html)
                 .map_err(|e| (status::ERR_RUNTIME, format!("HTML parse error: {e}")))?;
             let body = rsx_rosetta::rsx_from_html(&dom);
-            let rsx_code = dioxus_autofmt::write_block_out(&body).unwrap_or_else(|| "rsx! {}".to_owned());
+            let rsx_code =
+                dioxus_autofmt::write_block_out(&body).unwrap_or_else(|| "rsx! {}".to_owned());
             serde_json::to_vec(&serde_json::json!({
                 "ok": true,
                 "rsx": rsx_code,
@@ -151,8 +155,12 @@ fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
             };
             let parsed = syn::parse_file(src)
                 .map_err(|e| (status::ERR_RUNTIME, format!("Rust parse error: {e}")))?;
-            let blocks = try_fmt_file(src, &parsed, IndentOptions::new(IndentType::Spaces, 4, false))
-                .map_err(|e| (status::ERR_RUNTIME, format!("RSX autofmt error: {e}")))?;
+            let blocks = try_fmt_file(
+                src,
+                &parsed,
+                IndentOptions::new(IndentType::Spaces, 4, false),
+            )
+            .map_err(|e| (status::ERR_RUNTIME, format!("RSX autofmt error: {e}")))?;
             serde_json::to_vec(&serde_json::json!({
                 "ok": true,
                 "blocks": blocks,
@@ -161,7 +169,9 @@ fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
         }
         other => Err((
             status::ERR_UNKNOWN_CMD,
-            format!("unknown dioxus command `{other}` (expected: info, native-doc, ssr, html-to-rsx, check, fmt)"),
+            format!(
+                "unknown dioxus command `{other}` (expected: info, native-doc, ssr, html-to-rsx, check, fmt)"
+            ),
         )),
     }
 }
@@ -185,6 +195,10 @@ mod tests {
         let native = build_native_document_layout();
         assert_eq!(native["ok"], true);
         let boxes = native["layout"].as_array().expect("layout boxes");
-        assert!(boxes.iter().any(|b| b["tag"] == "main" && b["width"] == 640.0));
+        assert!(
+            boxes
+                .iter()
+                .any(|b| b["tag"] == "main" && b["width"] == 640.0)
+        );
     }
 }

@@ -47,13 +47,23 @@ export function violations(cmd: string) {
   return [...hits];
 }
 
-type Input = { tool_input?: { command?: string }; toolCall?: { args?: { CommandLine?: string } }; cwd?: string };
+type Input = {
+  tool_input?: { command?: string };
+  toolCall?: { args?: { CommandLine?: string } };
+  cwd?: string;
+};
 
 /** Non-blocking advisory only: never emits `deny`. */
 export async function hook(input: Input | null) {
-  const cmd = input?.tool_input?.command ?? input?.toolCall?.args?.CommandLine ?? "";
+  const cmd =
+    input?.tool_input?.command ?? input?.toolCall?.args?.CommandLine ?? "";
   const cwd = input?.cwd ?? process.cwd();
-  if (!cmd || Bun.env.BUN_FIRST === "0" || (await Bun.file(join(cwd, ".bun-first-off")).exists())) return;
+  if (
+    !cmd ||
+    Bun.env.BUN_FIRST === "0" ||
+    (await Bun.file(join(cwd, ".bun-first-off")).exists())
+  )
+    return;
   const hits = violations(cmd);
   if (!hits.length) return;
   return {

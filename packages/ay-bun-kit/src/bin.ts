@@ -19,7 +19,8 @@ function lock(path: string, staleMs: number): Disposable | undefined {
       closeSync(fd);
       return { [Symbol.dispose]: () => unlinkSync(path) };
     } catch {
-      const age = Date.now() - (statSync(path, { throwIfNoEntry: false })?.mtimeMs ?? 0);
+      const age =
+        Date.now() - (statSync(path, { throwIfNoEntry: false })?.mtimeMs ?? 0);
       if (age < staleMs) return;
       unlinkSync(path);
     }
@@ -39,7 +40,8 @@ export const commands: Commands = {
     run: (argv) => news(argv, DATA),
   },
   ingest: {
-    summary: "[--only a,b] [--max-pages N]: mirror oven-sh/bun activity into the news database",
+    summary:
+      "[--only a,b] [--max-pages N]: mirror oven-sh/bun activity into the news database",
     async run(argv) {
       const { values } = parseArgs({
         args: argv,
@@ -47,7 +49,8 @@ export const commands: Commands = {
       });
       using db = new NewsDb(DATA);
       using held = lock(join(DATA, "ingest.lock"), 6 * 3600_000);
-      if (!held) return (logger("bun:news").warn("another ingest is running"), 0);
+      if (!held)
+        return (logger("bun:news").warn("another ingest is running"), 0);
       const failed = await ingest(db, {
         only: values.only?.split(",") ?? [...SOURCES],
         maxPages: values["max-pages"] ? Number(values["max-pages"]) : Infinity,

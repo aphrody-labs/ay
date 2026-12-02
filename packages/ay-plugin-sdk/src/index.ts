@@ -5,7 +5,8 @@ import { resolve } from "node:path";
 
 export const AY_PLUGIN_ABI_VERSION = 1;
 
-export type AyPluginId = "boa" | "dioxus" | "dx" | "blitz" | "gpui" | "egui" | "aui";
+export type AyPluginId =
+  "boa" | "dioxus" | "dx" | "blitz" | "gpui" | "egui" | "aui";
 
 const PLUGIN_STEMS: Record<AyPluginId, string> = {
   boa: "ay_boa",
@@ -18,16 +19,22 @@ const PLUGIN_STEMS: Record<AyPluginId, string> = {
 };
 
 export function libraryFilename(stem: string): string {
-  return process.platform === "win32" ? `${stem}.${suffix}` : `lib${stem}.${suffix}`;
+  return process.platform === "win32"
+    ? `${stem}.${suffix}`
+    : `lib${stem}.${suffix}`;
 }
 
-export function resolveAyPluginPath(id: AyPluginId, explicitDir?: string): string {
+export function resolveAyPluginPath(
+  id: AyPluginId,
+  explicitDir?: string,
+): string {
   const stem = PLUGIN_STEMS[id];
   const file = libraryFilename(stem);
   const repoRoot = resolve(import.meta.dir, "..", "..", "..");
   const candidates: string[] = [];
   if (explicitDir) candidates.push(resolve(explicitDir, file));
-  if (Bun.env.AY_PLUGIN_DIR) candidates.push(resolve(Bun.env.AY_PLUGIN_DIR, file));
+  if (Bun.env.AY_PLUGIN_DIR)
+    candidates.push(resolve(Bun.env.AY_PLUGIN_DIR, file));
   candidates.push(resolve(homedir(), ".local", "lib", "ay", "plugins", file));
   for (const profile of ["release", "release-thin", "dist", "debug"]) {
     candidates.push(resolve(repoRoot, "target", profile, file));
@@ -53,7 +60,10 @@ export interface AyPluginClient {
  * Open any `ay` cdylib plugin directly from stock Bun canary via `bun:ffi`.
  * Matches `AyPluginBuf { ptr: *mut u8, len: usize, cap: usize }` (24 bytes on 64-bit).
  */
-export function openAyPlugin(id: AyPluginId, explicitDir?: string): AyPluginClient {
+export function openAyPlugin(
+  id: AyPluginId,
+  explicitDir?: string,
+): AyPluginClient {
   const libPath = resolveAyPluginPath(id, explicitDir);
   const lib = dlopen(libPath, {
     ay_plugin_invoke: {
@@ -69,9 +79,13 @@ export function openAyPlugin(id: AyPluginId, explicitDir?: string): AyPluginClie
   const enc = new TextEncoder();
   const dec = new TextDecoder();
 
-  const invokeBytes = (cmd: string, payload: string | Uint8Array = ""): Uint8Array => {
+  const invokeBytes = (
+    cmd: string,
+    payload: string | Uint8Array = "",
+  ): Uint8Array => {
     const cmdBytes = enc.encode(cmd);
-    const payBytes = typeof payload === "string" ? enc.encode(payload) : payload;
+    const payBytes =
+      typeof payload === "string" ? enc.encode(payload) : payload;
     const outBuf = new BigUint64Array(3); // [ptr, len, cap]
     const code = lib.symbols.ay_plugin_invoke(
       ptr(cmdBytes),
@@ -91,7 +105,9 @@ export function openAyPlugin(id: AyPluginId, explicitDir?: string): AyPluginClie
       lib.symbols.ay_plugin_free_ptr(ptr(outBuf));
     }
     if (code !== 0) {
-      throw new Error(`[ay-plugin-sdk] ${id}.${cmd} failed (code ${code}): ${dec.decode(copy)}`);
+      throw new Error(
+        `[ay-plugin-sdk] ${id}.${cmd} failed (code ${code}): ${dec.decode(copy)}`,
+      );
     }
     return copy;
   };

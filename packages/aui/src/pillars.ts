@@ -94,7 +94,10 @@ export type UiUxDataset =
   | "charts";
 
 const REPO_ROOT = resolve(import.meta.dir, "..", "..", "..");
-const UI_UX_DATA = resolve(REPO_ROOT, "packages/ui-ux-pro-max/src/ui-ux-pro-max/data");
+const UI_UX_DATA = resolve(
+  REPO_ROOT,
+  "packages/ui-ux-pro-max/src/ui-ux-pro-max/data",
+);
 
 export function resolveAuiBinary(explicitPath?: string): string {
   if (explicitPath) return explicitPath;
@@ -104,21 +107,31 @@ export function resolveAuiBinary(explicitPath?: string): string {
     const candidate = resolve(REPO_ROOT, "target", profile, name);
     if (existsSync(candidate)) return candidate;
   }
-  throw new Error(`aui binary not found (${name}); run 'cargo build -p aui_cli'.`);
+  throw new Error(
+    `aui binary not found (${name}); run 'cargo build -p aui_cli'.`,
+  );
 }
 
-function runAui(args: readonly string[], stdin?: string, bin?: string): { stdout: string; exitCode: number } {
+function runAui(
+  args: readonly string[],
+  stdin?: string,
+  bin?: string,
+): { stdout: string; exitCode: number } {
   const proc = Bun.spawnSync([resolveAuiBinary(bin), ...args], {
     stdin: stdin === undefined ? "ignore" : new TextEncoder().encode(stdin),
     stdout: "pipe",
     stderr: "pipe",
   });
-  return { stdout: new TextDecoder().decode(proc.stdout), exitCode: proc.exitCode };
+  return {
+    stdout: new TextDecoder().decode(proc.stdout),
+    exitCode: proc.exitCode,
+  };
 }
 
 function auiJson<T>(args: readonly string[], stdin?: string): T {
   const { stdout, exitCode } = runAui(args, stdin);
-  if (exitCode !== 0 && stdout.trim() === "") throw new Error(`aui ${args.join(" ")} failed with exit code ${exitCode}`);
+  if (exitCode !== 0 && stdout.trim() === "")
+    throw new Error(`aui ${args.join(" ")} failed with exit code ${exitCode}`);
   return JSON.parse(stdout) as T;
 }
 
@@ -134,7 +147,9 @@ export function getHallmarkBriefs(): readonly HallmarkBrief[] {
   return auiJson<HallmarkBrief[]>(["pillars", "hallmark"]);
 }
 
-export function recommendDesignSystem(query: string): DesignRecommendation | null {
+export function recommendDesignSystem(
+  query: string,
+): DesignRecommendation | null {
   return auiJson<DesignRecommendation | null>(["pillars", "recommend", query]);
 }
 
@@ -143,12 +158,19 @@ export function auditHtmlWithPillars(html: string): readonly PillarFinding[] {
   return auiJson<PillarFinding[]>(["pillars", "audit", "-"], html);
 }
 
-export function getImpeccableAntipatterns(filter?: { category?: string; scope?: string }): readonly ImpeccableAntipattern[] {
-  const file = resolve(REPO_ROOT, "packages/aui/data/impeccable-antipatterns.json");
+export function getImpeccableAntipatterns(filter?: {
+  category?: string;
+  scope?: string;
+}): readonly ImpeccableAntipattern[] {
+  const file = resolve(
+    REPO_ROOT,
+    "packages/aui/data/impeccable-antipatterns.json",
+  );
   const all = JSON.parse(readFileSync(file, "utf8")) as ImpeccableAntipattern[];
   return all.filter(
     (r) =>
-      (!filter?.category || r.category === filter.category) && (!filter?.scope || (r.scopes ?? []).includes(filter.scope)),
+      (!filter?.category || r.category === filter.category) &&
+      (!filter?.scope || (r.scopes ?? []).includes(filter.scope)),
   );
 }
 
@@ -188,8 +210,14 @@ export function parseCsv(text: string): Array<Record<string, string>> {
 }
 
 /** Keyword search over a UI/UX Pro Max dataset; rows are ranked by matched query terms. */
-export function queryUiUxProMax(dataset: UiUxDataset, query: string, limit = 10): Array<Record<string, string>> {
-  const rows = parseCsv(readFileSync(resolve(UI_UX_DATA, `${dataset}.csv`), "utf8"));
+export function queryUiUxProMax(
+  dataset: UiUxDataset,
+  query: string,
+  limit = 10,
+): Array<Record<string, string>> {
+  const rows = parseCsv(
+    readFileSync(resolve(UI_UX_DATA, `${dataset}.csv`), "utf8"),
+  );
   const terms = query
     .toLowerCase()
     .split(/[^a-z0-9]+/)
@@ -215,7 +243,12 @@ export interface GoogleUpdate {
 }
 
 export function getClaudeSeoUpdates(): readonly GoogleUpdate[] {
-  const raw = JSON.parse(readFileSync(resolve(REPO_ROOT, "packages/claude-seo/data/google-updates.json"), "utf8")) as {
+  const raw = JSON.parse(
+    readFileSync(
+      resolve(REPO_ROOT, "packages/claude-seo/data/google-updates.json"),
+      "utf8",
+    ),
+  ) as {
     updates: GoogleUpdate[];
   };
   return raw.updates;

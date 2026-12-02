@@ -15,12 +15,20 @@ const digest = (data: string | Uint8Array) => Bun.hash.xxHash3(data);
 export type Applied = { written: string[]; removed: string[]; kept: number };
 
 /** Write files whose bytes changed and delete files the tree no longer has (under `owned` globs only). */
-export async function apply(tree: Tree, root: string, owned: string[]): Promise<Applied> {
+export async function apply(
+  tree: Tree,
+  root: string,
+  owned: string[],
+): Promise<Applied> {
   const written: string[] = [];
   await Promise.all(
     [...tree].map(async ([rel, data]) => {
       const f = Bun.file(join(root, rel));
-      if ((await f.exists()) && digest(await f.bytes()) === digest(typeof data === "string" ? Buffer.from(data) : data))
+      if (
+        (await f.exists()) &&
+        digest(await f.bytes()) ===
+          digest(typeof data === "string" ? Buffer.from(data) : data)
+      )
         return;
       await Bun.write(f, data);
       written.push(rel);
@@ -42,7 +50,8 @@ export async function apply(tree: Tree, root: string, owned: string[]): Promise<
         .map((_, i, parts) => parts.slice(0, i + 1).join("/")),
     ),
   );
-  for (const d of [...dirs].sort((a, b) => b.length - a.length)) await rmdir(join(root, d)).catch(() => {});
+  for (const d of [...dirs].sort((a, b) => b.length - a.length))
+    await rmdir(join(root, d)).catch(() => {});
   return {
     written: written.sort(),
     removed: removed.sort(),
@@ -50,7 +59,8 @@ export async function apply(tree: Tree, root: string, owned: string[]): Promise<
   };
 }
 
-export const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
+export const clip = (s: string, n: number) =>
+  s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
 export const slug = (s: string) =>
   s
     .toLowerCase()
@@ -64,14 +74,14 @@ export function skill(meta: Record<string, unknown>, body: string) {
 
 /** Split `---\n<yaml>\n---\n<body>`; documents without frontmatter come back with `{}`. */
 export function frontmatter(src: string): {
-  meta: Record<string, any>;
+  meta: Record<string, unknown>;
   body: string;
 } {
   if (!src.startsWith("---\n")) return { meta: {}, body: src };
   const end = src.indexOf("\n---", 4);
   if (end < 0) return { meta: {}, body: src };
   return {
-    meta: (Bun.YAML.parse(src.slice(4, end)) as Record<string, any>) ?? {},
+    meta: (Bun.YAML.parse(src.slice(4, end)) as Record<string, unknown>) ?? {},
     body: src.slice(src.indexOf("\n", end + 1) + 1),
   };
 }

@@ -8,7 +8,6 @@ use std::path::Path;
 
 use ay_plugin_abi::{cap, export_ay_plugin, status};
 use boa_engine::{Context, Script, Source};
-use boa_parser::Parser;
 use serde::Serialize;
 
 #[derive(Serialize)]
@@ -23,8 +22,12 @@ struct EvalResponse {
 
 fn build_context() -> Result<Context, String> {
     let mut ctx = Context::default();
-    boa_runtime::register(boa_runtime::extensions::ConsoleExtension::default(), None, &mut ctx)
-        .map_err(|e| format!("boa_runtime register failed: {e}"))?;
+    boa_runtime::register(
+        boa_runtime::extensions::ConsoleExtension::default(),
+        None,
+        &mut ctx,
+    )
+    .map_err(|e| format!("boa_runtime register failed: {e}"))?;
     Ok(ctx)
 }
 
@@ -67,8 +70,12 @@ fn eval_source(source_text: &str) -> Result<EvalResponse, String> {
 }
 
 fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
-    let text = std::str::from_utf8(payload)
-        .map_err(|e| (status::ERR_INVALID_ARG, format!("invalid UTF-8 payload: {e}")))?;
+    let text = std::str::from_utf8(payload).map_err(|e| {
+        (
+            status::ERR_INVALID_ARG,
+            format!("invalid UTF-8 payload: {e}"),
+        )
+    })?;
 
     match cmd {
         "info" => serde_json::to_vec(&serde_json::json!({
@@ -88,7 +95,10 @@ fn handle(cmd: &str, payload: &[u8]) -> Result<Vec<u8>, (i32, String)> {
         "run" => {
             let path = Path::new(text.trim());
             let code = fs::read_to_string(path).map_err(|e| {
-                (status::ERR_RUNTIME, format!("failed to read {}: {e}", path.display()))
+                (
+                    status::ERR_RUNTIME,
+                    format!("failed to read {}: {e}", path.display()),
+                )
             })?;
             let res = eval_source(&code).map_err(|e| (status::ERR_RUNTIME, e))?;
             serde_json::to_vec(&res).map_err(|e| (status::ERR_RUNTIME, e.to_string()))

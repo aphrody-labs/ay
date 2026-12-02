@@ -15,7 +15,11 @@ export function logInfo(event: string, fields: LogFields = {}): void {
   );
 }
 
-export function logError(event: string, error: unknown, fields: LogFields = {}): void {
+export function logError(
+  event: string,
+  error: unknown,
+  fields: LogFields = {},
+): void {
   console.error(
     JSON.stringify({
       level: "error",

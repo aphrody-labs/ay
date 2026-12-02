@@ -24,26 +24,34 @@ const text = (html: string) =>
 
 export type Flag = { flag: string; type: string; desc: string };
 export function flags(mdx: string): Flag[] {
-  return [...mdx.matchAll(/<ParamField path="([^"]+)" type="([^"]+)"[^>]*>([\s\S]*?)<\/ParamField>/g)].map(
-    ([, flag, type, desc]) => ({
-      flag: flag!,
-      type: type!,
-      desc: text(desc!),
-    }),
-  );
+  return [
+    ...mdx.matchAll(
+      /<ParamField path="([^"]+)" type="([^"]+)"[^>]*>([\s\S]*?)<\/ParamField>/g,
+    ),
+  ].map(([, flag, type, desc]) => ({
+    flag: flag!,
+    type: type!,
+    desc: text(desc!),
+  }));
 }
 
 /** Text of the first `<Warning>` of a page: upstream marks new and experimental features this way. */
-export const warning = (mdx: string) => text(/<Warning>([\s\S]*?)<\/Warning>/.exec(mdx)?.[1] ?? "");
+export const warning = (mdx: string) =>
+  text(/<Warning>([\s\S]*?)<\/Warning>/.exec(mdx)?.[1] ?? "");
 /**
  * A warning that says "X is experimental" (or new) names a canary feature, which we use by default: X, or the page
  * title when X is "This API". Undefined for other warnings.
  */
 export function canaryFeature(w: string, title: string) {
-  const m = /^(.*?)\s+(?:is|are)\s+(?:still\s+|new and\s+)?\**(?:experimental|new)\b/i.exec(w);
+  const m =
+    /^(.*?)\s+(?:is|are)\s+(?:still\s+|new and\s+)?\**(?:experimental|new)\b/i.exec(
+      w,
+    );
   if (!m) return;
   const x = m[1]!.replaceAll("**", "").trim();
-  return /^(this|the) (api|feature)$/i.test(x) ? title : x.charAt(0).toUpperCase() + x.slice(1);
+  return /^(this|the) (api|feature)$/i.test(x)
+    ? title
+    : x.charAt(0).toUpperCase() + x.slice(1);
 }
 
 /** Merged PR titles are `topic[, topic]: what`; the first topic groups them. */
@@ -82,7 +90,10 @@ async function cli(tree: Tree, root: string, extras: Facts["extras"]) {
       `skills/${name}/${rel}`,
       `# bun ${cmd} flags\n\n${list.map((l) => `- \`${l.flag}\` (${l.type})${l.desc ? ` — ${l.desc}` : ""}`).join("\n")}\n`,
     );
-    extras.set(name, [...(extras.get(name) ?? []), `- **\`bun ${cmd}\` flags** (${list.length}) → [${rel}](${rel})`]);
+    extras.set(name, [
+      ...(extras.get(name) ?? []),
+      `- **\`bun ${cmd}\` flags** (${list.length}) → [${rel}](${rel})`,
+    ]);
   }
 }
 
@@ -90,10 +101,15 @@ async function canary(root: string, extras: Facts["extras"]) {
   const docs = join(root, "docs");
   /** skill → feature → pages */
   const found = new Map<string, Map<string, string[]>>();
-  for (const rel of (await Array.fromAsync(new Glob("*/**/*.mdx").scan(docs))).sort()) {
+  for (const rel of (
+    await Array.fromAsync(new Glob("*/**/*.mdx").scan(docs))
+  ).sort()) {
     if (rel.startsWith("snippets/") || rel.startsWith("lint/rules/")) continue;
     const src = await Bun.file(join(docs, rel)).text();
-    const f = canaryFeature(warning(src), String(frontmatter(src).meta.title ?? basename(rel, ".mdx")));
+    const f = canaryFeature(
+      warning(src),
+      String(frontmatter(src).meta.title ?? basename(rel, ".mdx")),
+    );
     if (!f) continue;
     const skill = found.get(rel.split("/")[0]!) ?? new Map<string, string[]>();
     found.set(rel.split("/")[0]!, skill.set(f, [...(skill.get(f) ?? []), rel]));
@@ -115,7 +131,9 @@ async function lintRules(tree: Tree, root: string, extras: Facts["extras"]) {
   const dir = join(root, "docs/lint/rules");
   const by = new Map<string, string[]>();
   let n = 0;
-  for (const rel of (await Array.fromAsync(new Glob("*/*.mdx").scan(dir))).sort()) {
+  for (const rel of (
+    await Array.fromAsync(new Glob("*/*.mdx").scan(dir))
+  ).sort()) {
     const src = await Bun.file(join(dir, rel)).text();
     const { meta } = frontmatter(src);
     if (meta.deprecated === true) continue;
@@ -147,13 +165,29 @@ async function lintRules(tree: Tree, root: string, extras: Facts["extras"]) {
 }
 
 const members = (toml: string) =>
-  ((Bun.TOML.parse(toml) as { workspace?: { members?: string[] } }).workspace?.members ?? []).slice().sort();
+  (
+    (Bun.TOML.parse(toml) as { workspace?: { members?: string[] } }).workspace
+      ?.members ?? []
+  )
+    .slice()
+    .sort();
 
 /** Cargo workspace crates; `added` are members that the release tag's Cargo.toml did not have. */
-async function crates(tree: Tree, root: string, repo: string, tag: string | undefined, news: News | undefined) {
+async function crates(
+  tree: Tree,
+  root: string,
+  repo: string,
+  tag: string | undefined,
+  news: News | undefined,
+) {
   const all = members(await Bun.file(join(root, "Cargo.toml")).text());
-  const before = tag ? await $`git -C ${repo} show ${tag}:Cargo.toml`.quiet().nothrow() : undefined;
-  const added = before?.exitCode === 0 ? all.filter((m) => !members(before.stdout.toString()).includes(m)) : [];
+  const before = tag
+    ? await $`git -C ${repo} show ${tag}:Cargo.toml`.quiet().nothrow()
+    : undefined;
+  const added =
+    before?.exitCode === 0
+      ? all.filter((m) => !members(before.stdout.toString()).includes(m))
+      : [];
   const ports = rustPorts(news?.merged ?? []);
   const jsc = all.filter((m) => m.endsWith("_jsc"));
   tree.file(

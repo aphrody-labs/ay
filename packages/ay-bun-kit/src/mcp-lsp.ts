@@ -36,7 +36,10 @@ export interface BunRefHit {
 export function listBunSkills(): string[] {
   if (!existsSync(SKILLS_DIR)) return [];
   return readdirSync(SKILLS_DIR)
-    .filter((d) => d.startsWith("bun-") && existsSync(join(SKILLS_DIR, d, "SKILL.md")))
+    .filter(
+      (d) =>
+        d.startsWith("bun-") && existsSync(join(SKILLS_DIR, d, "SKILL.md")),
+    )
     .sort();
 }
 
@@ -69,7 +72,12 @@ export function searchBunDocs(query: string, limit = 10): BunRefHit[] {
           const full = join(dir, ent.name);
           if (ent.isDirectory()) {
             walk(full);
-          } else if (ent.isFile() && (ent.name.endsWith(".md") || ent.name.endsWith(".mdx") || ent.name.endsWith(".d.ts"))) {
+          } else if (
+            ent.isFile() &&
+            (ent.name.endsWith(".md") ||
+              ent.name.endsWith(".mdx") ||
+              ent.name.endsWith(".d.ts"))
+          ) {
             files.push(full);
           }
         }
@@ -94,7 +102,10 @@ export function searchBunDocs(query: string, limit = 10): BunRefHit[] {
       }
       if (score > 0) {
         if (!content) content = readFileSync(file, "utf8");
-        const firstIdx = Math.max(0, content.toLowerCase().indexOf(tokens[0] ?? ""));
+        const firstIdx = Math.max(
+          0,
+          content.toLowerCase().indexOf(tokens[0] ?? ""),
+        );
         const snippet = content
           .slice(Math.max(0, firstIdx - 60), firstIdx + 180)
           .replace(/\s+/g, " ")
@@ -126,7 +137,10 @@ export function lookupBunApiSymbol(symbol: string): {
       const needle = clean.toLowerCase();
       const idx = text.toLowerCase().indexOf(needle);
       if (idx !== -1) {
-        const start = Math.max(0, text.lastIndexOf("\n", Math.max(0, idx - 120)));
+        const start = Math.max(
+          0,
+          text.lastIndexOf("\n", Math.max(0, idx - 120)),
+        );
         const end = Math.min(text.length, idx + 320);
         matches.push({
           file: `.agents/skills/bun-api/references/${ent.name}`,
@@ -163,7 +177,9 @@ export function getUnifiedBunInfo(): Record<string, unknown> {
     bunReferenceFiles: refFiles,
     bunNamespaceExportsCount: extractBunNamespaceExports().length,
     hasCliCompletions: existsSync(BUN_CLI_JSON),
-    hasPluginHooks: existsSync(join(ROOT, "packages/ay-bun-kit/hooks/hooks.json")),
+    hasPluginHooks: existsSync(
+      join(ROOT, "packages/ay-bun-kit/hooks/hooks.json"),
+    ),
   };
 }
 
@@ -173,7 +189,8 @@ export function getUnifiedBunInfo(): Record<string, unknown> {
 const MCP_TOOLS = [
   {
     name: "bun_docs_search",
-    description: "Search all 22 unified Bun canary skills, 664 reference files, API docs, guides, and changelogs.",
+    description:
+      "Search all 22 unified Bun canary skills, 664 reference files, API docs, guides, and changelogs.",
     inputSchema: {
       type: "object",
       properties: {
@@ -185,18 +202,24 @@ const MCP_TOOLS = [
   },
   {
     name: "bun_api_lookup",
-    description: "Look up exact Bun namespace API signature and documentation from unified bun-types/bun-api references.",
+    description:
+      "Look up exact Bun namespace API signature and documentation from unified bun-types/bun-api references.",
     inputSchema: {
       type: "object",
       properties: {
-        symbol: { type: "string", description: "Symbol name such as 'serve', 'Bun.ffi', 'sql', 's3', 'spawn'" },
+        symbol: {
+          type: "string",
+          description:
+            "Symbol name such as 'serve', 'Bun.ffi', 'sql', 's3', 'spawn'",
+        },
       },
       required: ["symbol"],
     },
   },
   {
     name: "bun_check_file",
-    description: "Run live Bun TypeScript 7 (`bun check`) diagnostics on the workspace or a target tsconfig.",
+    description:
+      "Run live Bun TypeScript 7 (`bun check`) diagnostics on the workspace or a target tsconfig.",
     inputSchema: {
       type: "object",
       properties: {
@@ -213,16 +236,25 @@ const MCP_TOOLS = [
       properties: {
         section: {
           type: "string",
-          enum: ["all", "skills", "plugins", "packages", "templates", "summary"],
+          enum: [
+            "all",
+            "skills",
+            "plugins",
+            "packages",
+            "templates",
+            "summary",
+          ],
           description: "Registry section to return (defaults to 'all').",
         },
         query: {
           type: "string",
-          description: "Optional case-insensitive filter across names, descriptions, and paths.",
+          description:
+            "Optional case-insensitive filter across names, descriptions, and paths.",
         },
         category: {
           type: "string",
-          description: "Optional skill category filter (bun, seo, design, graphics, runtime).",
+          description:
+            "Optional skill category filter (bun, seo, design, graphics, runtime).",
         },
         limit: {
           type: "number",
@@ -272,11 +304,14 @@ function handleMcpRequest(req: JsonRpcReq): Record<string, unknown> | null {
       data = lookupBunApiSymbol(String(args.symbol ?? ""));
     } else if (name === "bun_check_file") {
       const cfg = String(args.tsconfig ?? "./tsconfig.json");
-      const r = Bun.spawnSync([process.execPath, "check", "--no-script", "-p", cfg], {
-        cwd: ROOT,
-        stdout: "pipe",
-        stderr: "pipe",
-      });
+      const r = Bun.spawnSync(
+        [process.execPath, "check", "--no-script", "-p", cfg],
+        {
+          cwd: ROOT,
+          stdout: "pipe",
+          stderr: "pipe",
+        },
+      );
       data = {
         ok: r.exitCode === 0,
         exitCode: r.exitCode,
@@ -305,7 +340,9 @@ function handleMcpRequest(req: JsonRpcReq): Record<string, unknown> | null {
     return {
       jsonrpc: "2.0",
       id,
-      result: { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] },
+      result: {
+        content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+      },
     };
   }
   if (id === undefined) return null;
@@ -357,8 +394,10 @@ function wordAtPosition(text: string, line: number, character: number): string {
   const target = lines[line] ?? "";
   let start = Math.min(character, target.length);
   let end = start;
-  while (start > 0 && /[A-Za-z0-9_.$]/.test(target[start - 1] ?? "")) start -= 1;
-  while (end < target.length && /[A-Za-z0-9_.$]/.test(target[end] ?? "")) end += 1;
+  while (start > 0 && /[A-Za-z0-9_.$]/.test(target[start - 1] ?? ""))
+    start -= 1;
+  while (end < target.length && /[A-Za-z0-9_.$]/.test(target[end] ?? ""))
+    end += 1;
   return target.slice(start, end);
 }
 
@@ -387,7 +426,10 @@ async function runLspServer(): Promise<void> {
       return false;
     }
     if (method === "textDocument/didOpen") {
-      const td = (msg.params?.textDocument ?? {}) as { uri?: string; text?: string };
+      const td = (msg.params?.textDocument ?? {}) as {
+        uri?: string;
+        text?: string;
+      };
       if (td.uri && typeof td.text === "string") {
         docs.set(td.uri, td.text);
       }
@@ -395,7 +437,9 @@ async function runLspServer(): Promise<void> {
     }
     if (method === "textDocument/didChange") {
       const td = (msg.params?.textDocument ?? {}) as { uri?: string };
-      const changes = (msg.params?.contentChanges ?? []) as Array<{ text?: string }>;
+      const changes = (msg.params?.contentChanges ?? []) as Array<{
+        text?: string;
+      }>;
       const last = changes[changes.length - 1];
       if (td.uri && typeof last?.text === "string") {
         docs.set(td.uri, last.text);
@@ -404,8 +448,16 @@ async function runLspServer(): Promise<void> {
     }
     if (method === "textDocument/hover") {
       const td = (msg.params?.textDocument ?? {}) as { uri?: string };
-      const pos = (msg.params?.position ?? {}) as { line?: number; character?: number };
-      const text = td.uri ? (docs.get(td.uri) ?? (td.uri.startsWith("file://") && existsSync(fileURLToPath(td.uri)) ? readFileSync(fileURLToPath(td.uri), "utf8") : "")) : "";
+      const pos = (msg.params?.position ?? {}) as {
+        line?: number;
+        character?: number;
+      };
+      const text = td.uri
+        ? (docs.get(td.uri) ??
+          (td.uri.startsWith("file://") && existsSync(fileURLToPath(td.uri))
+            ? readFileSync(fileURLToPath(td.uri), "utf8")
+            : ""))
+        : "";
       const word = wordAtPosition(text, pos.line ?? 0, pos.character ?? 0);
       const lookup = lookupBunApiSymbol(word);
       const md =
@@ -427,7 +479,11 @@ async function runLspServer(): Promise<void> {
         kind: 3,
         detail: `Bun.${name} (Bun ${Bun.version})`,
       }));
-      writeLspMessage({ jsonrpc: "2.0", id, result: { isIncomplete: false, items } });
+      writeLspMessage({
+        jsonrpc: "2.0",
+        id,
+        result: { isIncomplete: false, items },
+      });
       return false;
     }
     if (method === "shutdown") {
@@ -476,7 +532,9 @@ if (import.meta.main) {
     const q = process.argv.slice(3).join(" ");
     console.log(JSON.stringify(searchBunDocs(q, 10), null, 2));
   } else {
-    console.error(`Usage: bun ${basename(import.meta.filename)} <mcp|lsp|info|search ...>`);
+    console.error(
+      `Usage: bun ${basename(import.meta.filename)} <mcp|lsp|info|search ...>`,
+    );
     process.exit(2);
   }
 }

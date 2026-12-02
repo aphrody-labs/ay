@@ -5,7 +5,9 @@ import { basename, join } from "node:path";
 import { Tree, frontmatter } from "../tree.ts";
 
 const scan = async (cwd: string, pattern = "**/*") =>
-  (await exists(cwd)) ? Array.fromAsync(new Glob(pattern).scan({ cwd, dot: true })) : [];
+  (await exists(cwd))
+    ? Array.fromAsync(new Glob(pattern).scan({ cwd, dot: true }))
+    : [];
 
 /** Upstream skills are contributor workflows: keep them out of model auto-invocation. */
 export const slashOnly = (src: string) =>
@@ -34,14 +36,22 @@ export async function upstream(tree: Tree, root: string) {
     ...(await scan(skills)).map(async (rel) => {
       const src = await read(skills, rel);
       // `foo.md` is a single-file skill; `foo/SKILL.md` and its siblings are a directory skill
-      if (!rel.includes("/")) tree.file(`skills/${basename(rel, ".md")}/SKILL.md`, slashOnly(src));
-      else tree.file(`skills/${rel}`, basename(rel) === "SKILL.md" ? slashOnly(src) : src);
+      if (!rel.includes("/"))
+        tree.file(`skills/${basename(rel, ".md")}/SKILL.md`, slashOnly(src));
+      else
+        tree.file(
+          `skills/${rel}`,
+          basename(rel) === "SKILL.md" ? slashOnly(src) : src,
+        );
     }),
     ...(await scan(commands, "*.md")).map(async (f) =>
       tree.file(`commands/${f}`, withDescription(await read(commands, f), f)),
     ),
     ...(await scan(docs)).map(async (rel) =>
-      tree.file(`skills/verify/references/claude-docs/${rel}`, await read(docs, rel)),
+      tree.file(
+        `skills/verify/references/claude-docs/${rel}`,
+        await read(docs, rel),
+      ),
     ),
   ]);
 }
