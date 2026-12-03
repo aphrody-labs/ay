@@ -1,6 +1,6 @@
 //! Flat `cdylib` plugin (`libay_gpui`) wiring REAL in-tree Zed `gpui` + `gpui_platform` +
 //! `aui_rune_gpui` + `rune-motion` + in-tree `wgpu 30.0.2` + in-tree `naga 30.0.2` (5 shader backends)
-//! + in-tree `winit 0.30.13` + `gpui-pre-windows` hybrid GPU↔CPU failover!
+//! + `winit 0.31` + `gpui-pre-windows` hybrid GPU↔CPU failover!
 
 #![allow(unsafe_code)]
 
@@ -75,7 +75,7 @@ fn probe_in_tree_wgpu() -> serde_json::Value {
 fn probe_in_tree_winit() -> serde_json::Value {
     let attrs = WindowAttributes::default()
         .with_title("ay-native-winit-window")
-        .with_inner_size(LogicalSize::new(1280.0_f64, 720.0_f64))
+        .with_surface_size(LogicalSize::new(1280.0_f64, 720.0_f64))
         .with_resizable(true)
         .with_transparent(false)
         .with_window_level(WindowLevel::Normal)
@@ -87,7 +87,7 @@ fn probe_in_tree_winit() -> serde_json::Value {
 
     serde_json::json!({
         "ok": true,
-        "winit_version": "0.30.13 (in-tree)",
+        "winit_version": "0.31.0-beta.4",
         "window_title": attrs.title,
         "resizable": attrs.resizable,
         "control_flow": format!("{flow:?}"),

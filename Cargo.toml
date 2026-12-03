@@ -740,7 +740,7 @@ windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gd
 windows-core = "0.62"
 windows-registry = "0.6.0"
 windows-sys = "0.61.2"
-winit = { path = "crates/winit", default-features = false, features = ["rwh_06", "wayland", "x11"] }
+winit = { version = "0.31.0-beta.4", default-features = false, features = ["wayland", "x11"] }
 winnow = "0.7.14"
 writeable = "0.6.4"
 wry = { version = "0.57.0", default-features = false }
@@ -908,4 +908,3 @@ wgpu-core-deps-windows-linux-android = { path = "crates/wgpu_core_deps_windows_l
 wgpu-hal = { path = "crates/wgpu_hal" }
 wgpu-naga-bridge = { path = "crates/wgpu_naga_bridge" }
 wgpu-types = { path = "crates/wgpu_types" }
-winit = { path = "crates/winit" }
