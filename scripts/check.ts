@@ -4,7 +4,7 @@
  * - Enforces Zero JSC / Zero WebKit / Zero V8 / Zero Skia across Cargo.lock (+ src/dioxus/Cargo.lock if present)
  * - Enforces Zero Bloat in `ay_cli` (`cargo tree -p ay_cli` forbids boa/dioxus/blitz/gpui/egui/wgpu/naga/stylo/aui)
  * - Enforces stripped core binary size budget (< 6 MiB)
- * - Runs Rust fmt/clippy/test (ay, aui and verified pure-Rust bun_* crates) + Bun lint/fmt/typecheck/test
+ * - Runs Rust fmt/clippy/test (ay and aui; the bun_* and gpui* crates are tested in their own forks) + Bun lint/fmt/typecheck/test
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -89,34 +89,12 @@ const AUI_PACKAGES = [
   "aui_abi",
   "aui_cli",
 ];
-/** Pure-Rust `bun_*` crates verified to build and pass tests without the C++ Bun link symbols. */
-const PURE_BUN_PACKAGES = [
-  "bun_wyhash",
-  "bun_histogram",
-  "bun_hpack",
-  "bun_glob",
-  "bun_dotenv",
-  "bun_ini",
-  "bun_base64",
-  "bun_errno",
-  "bun_text_diff",
-  "bun_sort_by_number",
-  "bun_shell_parser",
-  "bun_tar",
-  "bun_md",
-  "bun_cron",
-  "bun_node_path",
-  "bun_pod",
-  "bun_which",
-];
 const pkgFlags = (names: readonly string[]) => names.flatMap((n) => ["-p", n]);
 const FMT_PACKAGES = [...AY_PACKAGES, ...AUI_PACKAGES, "aui_unified"];
 /** `ay_gpui` is exercised live through `test/plugins.test.ts`; its unit test needs a GPU adapter and awesome-gpui catalog data that are not in the tree. */
 const TEST_PACKAGES = [
   ...AY_PACKAGES.filter((n) => n !== "ay_gpui"),
   ...AUI_PACKAGES,
-  ...PURE_BUN_PACKAGES,
-  "collections",
 ];
 
 const steps: Array<{ name: string; cmd: string[] }> = [

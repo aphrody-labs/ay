@@ -8,7 +8,8 @@
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 
-export type IdlType = "string" | "f64" | "u64" | "bool" | "bytes" | "json" | "void";
+export type IdlType =
+  "string" | "f64" | "u64" | "bool" | "bytes" | "json" | "void";
 
 export interface BindFnSpec {
   readonly kind: "fn";
@@ -31,7 +32,11 @@ export const b = {
   bytes: "bytes" as IdlType,
   json: "json" as IdlType,
   void: "void" as IdlType,
-  fn(args: Record<string, IdlType>, returns: IdlType, doc?: string): BindFnSpec {
+  fn(
+    args: Record<string, IdlType>,
+    returns: IdlType,
+    doc?: string,
+  ): BindFnSpec {
     return { kind: "fn", args, returns, doc };
   },
   module(spec: BindModuleSpec): BindModuleSpec {
@@ -41,13 +46,20 @@ export const b = {
 
 function tsType(t: IdlType): string {
   switch (t) {
-    case "string": return "string";
-    case "f64": return "number";
-    case "u64": return "bigint";
-    case "bool": return "boolean";
-    case "bytes": return "Uint8Array";
-    case "json": return "unknown";
-    case "void": return "void";
+    case "string":
+      return "string";
+    case "f64":
+      return "number";
+    case "u64":
+      return "bigint";
+    case "bool":
+      return "boolean";
+    case "bytes":
+      return "Uint8Array";
+    case "json":
+      return "unknown";
+    case "void":
+      return "void";
   }
 }
 
@@ -85,7 +97,12 @@ export function emitTypeScriptBinding(spec: BindModuleSpec): string {
 function findBindFiles(dir: string, out: string[] = []): string[] {
   if (!existsSync(dir)) return out;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "node_modules" || entry.name === "target" || entry.name === ".git") continue;
+    if (
+      entry.name === "node_modules" ||
+      entry.name === "target" ||
+      entry.name === ".git"
+    )
+      continue;
     const full = join(dir, entry.name);
     if (entry.isDirectory()) findBindFiles(full, out);
     else if (entry.name.endsWith(".bind.ts")) out.push(full);
@@ -95,7 +112,10 @@ function findBindFiles(dir: string, out: string[] = []): string[] {
 
 if (import.meta.main) {
   const root = resolve(import.meta.dir, "..", "..");
-  const files = [...findBindFiles(join(root, "src")), ...findBindFiles(join(root, "crates"))];
+  const files = [
+    ...findBindFiles(join(root, "src")),
+    ...findBindFiles(join(root, "crates")),
+  ];
   const outDir = join(root, "packages/ay-plugin-sdk/src/generated");
   mkdirSync(outDir, { recursive: true });
   const generated: string[] = [];
@@ -106,5 +126,12 @@ if (import.meta.main) {
     writeFileSync(outPath, emitTypeScriptBinding(mod.default));
     generated.push(outPath);
   }
-  console.log(JSON.stringify({ ok: true, zeroJsc: true, bindFiles: files.length, generated }));
+  console.log(
+    JSON.stringify({
+      ok: true,
+      zeroJsc: true,
+      bindFiles: files.length,
+      generated,
+    }),
+  );
 }
