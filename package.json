@@ -8,9 +8,7 @@
     "packages": [
       "packages/aui",
       "packages/aui-plugin",
-      "packages/ay-bun-kit",
-      "packages/ay-plugin-sdk",
-      "packages/bun-upstream"
+      "packages/ay-plugin-sdk"
     ],
     "catalog": {
       "@ag-ui/core": "1.0.5",
@@ -47,15 +45,12 @@
     "test": "bun test ./test",
     "bindgen": "bun scripts/codegen/ay-bindgen.ts",
     "vendor-patches": "bun scripts/vendor-patches.ts",
-    "bun:info": "bun packages/ay-bun-kit/src/mcp-lsp.ts info",
-    "mcp:bun": "bun packages/ay-bun-kit/src/mcp-lsp.ts mcp",
-    "lsp:bun": "bun packages/ay-bun-kit/src/mcp-lsp.ts lsp",
     "ecosystem": "bun packages/aui/src/ecosystem.ts",
     "bench:hyperfine": "bun bench/jetstream-hyperfine.ts",
     "showcase": "bun examples/showcase.ts",
     "check": "bun scripts/check.ts",
-    "lint": "bun lint packages/aui/src packages/aui-plugin packages/ay-plugin-sdk packages/ay-bun-kit/src scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts",
-    "fmt": "bun fmt packages/aui/src packages/aui-plugin packages/ay-plugin-sdk packages/ay-bun-kit/src scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts",
-    "fmt:check": "bun fmt --check packages/aui/src packages/aui-plugin packages/ay-plugin-sdk packages/ay-bun-kit/src scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts"
+    "lint": "bun lint packages/aui/src packages/aui-plugin packages/ay-plugin-sdk scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts",
+    "fmt": "bun fmt packages/aui/src packages/aui-plugin packages/ay-plugin-sdk scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts",
+    "fmt:check": "bun fmt --check packages/aui/src packages/aui-plugin packages/ay-plugin-sdk scripts/check.ts scripts/vendor-patches.ts scripts/codegen test .cloudflare/edge/src/*.ts"
   }
 }

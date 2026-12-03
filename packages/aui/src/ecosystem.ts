@@ -161,19 +161,6 @@ bun run build:plugins
 bun run ecosystem summary`,
   },
   {
-    id: "mcp-public-registry",
-    title: "MCP JSON-RPC 2.0 Public Registry Tool",
-    surface: "mcp",
-    description:
-      "Query all public Aphrody skills, dynamic cdylib plugins, packages, and templates over stdio MCP.",
-    language: "bash",
-    command: "bun run mcp:bun",
-    snippet: `printf '%s\\n' \\
-  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \\
-  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"ay_public_registry","arguments":{"section":"summary"}}}' \\
-  | bun packages/ay-bun-kit/src/mcp-lsp.ts mcp`,
-  },
-  {
     id: "codemode-agent-ws",
     title: "CodeMode Live AyEdgeAgent Telemetry",
     surface: "codemode",
