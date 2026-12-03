@@ -113,7 +113,7 @@ ay_plugin_host = { path = "src/ay_plugin_host" }
 backtrace = "0.3"
 base16 = "0.2.1"
 base64 = "0.22"
-bench_metrics = { path = "crates/bench_metrics" }
+bench_metrics = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 bevy_app = { version = "0.20.1", default-features = false, features = ["std"] }
 bevy_ecs = { version = "0.20.1", default-features = false, features = ["std"] }
 bitflags = "2.6.0"
@@ -229,7 +229,7 @@ ciborium = "0.2"
 cint = "0.3.1"
 clap = { version = "4.6.9", features = ["derive", "cargo", "wrap_help"] }
 clap_complete = "4.6"
-collections = { path = "crates/collections" }
+collections = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 color = "0.3"
 color-eyre = "0.6.5"
 color-hex = "0.2.0"
@@ -369,20 +369,20 @@ gloo-timers = "0.4.0"
 glow = "0.17.0"
 glutin = { version = "0.32.3", default-features = false }
 glutin-winit = { version = "0.5.0", default-features = false }
-gpui = { path = "crates/gpui", default-features = false }
-gpui_apple = { path = "crates/gpui_apple" }
-gpui_ios = { path = "crates/gpui_ios" }
-gpui_linux = { path = "crates/gpui_linux", default-features = false }
-gpui_macos = { path = "crates/gpui_macos", default-features = false }
-gpui_macros = { path = "crates/gpui_macros" }
-gpui_platform = { path = "crates/gpui_platform", default-features = false }
-gpui_shared_string = { path = "crates/gpui_shared_string" }
+gpui = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281", default-features = false }
+gpui_apple = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
+gpui_ios = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
+gpui_linux = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281", default-features = false }
+gpui_macos = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281", default-features = false }
+gpui_macros = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
+gpui_platform = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281", default-features = false }
+gpui_shared_string = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 gpui_terminal = { path = "crates/gpui_terminal" }
-gpui_tokio = { path = "crates/gpui_tokio" }
-gpui_util = { path = "crates/gpui_util" }
-gpui_web = { path = "crates/gpui_web", default-features = false }
-gpui_wgpu = { path = "crates/gpui_wgpu" }
-gpui_windows = { path = "crates/gpui_windows", default-features = false }
+gpui_tokio = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
+gpui_util = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
+gpui_web = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281", default-features = false }
+gpui_wgpu = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
+gpui_windows = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281", default-features = false }
 gpuix-native = { path = "crates/gpuix_native" }
 handlebars = "4.3"
 harfrust = "0.15.0"
@@ -399,8 +399,8 @@ http = "1.3"
 http-body = "1.0"
 http-cache = { version = "1.0.0-alpha.6", default-features = false }
 http-cache-reqwest = { version = "1.0.0-alpha.6", default-features = false }
-http_client = { path = "crates/http_client" }
-http_client_tls = { path = "crates/http_client_tls" }
+http_client = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
+http_client_tls = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 httparse = "1.10"
 human_bytes = "0.4.1"
 husky-rs = "0.4.0"
@@ -562,17 +562,17 @@ rand = { version = "0.9", default-features = false, features = ["std", "std_rng"
 ratatui = { version = "0.30.2" }
 raw-window-handle = "0.6"
 rayon = "1.12.0"
-refineable = { path = "crates/refineable" }
+refineable = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 regex = { version = "1.5", default-features = false, features = ["std", "perf"] }
 regress = { version = "0.12.0", features = ["utf16"] }
 reqwest = { git = "https://github.com/zed-industries/reqwest.git", rev = "33bc764aa15ff7b200bf7c93bd96e24878d53e14", default-features = false, features = ["http2", "macos-system-configuration", "rustls-tls-native-roots", "socks", "stream"], package = "zed-reqwest", version = "0.12.15-zed" }
 reqwest-middleware = { version = "0.5.1", default-features = false }
-reqwest_client = { path = "crates/reqwest_client" }
+reqwest_client = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 resvg = { version = "0.50.0", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
 rfd = { version = "0.17.1", default-features = false }
 rmp-serde = "1.3"
 ron = "0.12.3"
-rope = { path = "crates/rope" }
+rope = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 rpm = { version = "0.20.0", default-features = false, features = ["gzip-compression"] }
 rsa = { version = "0.9", default-features = false, features = ["std", "u64_digit"] }
 rstest = "0.28.0"
@@ -586,7 +586,7 @@ rustversion = "1.0.21"
 rustyline = { version = "19.0.0", default-features = false }
 ryu-js = "1.0.3"
 scap = { git = "https://github.com/zed-industries/scap", rev = "b5c86ec58dd4b6b7732bf6ac8be03d6b1f190a82", default-features = false, package = "zed-scap", version = "0.0.8-zed" }
-scheduler = { path = "crates/scheduler" }
+scheduler = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 schemars = { version = "1.0", default-features = false, features = ["std", "indexmap2"] }
 scopeguard = "1"
 seccompiler = "0.5"
@@ -635,7 +635,7 @@ style_traits = { version = "0.24.0", package = "stylo_traits" }
 stylo_taffy = { path = "src/stylo_taffy", default-features = false }
 subsecond = { path = "src/subsecond" }
 subsecond-types = { path = "src/subsecond_types" }
-sum_tree = { path = "crates/sum_tree" }
+sum_tree = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 svgtypes = "0.16.2"
 swash = "0.2.6"
 syn = { version = "2.0.119", features = ["full", "proc-macro"] }
@@ -700,7 +700,7 @@ type-map = "0.5.1"
 unicase = "2.6"
 unicode-bidi = { version = "0.3.18", default-features = false, features = ["hardcoded-data"] }
 unicode-general-category = "1.1"
-unicode-properties = { version = "0.1.5", default-features = false, features = ["emoji"] }
+unicode-properties = { version = "0.1.3", default-features = false, features = ["emoji"] }
 unicode-script = "0.5.7"
 unicode-segmentation = "1.12"
 unicode_names2 = { version = "4.0", default-features = false }
@@ -755,10 +755,10 @@ zerocopy = { version = "0.8.66", features = ["derive"] }
 zerofrom = "0.1.8"
 zeroize = "1.8"
 zip = { version = "9.0.3", default-features = false, features = ["deflate"] }
-zlog = { path = "crates/zlog" }
+zlog = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 zstd = { version = "0.13", default-features = false, features = ["legacy", "arrays"] }
-ztracing = { path = "crates/ztracing" }
-ztracing_macro = { path = "crates/ztracing_macro" }
+ztracing = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
+ztracing_macro = { git = "https://github.com/aphrody-labs/zed", rev = "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

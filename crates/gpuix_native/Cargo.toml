@@ -27,11 +27,11 @@ rustc-hash = "2"
 
 # Use the GPUI fork checked out in the zed submodule.
 # Wasm cannot use the desktop gpui_platform features.
-gpui = { path = "../gpui", default-features = false, features = ["profiler"] }
+gpui = { workspace = true, default-features = false, features = ["profiler"] }
 thiserror = "2"
 pulldown-cmark = { version = "0.12", default-features = false }
 unicode-segmentation = "1"
-unicode-properties = { version = "0.1.4", default-features = false, features = ["general-category"] }
+unicode-properties = { version = "0.1.3", default-features = false, features = ["general-category"] }
 web-time = "1"
 # Checks fonts handed to `registerFont`; GPUI's text system aborts on malformed ones.
 ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
@@ -47,8 +47,8 @@ ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 syntect = { version = "5.3", default-features = false, features = ["regex-onig"] }
 two-face = { version = "0.5.2", default-features = false, features = ["syntect-onig"] }
-gpui = { path = "../gpui", default-features = false, features = ["font-kit", "profiler", "wayland", "x11"] }
-gpui_platform = { path = "../gpui_platform", default-features = false, features = ["font-kit", "wayland", "x11"] }
+gpui = { workspace = true, default-features = false, features = ["font-kit", "profiler", "wayland", "x11"] }
+gpui_platform = { workspace = true, default-features = false, features = ["font-kit", "wayland", "x11"] }
 # Same client GPUI's image examples and Zed use. `img(SharedUri)` fetches
 # through `App::http_client`; without this, GPUI's NullHttpClient fails every URL.
 # The updater uses this too. Do not add crates.io `reqwest`: that is a second
@@ -74,7 +74,7 @@ syntect = { version = "5.3", default-features = false, features = ["regex-fancy"
 two-face = { version = "0.5.2", default-features = false, features = ["syntect-fancy"] }
 
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
-gpui_platform = { path = "../gpui_platform", default-features = false }
+gpui_platform = { workspace = true, default-features = false }
 js-sys = "0.3"
 wasm-bindgen = "0.2.127"
 web-sys = { version = "0.3", features = ["Navigator", "Window"] }
@@ -87,7 +87,7 @@ core-graphics = "0.24.0"
 tar = "0.4"
 flate2 = "1"
 # Production uses the embedded AppKit loop; tests use the native Metal renderer.
-gpui_macos = { path = "../gpui_macos", default-features = false, features = ["font-kit"] }
+gpui_macos = { workspace = true, default-features = false, features = ["font-kit"] }
 
 # Renders into the current terminal with the kitty graphics protocol (`terminal: true`).
 [target.'cfg(any(target_os = "macos", target_os = "linux", target_os = "freebsd"))'.dependencies]
