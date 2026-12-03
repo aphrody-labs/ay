@@ -120,7 +120,7 @@ describe("ay single-workspace flat cdylib plugins via bun:ffi", () => {
         physical_2x: [number, number];
       }>("winit-probe");
       expect(winit.ok).toBe(true);
-      expect(winit.winit_version).toContain("0.30.13");
+      expect(winit.winit_version).toContain("0.31");
       expect(winit.physical_2x).toEqual([2560, 1440]);
 
       const hyb = gpui.invokeJson<{ ok: boolean; backend: string }>("hybrid");

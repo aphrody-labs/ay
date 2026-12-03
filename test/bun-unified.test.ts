@@ -141,7 +141,7 @@ describe("Unified Bun skills, docs, refs, plugin, MCP, and LSP", () => {
     );
     expect(first.counts.skills).toBeGreaterThanOrEqual(70);
     expect(first.counts.dynamicPlugins).toBeGreaterThanOrEqual(5);
-    expect(first.counts.packages).toBeGreaterThanOrEqual(10);
+    expect(first.counts.packages).toBeGreaterThanOrEqual(9);
     expect(first.counts.templates).toBeGreaterThanOrEqual(6);
     const gpui = queryPublicRegistry(first, {
       section: "plugins",

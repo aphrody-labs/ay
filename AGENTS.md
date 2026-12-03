@@ -9,5 +9,7 @@
 
 ## Gates
 - `bun run check` = lockfile ban, `ay_cli` bloat + 6 MiB, `cargo fmt/clippy/test`, `bun run lint`, `bun run fmt:check`, `bun run typecheck`, `bun test ./test` (incl. `test/internal/source-lints.test.ts`).
-- Build `aui` before tests: `cargo build -p aui_cli`. CI runs ubuntu, macos, windows.
+- Before tests build the cdylibs and `aui` with LLVM (a cranelift default rustc aborts in the SIMD paths): `CARGO_PROFILE_DEV_CODEGEN_BACKEND=llvm cargo build -p aui_abi -p aui_cli -p ay_boa -p ay_blitz -p ay_dioxus -p ay_gpui -p ay_egui`. CI runs ubuntu, macos, windows.
+- Fresh clone: `bun scripts/vendor-patches.ts`, then `bun scripts/codegen/bun.ts` (needs the epoch `bun` sibling at the rev pinned in Cargo.toml).
+- Known red: `gpuix-native` and `gpui_terminal` need the gpui of the `gpuix` branch of remorses/zed (mirrored at aphrody-labs/zed `gpuix`), not the zed main the other gpui* come from; see docs/ay.md in the epoch.
 - Update this file when plugins, crates or packages change; commit explicit paths; `gitleaks protect --staged`.
