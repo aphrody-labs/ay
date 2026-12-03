@@ -138,83 +138,83 @@ boa_string = { path = "src/boa_string" }
 boa_wintertc = { path = "src/boa_wintertc" }
 brush-parser = "0.3"
 bstr = { version = "1", default-features = false, features = ["alloc"] }
-bun_alloc = { path = "src/bun_alloc" }
-bun_analytics = { path = "src/bun_analytics" }
-bun_archive = { path = "src/bun_archive" }
-bun_ast = { path = "src/bun_ast" }
-bun_base64 = { path = "src/bun_base64" }
-bun_brotli = { path = "src/bun_brotli" }
-bun_clap = { path = "src/bun_clap" }
-bun_clap_macros = { path = "src/bun_clap_macros" }
-bun_collections = { path = "src/bun_collections" }
-bun_core = { path = "src/bun_core" }
-bun_core_macros = { path = "src/bun_core_macros" }
-bun_cron = { path = "src/bun_cron" }
-bun_css_derive = { path = "src/bun_css_derive" }
-bun_deflate = { path = "src/bun_deflate" }
-bun_dispatch = { path = "src/bun_dispatch" }
-bun_dns = { path = "src/bun_dns" }
-bun_dns_client = { path = "src/bun_dns_client" }
-bun_dotenv = { path = "src/bun_dotenv" }
-bun_errno = { path = "src/bun_errno" }
-bun_format = { path = "src/bun_format" }
-bun_glob = { path = "src/bun_glob" }
-bun_global_allocator = { path = "src/bun_global_allocator" }
-bun_hash = { path = "src/bun_hash" }
-bun_highway = { path = "src/bun_highway" }
-bun_histogram = { path = "src/bun_histogram" }
-bun_hpack = { path = "src/bun_hpack" }
-bun_http1 = { path = "src/bun_http1" }
-bun_http_types = { path = "src/bun_http_types" }
-bun_icu = { path = "src/bun_icu" }
-bun_icu_data = { path = "src/bun_icu_data" }
-bun_icu_macros = { path = "src/bun_icu_macros" }
-bun_ini = { path = "src/bun_ini" }
-bun_install_types = { path = "src/bun_install_types" }
-bun_jpeg = { path = "src/bun_jpeg" }
+bun_alloc = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_analytics = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_archive = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_ast = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_base64 = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_brotli = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_clap = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_clap_macros = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_collections = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_core = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_core_macros = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_cron = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_css_derive = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_deflate = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_dispatch = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_dns = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_dns_client = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_dotenv = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_errno = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_format = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_glob = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_global_allocator = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_hash = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_highway = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_histogram = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_hpack = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_http1 = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_http_types = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_icu = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_icu_data = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_icu_macros = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_ini = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_install_types = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_jpeg = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
 bun_libuv_sys = { path = "src/bun_libuv_sys" }
-bun_lint = { path = "src/bun_lint" }
-bun_md = { path = "src/bun_md" }
-bun_mimalloc_sys = { path = "src/bun_mimalloc_sys" }
-bun_node_path = { path = "src/bun_node_path" }
-bun_opaque = { path = "src/bun_opaque" }
-bun_options_types = { path = "src/bun_options_types" }
-bun_output = { path = "src/bun_output" }
-bun_output_tags = { path = "src/bun_output_tags" }
-bun_parsers = { path = "src/bun_parsers" }
-bun_paths = { path = "src/bun_paths" }
-bun_perf = { path = "src/bun_perf" }
-bun_platform = { path = "src/bun_platform" }
-bun_png = { path = "src/bun_png" }
-bun_pod = { path = "src/bun_pod" }
-bun_ptr = { path = "src/bun_ptr" }
-bun_react_compiler = { path = "src/bun_react_compiler" }
-bun_removable_features = { path = "src/bun_removable_features" }
-bun_resolve_builtins = { path = "src/bun_resolve_builtins" }
-bun_safety = { path = "src/bun_safety" }
-bun_sema = { path = "src/bun_sema" }
-bun_semver = { path = "src/bun_semver" }
-bun_shell_parser = { path = "src/bun_shell_parser" }
-bun_simdutf_sys = { path = "src/bun_simdutf_sys" }
-bun_sort_by_number = { path = "src/bun_sort_by_number" }
-bun_spawn_sys = { path = "src/bun_spawn_sys" }
-bun_sys = { path = "src/bun_sys" }
-bun_tar = { path = "src/bun_tar" }
-bun_test_schedule = { path = "src/bun_test_schedule" }
-bun_text_diff = { path = "src/bun_text_diff" }
-bun_threading = { path = "src/bun_threading" }
-bun_url = { path = "src/bun_url" }
-bun_valkey = { path = "src/bun_valkey" }
-bun_watcher = { path = "src/bun_watcher" }
-bun_webp = { path = "src/bun_webp" }
-bun_which = { path = "src/bun_which" }
-bun_windows_sys = { path = "src/bun_windows_sys" }
-bun_wyhash = { path = "src/bun_wyhash" }
-bun_yarr = { path = "src/bun_yarr" }
-bun_zlib = { path = "src/bun_zlib" }
-bun_zstd = { path = "src/bun_zstd" }
-bun_zstd_decoder = { path = "src/bun_zstd_decoder" }
-bun_zstd_encoder = { path = "src/bun_zstd_encoder" }
+bun_lint = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_md = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_mimalloc_sys = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_node_path = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_opaque = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_options_types = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_output = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_output_tags = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_parsers = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_paths = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_perf = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_platform = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_png = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_pod = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_ptr = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_react_compiler = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_removable_features = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_resolve_builtins = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_safety = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_sema = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_semver = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_shell_parser = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_simdutf_sys = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_sort_by_number = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_spawn_sys = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_sys = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_tar = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_test_schedule = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_text_diff = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_threading = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_url = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_valkey = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_watcher = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_webp = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_which = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_windows_sys = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_wyhash = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_yarr = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_zlib = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_zstd = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_zstd_decoder = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
+bun_zstd_encoder = { git = "https://github.com/aphrody-labs/bun", rev = "9b9b4784fb6d9630d89692b66134a3a5f936c826" }
 bus = "2.4.1"
 bytemuck = "1"
 bytes = "1.0"

@@ -11,5 +11,5 @@ rustflags = [
 ]
 
 [env]
-# Bun configure-time generated Rust sources (yoyo/scripts/assemble-codegen.ts)
+# Bun configure-time generated Rust sources for the aphrody-labs/bun crates (bun scripts/codegen/bun.ts)
 BUN_CODEGEN_DIR = { value = "codegen", relative = true }
