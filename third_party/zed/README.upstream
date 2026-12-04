@@ -4,4 +4,3 @@ Revision: 743b7ffc727b5b83ce49b7edbba279b2d3971826
 Branch: gpuix
 License: GPL-3.0-or-later / AGPL / Apache-2.0 per crate (see src)
 Role: The Zed editor and gpui, complete; ay builds its lightened, headless profile for agents, scripting, CI and the web
-Patches: `patches/` (ordered by `series`), applied on top of `src` at the pinned revision.
