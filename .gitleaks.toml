@@ -2,22 +2,3 @@ title = "ay gitleaks config"
 
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "Upstream test fixtures, curl doc examples, and static HTML demo assets"
-paths = [
-  '''^engines/bun/.*/tests/fixtures/tls/''',
-  '''^engines/labs/kitesurf/.*/oauth_tests\.rs$''',
-  '''^engines/labs/rubash/docs/audit/''',
-  '''^engines/labs/blitz/examples/assets/guardian\.html$''',
-  '''^\.agents/skills/seo/references/cwv-thresholds\.md$''',
-  '''^docs/design-specs/claude-seo/docs/MCP-INTEGRATION\.md$''',
-  '''^docs/design-specs/modern-web-guidance/guides/security/client-side-encryption/''',
-  '''^docs/design-specs/modern-web-guidance/guides/wasm/cpp-on-the-web/''',
-  '''^docs/upstream/gpui-component/website/component/clipboard\.md$''',
-  '''^examples/blitz/assets/guardian\.html$''',
-  '''^packages/claude-seo/tests/''',
-  '''^packages/impeccable/extension/manifest\.json$''',
-  '''^packages/impeccable/crates/cli/tests/foundations\.rs$''',
-  '''^packages/modern-web-guidance/src/harness/(public/scrub|lib/secret-guard)\.test\.ts$''',
-]
