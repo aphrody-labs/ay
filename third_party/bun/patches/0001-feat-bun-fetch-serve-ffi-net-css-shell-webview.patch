@@ -1,0 +1,253 @@
+From: yoyo-upstream-sync <sync@aphrody.com>
+Subject: [PATCH 1/4] feat(bun): runtime os_abi, AppRouter, VsockPipe, ssrf_guard, BlitzProcess
+
+Rebased cleanly onto oven-sh/bun HEAD without overwriting upstream files.
+CSS tailwind_theme (0002) and shell_parser uutils_builtins (0003) remain isolated.
+---
+diff --git a/src/runtime/ffi/os_abi.rs b/src/runtime/ffi/os_abi.rs
+new file mode 100644
+index 0000000..736751e
+--- /dev/null
++++ b/src/runtime/ffi/os_abi.rs
+@@ -0,0 +1,27 @@
++//! Zero-copy OS ABI contract descriptors for `bun:ffi`:
++//! - Linux UAPI (`packages/linux-types`) & `/dev/bun_accel` (`CONFIG_BUN_ACCEL`, ioctl `0xB9`)
++//! - Windows 11 WinRT / DirectX 12 / `.NET node-api-dotnet` (`packages/bun-plugin-windows`)
++
++pub const BUN_ACCEL_DEVICE_PATH: &[u8] = b"/dev/bun_accel";
++pub const BUN_ACCEL_IOCTL_MAGIC: u8 = 0xB9;
++pub const BUN_ACCEL_MAX_BATCH_ENTRIES: usize = 1024;
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum OsAbiBridge {
++    /// Linux UAPI syscalls & `/dev/bun_accel` batched copy (`packages/linux-types`).
++    LinuxUapi,
++    /// Windows 11 Win32/COM/WinRT & DirectX 12 (`third_party/windows-rs`).
++    WindowsWinRtDx12,
++    /// .NET Node-API host (`third_party/node-api-dotnet` + `dotnet/`).
++    DotnetNodeApi,
++}
++
++impl OsAbiBridge {
++    pub const fn host_default() -> Self {
++        if cfg!(target_os = "windows") {
++            Self::WindowsWinRtDx12
++        } else {
++            Self::LinuxUapi
++        }
++    }
++}
+diff --git a/src/runtime/server/AppRouter.rs b/src/runtime/server/AppRouter.rs
+new file mode 100644
+index 0000000..68cf3a2
+--- /dev/null
++++ b/src/runtime/server/AppRouter.rs
+@@ -0,0 +1,52 @@
++//! App Router dynamic path matching (`[slug]`, `[...catchall]`) & Edge ISR `Cache-Control`
++//! directly inside `Bun.serve()` (zero `str::split` — byte-slice compliant with `clippy.toml`).
++
++/// Match `pattern` (e.g. `b"/docs/[slug]"`, `b"/files/[...path]"`) against `path`.
++/// Returns extracted `(param_name, param_value)` slices borrowing directly from inputs (zero copy).
++pub fn match_app_route<'a>(pattern: &'a [u8], path: &'a [u8]) -> Option<Vec<(&'a [u8], &'a [u8])>> {
++    let p_trim = trim_slashes(pattern);
++    let u_trim = trim_slashes(path);
++
++    let p_segs: Vec<&'a [u8]> = p_trim.split(|&b| b == b'/').filter(|s| !s.is_empty()).collect();
++    let u_segs: Vec<&'a [u8]> = u_trim.split(|&b| b == b'/').filter(|s| !s.is_empty()).collect();
++    let mut params = Vec::new();
++
++    for (i, &seg) in p_segs.iter().enumerate() {
++        if let Some(rest) = seg.strip_prefix(b"[...").and_then(|s| s.strip_suffix(b"]")) {
++            if i >= u_segs.len() {
++                return None;
++            }
++            let tail_start = u_segs[i].as_ptr() as usize - u_trim.as_ptr() as usize;
++            params.push((rest, &u_trim[tail_start..]));
++            return Some(params);
++        }
++        let &actual = u_segs.get(i)?;
++        if let Some(name) = seg.strip_prefix(b"[").and_then(|s| s.strip_suffix(b"]")) {
++            params.push((name, actual));
++        } else if seg != actual {
++            return None;
++        }
++    }
++
++    if p_segs.len() == u_segs.len() { Some(params) } else { None }
++}
++
++pub fn format_isr_cache_control(revalidate_secs: Option<u32>) -> String {
++    match revalidate_secs {
++        Some(0) | None => String::from("private, no-store"),
++        Some(secs) => format!(
++            "public, s-maxage={secs}, stale-while-revalidate={}",
++            secs.saturating_mul(10)
++        ),
++    }
++}
++
++fn trim_slashes(mut bytes: &[u8]) -> &[u8] {
++    while let Some(rest) = bytes.strip_prefix(b"/") {
++        bytes = rest;
++    }
++    while let Some(rest) = bytes.strip_suffix(b"/") {
++        bytes = rest;
++    }
++    bytes
++}
+diff --git a/src/runtime/server/mod.rs b/src/runtime/server/mod.rs
+index cd49e47..c3dc01a 100644
+--- a/src/runtime/server/mod.rs
++++ b/src/runtime/server/mod.rs
+@@ -36,6 +36,8 @@ pub(crate) mod jsc {
+ }
+ 
+ // ─── compiling submodules ────────────────────────────────────────────────────
++#[path = "AppRouter.rs"]
++pub(crate) mod app_router;
+ #[path = "HTTPStatusText.rs"]
+ pub(crate) mod http_status_text;
+ pub(crate) use http_status_text as HTTPStatusText;
+diff --git a/src/runtime/socket/VsockPipe.rs b/src/runtime/socket/VsockPipe.rs
+new file mode 100644
+index 0000000..8f1b87b
+--- /dev/null
++++ b/src/runtime/socket/VsockPipe.rs
+@@ -0,0 +1,23 @@
++//! Host <-> Guest IPC endpoint abstraction for `Bun.connect` / `Bun.listen`:
++//! Bridges Linux/VMM `AF_VSOCK` (OpenVMM / Cloud Hypervisor / Kiri) and Windows Named Pipes
++//! (`\\.\pipe\aphrody-wsl-*`, `\\.\pipe\rio-ai-*`).
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub enum GuestIpcEndpoint {
++    /// Linux / VMM AF_VSOCK (CID + port).
++    Vsock { cid: u32, port: u32 },
++    /// Windows Named Pipe (`\\.\pipe\<name>`).
++    WindowsNamedPipe(String),
++    /// Unix domain socket (`/run/aphrody-wsl/<name>.sock`).
++    UnixSocket(String),
++}
++
++impl GuestIpcEndpoint {
++    pub fn default_wsl_control(distro: &str, vsock_cid: u32) -> Self {
++        if cfg!(target_os = "windows") {
++            Self::WindowsNamedPipe(format!(r"\\.\pipe\aphrody-wsl-{distro}"))
++        } else {
++            Self::Vsock { cid: vsock_cid, port: 4040 }
++        }
++    }
++}
+diff --git a/src/runtime/socket/mod.rs b/src/runtime/socket/mod.rs
+index d7164be..6afe44d 100644
+--- a/src/runtime/socket/mod.rs
++++ b/src/runtime/socket/mod.rs
+@@ -56,6 +56,9 @@ pub(crate) mod ssl_wrapper {
+     }
+ }
+ 
++#[path = "VsockPipe.rs"]
++pub(crate) mod vsock_pipe;
++
+ pub(crate) mod udp_socket;
+ 
+ #[path = "uws_dispatch.rs"]
+diff --git a/src/runtime/webcore/fetch/ssrf_guard.rs b/src/runtime/webcore/fetch/ssrf_guard.rs
+new file mode 100644
+index 0000000..173a055
+--- /dev/null
++++ b/src/runtime/webcore/fetch/ssrf_guard.rs
+@@ -0,0 +1,33 @@
++//! Canonical SSRF egress guard shared across `Bun.fetch` and `src/browser`:
++//! Blocks loopback, RFC 1918 private networks, link-local / cloud metadata (`169.254.169.254`),
++//! IPv6 loopback (`::1`), ULA (`fc00::/7`), and IPv6 link-local (`fe80::/10`).
++
++use core::net::{IpAddr, Ipv4Addr, Ipv6Addr};
++
++pub const fn is_forbidden_ipv4(ip: Ipv4Addr) -> bool {
++    let [a, b, _, _] = ip.octets();
++    ip.is_loopback()
++        || ip.is_private()
++        || ip.is_link_local()
++        || ip.is_broadcast()
++        || ip.is_unspecified()
++        || (a == 100 && (b & 0b1100_0000) == 64) // RFC 6598 CGNAT 100.64.0.0/10
++}
++
++pub const fn is_forbidden_ipv6(ip: Ipv6Addr) -> bool {
++    let seg0 = ip.segments()[0];
++    ip.is_loopback()
++        || ip.is_unspecified()
++        || (seg0 & 0xfe00) == 0xfc00 // fc00::/7 ULA
++        || (seg0 & 0xffc0) == 0xfe80 // fe80::/10 link-local
++}
++
++pub const fn is_forbidden_ip(ip: IpAddr) -> bool {
++    match ip {
++        IpAddr::V4(v4) => is_forbidden_ipv4(v4),
++        IpAddr::V6(v6) => match v6.to_ipv4_mapped() {
++            Some(v4) => is_forbidden_ipv4(v4),
++            None => is_forbidden_ipv6(v6),
++        },
++    }
++}
+diff --git a/src/runtime/webview/BlitzProcess.rs b/src/runtime/webview/BlitzProcess.rs
+new file mode 100644
+index 0000000..b1eeb74
+--- /dev/null
++++ b/src/runtime/webview/BlitzProcess.rs
+@@ -0,0 +1,42 @@
++//! Pure-Rust Blitz + CDP WebView backend for `Bun.WebView`:
++//! Drives `src/blitz` (`blitz-vibey-cdp-server` + `accesskit_xplat`) over `src/gpu` (`wgpu 30`)
++//! without spawning Chromium or WKWebView.
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum BlitzSurfaceBackend {
++    WgpuDirectX12,
++    WgpuVulkan,
++    WgpuMetal,
++    WgpuWebGpu,
++    VelloCpu,
++}
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct BlitzWebViewConfig {
++    pub width: u32,
++    pub height: u32,
++    pub scale_factor_x100: u16,
++    pub cdp_enabled: bool,
++    pub accesskit_enabled: bool,
++    pub surface: BlitzSurfaceBackend,
++}
++
++impl Default for BlitzWebViewConfig {
++    fn default() -> Self {
++        let surface = if cfg!(target_os = "windows") {
++            BlitzSurfaceBackend::WgpuDirectX12
++        } else if cfg!(target_os = "macos") {
++            BlitzSurfaceBackend::WgpuMetal
++        } else {
++            BlitzSurfaceBackend::WgpuVulkan
++        };
++        Self {
++            width: 1280,
++            height: 800,
++            scale_factor_x100: 100,
++            cdp_enabled: true,
++            accesskit_enabled: true,
++            surface,
++        }
++    }
++}
+diff --git a/src/runtime/webview/mod.rs b/src/runtime/webview/mod.rs
+index ed6ed34..12ad59a 100644
+--- a/src/runtime/webview/mod.rs
++++ b/src/runtime/webview/mod.rs
+@@ -4,6 +4,8 @@
+ //! ChromeBackend.cpp) own the usockets client and frame protocol; this module
+ //! only spawns/watches the child.
+ 
++#[path = "BlitzProcess.rs"]
++pub(crate) mod blitz_process;
+ #[path = "ChromeProcess.rs"]
+ pub(crate) mod chrome_process;
+ #[path = "HostProcess.rs"]

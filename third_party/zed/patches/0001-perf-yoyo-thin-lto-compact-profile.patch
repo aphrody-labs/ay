@@ -1,0 +1,25 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 5d572c7..c71cabe 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1175,6 +1175,20 @@ debug = "full"
+ lto = false
+ codegen-units = 16
+ 
++[profile.yoyo-thin]
++inherits = "release"
++debug = false
++overflow-checks = false
++lto = "thin"
++codegen-units = 16
++strip = "symbols"
++
++[profile.yoyo-compact]
++inherits = "yoyo-thin"
++opt-level = "z"
++codegen-units = 4
++panic = "abort"
++
+ [workspace.lints.cargo]
+ # Production-only dependencies appear unused in test-support builds.
+ # cargo-shear serves the same purpose without these configuration-dependent warnings.
