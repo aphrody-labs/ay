@@ -1,6 +1,6 @@
 # ay: agent contract
 
-ay is a complete Bun without JavaScriptCore and without WebKit, and a complete Zed lightened for agents, headless use, scripting, CI and the web. Its layout follows chromium/chromium. Read the epoch `docs/requests.md` first.
+ay is a complete Bun without JavaScriptCore and without WebKit, and a complete Zed lightened for agents, headless use, scripting, CI and the web. Its layout follows chromium/chromium.
 
 ## Tree
 - `third_party/<name>/src`: every upstream, complete, as a shallow gitlink pinned in `.gitmodules` (the only revision list); `third_party/<name>/README.upstream` records URL, revision, license and role. Today: `bun` (aphrody-labs fork), `zed` (aphrody-labs fork, gpuix), `boa` (replaces JavaScriptCore), `blitz` (replaces WebKit).
