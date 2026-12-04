@@ -18,3 +18,8 @@
 	url = https://github.com/aphrody-labs/zed.git
 	branch = gpuix
 	shallow = true
+[submodule "third_party/rust-analyzer/src"]
+	path = third_party/rust-analyzer/src
+	url = https://github.com/aphrody-labs/rust-analyzer.git
+	branch = aphrody
+	shallow = true
