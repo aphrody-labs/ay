@@ -1,1 +1,0 @@
-- Add a custom-styled brew strength range slider to the Daily Grind homepage that steps through named strengths (Mild, Medium, Bold, Extra Bold), with a custom track, thumb, and fill progress.

@@ -1,1 +1,0 @@
-- Add a reusable custom element to each Seasonal Favorites drink card on the Daily Grind homepage that customers can switch on or off to mark the drink as a favorite.
