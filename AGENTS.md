@@ -1,15 +1,14 @@
 # ay: agent contract
 
-ay is a complete Bun without JavaScriptCore and without WebKit, and (next) a complete Zed lightened for agents, headless use, scripting, CI and the web. Read `/home/ay/src/docs/requests.md` (epoch) first.
+ay is a complete Bun without JavaScriptCore and without WebKit, and a complete Zed lightened for agents, headless use, scripting, CI and the web. Its layout follows chromium/chromium. Read the epoch `docs/requests.md` first.
 
 ## Tree
-- `bun/`: Bun upstream, complete and unreduced (aphrody-labs/bun fork, rev in `UPSTREAMS.toml`). Changes to Bun itself go here as patches on top of upstream; never copy Bun code elsewhere.
-- `engine/boa/`: Boa upstream, complete: the JavaScript engine that replaces JavaScriptCore.
-- `webview/blitz/`: Blitz upstream, complete (Stylo, Taffy, Parley, Vello): the HTML/CSS engine that replaces WebKit.
-- `archive/`: the previous ay crates and packages (ay_*, aui_*, vendored egui/wgpu/naga/boa/blitz/dioxus copies). Read-only: take code from it only to move it into the tree above, never build from it.
+- `third_party/<name>/src`: every upstream, complete, as a shallow gitlink pinned in `.gitmodules` (the only revision list); `third_party/<name>/README.upstream` records URL, revision, license and role. Today: `bun` (aphrody-labs fork), `zed` (aphrody-labs fork, gpuix), `boa` (replaces JavaScriptCore), `blitz` (replaces WebKit).
+- Own code goes in top-level directories next to `third_party/`, as in Chromium (`base/`, `content/`, `headless/`, `ui/`...), and depends on `third_party/*/src` by path. Never copy upstream code into them.
+- `archive/`: the previous ay crates and packages, read-only. Code leaves it only by moving into the tree above.
 
 ## Rules
-- Upstream directories stay complete; refresh them by re-importing the pinned rev, then re-apply the patches.
-- The JSC replacement means Bun's `src/jsc` interface implemented on Boa; the WebKit replacement means Bun's WebView on Blitz. No wrapper that shells out to a real bun or a real browser.
-- Gates: `just check|test|build` run each upstream workspace's own cargo gates. Long builds are expected.
+- Upstream changes are commits on our fork (bun, zed) or on a fork of the upstream, never edits inside a gitlink without a pushed commit.
+- No wrapper that shells out to a real bun, a real Zed or a browser.
+- Gates: `just check|test|build`. Long builds are expected.
 - Commit explicit paths; `gitleaks protect --staged --no-banner` before each commit.

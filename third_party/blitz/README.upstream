@@ -1,0 +1,6 @@
+Name: blitz
+URL: https://github.com/DioxusLabs/blitz
+Revision: e01e5250e5bf9a44e4773f560a68985480cb6110
+Branch: main
+License: MIT OR Apache-2.0
+Role: HTML/CSS engine (Stylo, Taffy, Parley, Vello) that replaces WebKit

@@ -1,0 +1,20 @@
+[submodule "third_party/bun/src"]
+	path = third_party/bun/src
+	url = https://github.com/aphrody-labs/bun.git
+	branch = main
+	shallow = true
+[submodule "third_party/boa/src"]
+	path = third_party/boa/src
+	url = https://github.com/boa-dev/boa.git
+	branch = main
+	shallow = true
+[submodule "third_party/blitz/src"]
+	path = third_party/blitz/src
+	url = https://github.com/DioxusLabs/blitz.git
+	branch = main
+	shallow = true
+[submodule "third_party/zed/src"]
+	path = third_party/zed/src
+	url = https://github.com/aphrody-labs/zed.git
+	branch = gpuix
+	shallow = true
