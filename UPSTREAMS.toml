@@ -1,0 +1,17 @@
+# Complete upstream trees imported into ay (git archive of the rev, one commit per import).
+[bun]
+path = "bun"
+repo = "https://github.com/aphrody-labs/bun"   # fork of oven-sh/bun
+rev = "9b9b4784f"
+
+[boa]
+path = "engine/boa"
+repo = "https://github.com/boa-dev/boa"
+rev = "2d8a534c683d386144d202e88e642c7e09382e01"
+replaces = "JavaScriptCore"
+
+[blitz]
+path = "webview/blitz"
+repo = "https://github.com/DioxusLabs/blitz"
+rev = "e01e5250e5bf9a44e4773f560a68985480cb6110"
+replaces = "WebKit"

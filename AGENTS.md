@@ -1,15 +1,15 @@
-# ay — Project Contract (Living, NHITL)
+# ay: agent contract
 
-## Scope & Live State
-- Repo: `aphrody-labs/ay` — flat zero-JSC, zero-WebKit browser + runtime, one Cargo workspace (`src/*` + `crates/*`, single `Cargo.lock`).
-- `src/`: upstream-Bun layout. `bun_*` crates, `boa_*` (replaces JSC), `blitz_*`/`stylo_taffy` (replaces WebKit), `dioxus*`/`manganis*` (macros Bun lacks), lean core `ay`/`ay_*`, plugins `ay_boa`/`ay_blitz`/`ay_dioxus`.
-- `crates/`: UI/GPU stack. `aui_*`, `gpui_*`, `egui*`, in-tree `wgpu`/`naga` 30.0.2, plugins `ay_gpui`/`ay_egui`/`aui_abi`.
-- AUI pillars (`impeccable`, `phosphor`, `hallmark`, `ui-ux-pro-max`, `modern-web-guidance`, `claude-seo`): `crates/aui_design/src/pillars.rs`, `aui pillars`, `@aphrody/aui/pillars`; data under `packages/*`.
-- `.cloudflare/edge` (`ay-edge`), `packages/*` (`@aphrody/aui`, `ay-plugin-sdk`). Zero HTML/CSS portals.
+ay is a complete Bun without JavaScriptCore and without WebKit, and (next) a complete Zed lightened for agents, headless use, scripting, CI and the web. Read `/home/ay/src/docs/requests.md` (epoch) first.
 
-## Gates
-- `bun run check` = lockfile ban, `ay_cli` bloat + 6 MiB, `cargo fmt/clippy/test`, `bun run lint`, `bun run fmt:check`, `bun run typecheck`, `bun test ./test` (incl. `test/internal/source-lints.test.ts`).
-- Before tests build the cdylibs and `aui` with LLVM (a cranelift default rustc aborts in the SIMD paths): `CARGO_PROFILE_DEV_CODEGEN_BACKEND=llvm cargo build -p aui_abi -p aui_cli -p ay_boa -p ay_blitz -p ay_dioxus -p ay_gpui -p ay_egui`. CI runs ubuntu, macos, windows.
-- Fresh clone: `bun scripts/vendor-patches.ts`, then `bun scripts/codegen/bun.ts` (needs the epoch `bun` sibling at the rev pinned in Cargo.toml).
-- gpui* come from the `gpuix` branch of aphrody-labs/zed (gpui plus gpuix's patches, rev pinned in Cargo.toml), not zed main: `gpuix-native` and `gpui_terminal` are gpuix code and need those APIs. Move the pin by rebasing that branch, never by copying crates back.
-- Update this file when plugins, crates or packages change; commit explicit paths; `gitleaks protect --staged`.
+## Tree
+- `bun/`: Bun upstream, complete and unreduced (aphrody-labs/bun fork, rev in `UPSTREAMS.toml`). Changes to Bun itself go here as patches on top of upstream; never copy Bun code elsewhere.
+- `engine/boa/`: Boa upstream, complete: the JavaScript engine that replaces JavaScriptCore.
+- `webview/blitz/`: Blitz upstream, complete (Stylo, Taffy, Parley, Vello): the HTML/CSS engine that replaces WebKit.
+- `archive/`: the previous ay crates and packages (ay_*, aui_*, vendored egui/wgpu/naga/boa/blitz/dioxus copies). Read-only: take code from it only to move it into the tree above, never build from it.
+
+## Rules
+- Upstream directories stay complete; refresh them by re-importing the pinned rev, then re-apply the patches.
+- The JSC replacement means Bun's `src/jsc` interface implemented on Boa; the WebKit replacement means Bun's WebView on Blitz. No wrapper that shells out to a real bun or a real browser.
+- Gates: `just check|test|build` run each upstream workspace's own cargo gates. Long builds are expected.
+- Commit explicit paths; `gitleaks protect --staged --no-banner` before each commit.
