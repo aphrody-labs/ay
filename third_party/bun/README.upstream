@@ -1,7 +1,0 @@
-Name: Bun
-URL: https://github.com/aphrody-labs/bun
-Revision: 9b9b4784fb6d9630d89692b66134a3a5f936c826
-Branch: main
-License: MIT (see src/LICENSE.md)
-Role: The Bun runtime, toolkit and package manager, complete; ay builds it without JavaScriptCore and WebKit
-Patches: `patches/` (ordered by `series`), applied on top of `src` at the pinned revision.

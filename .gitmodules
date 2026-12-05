@@ -1,8 +1,3 @@
-[submodule "third_party/bun/src"]
-	path = third_party/bun/src
-	url = https://github.com/aphrody-labs/bun.git
-	branch = main
-	shallow = true
 [submodule "third_party/boa/src"]
 	path = third_party/boa/src
 	url = https://github.com/boa-dev/boa.git
@@ -22,4 +17,24 @@
 	path = third_party/rust-analyzer/src
 	url = https://github.com/aphrody-labs/rust-analyzer.git
 	branch = aphrody
+	shallow = true
+[submodule "third_party/bunix/src"]
+	path = third_party/bunix/src
+	url = https://github.com/aphrody-labs/bunix.git
+	branch = main
+	shallow = true
+[submodule "third_party/os/src"]
+	path = third_party/os/src
+	url = https://github.com/aphrody-labs/os.git
+	branch = main
+	shallow = true
+[submodule "third_party/niri/src"]
+	path = third_party/niri/src
+	url = https://github.com/aphrody-labs/niri.git
+	branch = main
+	shallow = true
+[submodule "third_party/apps/src"]
+	path = third_party/apps/src
+	url = https://github.com/aphrody-labs/apps.git
+	branch = main
 	shallow = true

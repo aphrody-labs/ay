@@ -1,7 +1,7 @@
-# ay: recipes over the upstream workspaces in third_party/
+# ay: recipes over the fused Aphrody stack and upstream workspaces in third_party/
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-trees := "third_party/bun/src third_party/boa/src third_party/blitz/src third_party/zed/src"
+trees := "content/shell third_party/bunix/src third_party/boa/src third_party/blitz/src third_party/zed/src third_party/niri/src third_party/os/src/unkernel third_party/apps/src"
 
 default:
     @just --list --unsorted
@@ -14,3 +14,6 @@ test:
 
 build:
     for t in {{ trees }}; do cargo build --release --manifest-path "$t/Cargo.toml" --workspace; done
+
+shell-check:
+    cargo check --manifest-path content/shell/Cargo.toml

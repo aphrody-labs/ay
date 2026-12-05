@@ -1,0 +1,6 @@
+Name: apps
+URL: https://github.com/aphrody-labs/apps
+Revision: 763194d4686bab4269f52784759ee14f3f5e7e29
+Branch: main
+License: MIT (see src/LICENSE.md)
+Role: Auto SaaS, aphrody.com Wayland desktop UI, edge workers, and browser extension

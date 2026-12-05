@@ -1,0 +1,6 @@
+Name: bunix
+URL: https://github.com/aphrody-labs/bunix
+Revision: 292fe3a727e03a580ef69f3af6055b2d86bdb934
+Branch: main
+License: MIT (see src/LICENSE.md)
+Role: Aphrody's Bun runtime with WebGPU (vendor/wgpu), WASI 0.2 (vendor/wasmtime), craft-libs FFI, GPUI FFI, and the single owner of vendor/kitesurf and vendor/nsh (host-js); replaces duplicate third_party/bun

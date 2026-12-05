@@ -1,0 +1,6 @@
+Name: os
+URL: https://github.com/aphrody-labs/os
+Revision: 02391af08883e9a602dad9b1c3e24aacb26a0e66
+Branch: main
+License: Apache-2.0 (see src/LICENSE)
+Role: Cloudflare OS, Rust unkernel, and gatekeepers for the fused Aphrody OS and edge stack

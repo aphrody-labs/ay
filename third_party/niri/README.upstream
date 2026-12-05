@@ -1,0 +1,6 @@
+Name: niri
+URL: https://github.com/aphrody-labs/niri
+Revision: e9765ba05178bcbe1150bbcdcea47b007b82a511
+Branch: main
+License: GPL-3.0-or-later (see src/LICENSE)
+Role: Wayland scrollable-tiling desktop compositor and KDL themes for the Aphrody desktop
