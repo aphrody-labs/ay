@@ -1,6 +1,0 @@
-#!/usr/bin/env sh
-set -eu
-
-if command -v gitleaks >/dev/null 2>&1; then
-  exec gitleaks protect --staged --redact --config .gitleaks.toml
-fi

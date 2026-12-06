@@ -17,3 +17,7 @@ build:
 
 shell-check:
     cargo check --manifest-path content/shell/Cargo.toml
+
+check-graph:
+    @if [ -f ../yoyo/src/rules/sgconfig.yml ]; then ast-grep scan -c ../yoyo/src/rules/sgconfig.yml content; fi
+    @git submodule status --recursive | awk '{print $1, $2}'

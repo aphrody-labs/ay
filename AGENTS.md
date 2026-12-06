@@ -10,7 +10,6 @@ ay is the fused Aphrody stack (Chromium-style `third_party/<name>/src` layout): 
   - `apps` (`aphrody-labs/apps`, `main`): Auto SaaS + aphrody.com Wayland desktop + edge + extension.
   - `zed` (`aphrody-labs/zed`, `gpuix`), `boa` (`boa-dev/boa`), `blitz` (`DioxusLabs/blitz`), `rust-analyzer` (`aphrody-labs/rust-analyzer`, `aphrody`).
 - Own code lives in top-level directories next to `third_party/` (`content/`, `base/`, `headless/`, `ui/`) and depends on `third_party/*/src` by path. Never copy or duplicate upstream code.
-- `archive/`: previous ay crates and packages, read-only.
 
 ## Rules
 - Upstream changes are pushed commits on our forks, never unpushed edits inside a gitlink.
