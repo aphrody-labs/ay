@@ -1,7 +1,7 @@
 # ay: recipes over the fused Aphrody stack and upstream workspaces in third_party/
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-trees := "content/shell third_party/bunix/src third_party/boa/src third_party/blitz/src third_party/zed/src third_party/niri/src third_party/os/src/unkernel third_party/apps/src"
+trees := "content/shell third_party/bunix/src third_party/boa/src third_party/blitz/src third_party/zed/src third_party/niri/src third_party/apps/src"
 
 default:
     @just --list --unsorted
